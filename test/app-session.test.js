@@ -668,7 +668,7 @@ test("inspectGrokBotGatewaySession classifies missing descriptor, unsupported pl
   assert.equal(v5.entryCount, 1);
   assert.equal(v5.savedAtMs, 1_790_000_000_000);
   assert.equal(v5.savedAt, new Date(1_790_000_000_000).toISOString());
-  assert.match(v5.hint, /Upgrade grok-bot-cli.*version 5/i);
+  assert.match(v5.hint, /Upgrade @tea-agent\/grok-bot-cli.*version 5/i);
 });
 
 test("inspectGrokBotAppCredentials classifies missing, inactive, unsupported, corrupt, and usable credentials without leaking secrets", () => {

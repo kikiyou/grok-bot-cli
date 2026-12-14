@@ -1,5 +1,5 @@
 ---
-"grok-bot-cli": minor
+"@tea-agent/grok-bot-cli": minor
 ---
 
 Expand Grok Bot MCP tool surface and add bounded read-only `gbot wait`:

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: README & macOS FAQ
+    url: https://github.com/kikiyou/grok-bot-cli#readme
+    about: Installation, migration from grok-bot-cli, and troubleshooting guide.
+  - name: Upstream Repository (ScriptedAlchemy/grok-bot-cli)
+    url: https://github.com/ScriptedAlchemy/grok-bot-cli
+    about: Original upstream project (MIT License).

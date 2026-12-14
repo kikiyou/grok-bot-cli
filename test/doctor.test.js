@@ -164,7 +164,7 @@ test("doctor reports unsupported descriptor version 5 with upgrade hint", {
   const payload = JSON.parse(result.stdout);
   assert.equal(payload.grokBotAppSession.code, "UNSUPPORTED_VERSION");
   assert.equal(payload.grokBotAppSession.version, 5);
-  assert.match(payload.grokBotAppSession.hint, /Upgrade grok-bot-cli/i);
+  assert.match(payload.grokBotAppSession.hint, /Upgrade @tea-agent\/grok-bot-cli/i);
 });
 
 test("doctor reports stale/expired descriptor and active app-credentials fallback when sand-secrets.json is usable", {

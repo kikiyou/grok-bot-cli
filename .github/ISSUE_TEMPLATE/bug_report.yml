@@ -1,0 +1,54 @@
+name: Bug Report
+description: Report a bug or unexpected behavior in @tea-agent/grok-bot-cli
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Security warning**: **NEVER paste tokens, cookies, Keychain secrets, or raw `gateway-descriptor.json` / `sand-secrets.json` contents.**
+        > Only attach redacted outputs such as `gbot doctor --json`.
+
+  - type: input
+    id: cli_version
+    attributes:
+      label: "@tea-agent/grok-bot-cli version"
+      description: Output of `gbot --version`
+      placeholder: "0.13.0"
+    validations:
+      required: true
+
+  - type: input
+    id: app_version
+    attributes:
+      label: "Grok Bot desktop app version"
+      description: Visible in Grok Bot desktop or `gbot doctor --json` (`appVersion`)
+      placeholder: "1.11.1"
+    validations:
+      required: true
+
+  - type: input
+    id: environment
+    attributes:
+      label: "OS and Node.js version"
+      description: e.g. macOS 15.x / Linux Ubuntu 24.04 / Windows 11, Node v24.x
+      placeholder: "macOS 15.4, Node v24.10.0"
+    validations:
+      required: true
+
+  - type: textarea
+    id: repro
+    attributes:
+      label: "Reproduction command and error output"
+      description: Exact `gbot` command (or MCP tool call) and observed stderr/stdout (redacted)
+      render: shell
+    validations:
+      required: true
+
+  - type: textarea
+    id: doctor
+    attributes:
+      label: "Redacted `gbot doctor --json` output"
+      description: Run `gbot doctor --json` (or `gbot doctor --probe --json`) and paste here after verifying no secrets are included.
+      render: json
+    validations:
+      required: false

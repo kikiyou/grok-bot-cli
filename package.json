@@ -1,8 +1,11 @@
 {
-  "name": "grok-bot-cli",
+  "name": "@tea-agent/grok-bot-cli",
   "version": "0.12.5",
-  "description": "CLI and Agent Bundle plugin for Grok Bot agents and groups: create, update, message, inspect threads, and automate cleanup",
+  "description": "Unofficial community-maintained fork: CLI and Agent Bundle plugin for Grok Bot agents and groups: create, update, message, inspect threads, and automate cleanup",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "bin": {
     "gbot": "./dist/bin/gbot.mjs",
     "gbot-install": "./dist/bin/gbot-install.js",
@@ -28,13 +31,19 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/ScriptedAlchemy/grok-bot-cli.git"
+    "url": "git+https://github.com/kikiyou/grok-bot-cli.git"
   },
-  "homepage": "https://github.com/ScriptedAlchemy/grok-bot-cli#readme",
+  "homepage": "https://github.com/kikiyou/grok-bot-cli#readme",
   "bugs": {
-    "url": "https://github.com/ScriptedAlchemy/grok-bot-cli/issues"
+    "url": "https://github.com/kikiyou/grok-bot-cli/issues"
   },
   "author": "Zack Jackson (https://github.com/ScriptedAlchemy)",
+  "contributors": [
+    {
+      "name": "kikiyou (@tea-agent)",
+      "url": "https://github.com/kikiyou"
+    }
+  ],
   "license": "MIT",
   "keywords": [
     "grok",

@@ -1,5 +1,5 @@
 ---
-"grok-bot-cli": minor
+"@tea-agent/grok-bot-cli": minor
 ---
 
 Improve send reliability/idempotency and gateway auth/descriptor self-healing with live diagnostics:

@@ -234,7 +234,7 @@ test("connectGateway classifies unsupported descriptor version with upgrade hint
       assert.equal(error.name, "GatewayError");
       assert.equal(error.code, "UNSUPPORTED_VERSION");
       assert.equal(error.reason, "descriptor-unsupported-version");
-      assert.match(error.hint, /Upgrade grok-bot-cli/i);
+      assert.match(error.hint, /Upgrade @tea-agent\/grok-bot-cli/i);
       return true;
     });
   });

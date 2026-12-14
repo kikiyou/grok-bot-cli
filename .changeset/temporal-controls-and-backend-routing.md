@@ -1,5 +1,5 @@
 ---
-"grok-bot-cli": minor
+"@tea-agent/grok-bot-cli": minor
 ---
 
 Add Temporal backend routing for approvals/client-state settings/roster fallback and session controls:

@@ -1,5 +1,5 @@
 ---
-"grok-bot-cli": minor
+"@tea-agent/grok-bot-cli": minor
 ---
 
 Add thread pagination/export/cloud search, reuse relay gateway sessions, sanitize terminal output, and expand CLI route regression tests:

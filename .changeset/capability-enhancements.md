@@ -1,5 +1,5 @@
 ---
-"grok-bot-cli": minor
+"@tea-agent/grok-bot-cli": minor
 ---
 
 Improve diagnostics, error classification, delivery confirmation, and JSON consistency across `gbot`:

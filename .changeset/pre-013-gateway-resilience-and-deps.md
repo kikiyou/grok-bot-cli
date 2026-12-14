@@ -1,5 +1,5 @@
 ---
-"grok-bot-cli": minor
+"@tea-agent/grok-bot-cli": minor
 ---
 
 Harden gateway routing, fallback handling, error diagnostics, and release tooling before 0.13.0:

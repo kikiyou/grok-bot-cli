@@ -22422,7 +22422,7 @@ var __webpack_modules__ = {
                 case "UNSUPPORTED_PLATFORM":
                     return "Grok Bot desktop app sessions are supported on macOS, Linux, and Windows only. Set GROK_BOT_GATEWAY_URL + GROK_BOT_GATEWAY_TOKEN or CURSOR_ACCESS_TOKEN.";
                 case "UNSUPPORTED_VERSION":
-                    return `Upgrade grok-bot-cli to support gateway descriptor version ${version ?? "unknown"}, or set CURSOR_ACCESS_TOKEN / GROK_BOT_GATEWAY_URL + GROK_BOT_GATEWAY_TOKEN.`;
+                    return `Upgrade @tea-agent/grok-bot-cli to support gateway descriptor version ${version ?? "unknown"}, or set CURSOR_ACCESS_TOKEN / GROK_BOT_GATEWAY_URL + GROK_BOT_GATEWAY_TOKEN.`;
                 case "EMPTY_ENTRIES":
                     return "The cached gateway route was cleared (often when the Grok Bot box sleeps). Open Grok Bot desktop to refresh gateway-descriptor.json, sign in for automatic sand-secrets reconnect, or set CURSOR_ACCESS_TOKEN.";
                 case "EXPIRED_DESCRIPTOR":
@@ -22514,7 +22514,7 @@ var __webpack_modules__ = {
                     } : {},
                     code: "UNSUPPORTED_CREDENTIALS",
                     error: "Unsupported Grok Bot account storage version.",
-                    hint: "Upgrade grok-bot-cli to support this Grok Bot account storage version, or set CURSOR_ACCESS_TOKEN."
+                    hint: "Upgrade @tea-agent/grok-bot-cli to support this Grok Bot account storage version, or set CURSOR_ACCESS_TOKEN."
                 };
             }
             let accounts;
