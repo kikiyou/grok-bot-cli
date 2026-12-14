@@ -61403,7 +61403,7 @@ var __webpack_modules__ = {
         const route22 = Object.assign({}, Reflect.get(_src_mcp_grok_bot_tools_gbot_send_tsx__rspack_import_25, 'default'), _src_mcp_grok_bot_tools_gbot_send_tsx__rspack_import_25);
         const route23 = Object.assign({}, Reflect.get(_src_mcp_grok_bot_tools_gbot_thread_tsx__rspack_import_26, 'default'), _src_mcp_grok_bot_tools_gbot_thread_tsx__rspack_import_26);
         const route24 = Object.assign({}, Reflect.get(_src_mcp_grok_bot_tools_gbot_wait_tsx__rspack_import_27, 'default'), _src_mcp_grok_bot_tools_gbot_wait_tsx__rspack_import_27);
-        const ARTIFACT_EPOCH = "gbot@0.12.5";
+        const ARTIFACT_EPOCH = "gbot@0.13.0";
         const pluginRoot = (0, _agent_bundle_runtime__rspack_import_28.E7)({
             fallback: (0, node_url__rspack_import_0.fileURLToPath)(new URL('..', import.meta.url)),
             stateAnchor: 'user-data'
@@ -62566,7 +62566,7 @@ var __webpack_modules__ = {
                 lineage: lineage.registry,
                 plugin: {
                     "name": "gbot",
-                    "version": "0.12.5"
+                    "version": "0.13.0"
                 },
                 pluginRoot: pluginRoot.identity,
                 routes
@@ -70094,7 +70094,7 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
     },
     "./package.json" (module) {
         module.exports = {
-            "rE": "0.12.5"
+            "rE": "0.13.0"
         };
     }
 };
