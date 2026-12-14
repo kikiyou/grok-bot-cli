@@ -1,20 +1,51 @@
-# grok-bot-cli
+# @tea-agent/grok-bot-cli
 
-[![npm version](https://img.shields.io/npm/v/grok-bot-cli.svg)](https://www.npmjs.com/package/grok-bot-cli)
+[![npm version](https://img.shields.io/npm/v/@tea-agent/grok-bot-cli.svg)](https://www.npmjs.com/package/@tea-agent/grok-bot-cli)
+
+> [!NOTE]
+> **Community-Maintained Fork (`@tea-agent/grok-bot-cli`)**
+>
+> This package is an actively maintained fork of [`ScriptedAlchemy/grok-bot-cli`](https://github.com/ScriptedAlchemy/grok-bot-cli) (MIT License, originally created by Zack Jackson), published under **`@tea-agent/grok-bot-cli`** from [`kikiyou/grok-bot-cli`](https://github.com/kikiyou/grok-bot-cli).
+>
+> Because upstream has been inactive since `0.12.5` (November 2026) while Grok Bot desktop 1.1–1.11 introduced breaking protocol changes (gateway descriptor v4, `x-anyrun-port-token` routing, server-side Temporal harness messaging, etc.), we maintain this fork to keep `gbot` working reliably and to add diagnostics (`gbot doctor --probe`), delivery verification, MCP tools, and thread history/search/export features.
+>
+> - **Unofficial**: Not affiliated with or endorsed by Cursor, xAI, or Grok Bot.
+> - **Upstream-friendly**: General fixes are kept on clean upstream PR branches ([#182](https://github.com/ScriptedAlchemy/grok-bot-cli/pull/182), [#183](https://github.com/ScriptedAlchemy/grok-bot-cli/pull/183)) and we welcome merging back if upstream resumes maintenance.
+> - **Issues & Bug Reports**: Please file issues against this fork at [`kikiyou/grok-bot-cli/issues`](https://github.com/kikiyou/grok-bot-cli/issues).
+> - **Migrating from `grok-bot-cli`**: Both packages expose the same `gbot` / `grok-bot` / `gbot-install` executables and share `~/.grok-bot-cli/` state. Uninstall the legacy package before installing this one:
+>   ```sh
+>   npm uninstall -g grok-bot-cli
+>   npm i -g @tea-agent/grok-bot-cli
+>   ```
 
 Manage [Grok Bot](https://cursor.com/help/grok-bot/plans) agents, groups, and messages from your terminal.
 
-![Live create, group, send, and delete smoke test](https://raw.githubusercontent.com/ScriptedAlchemy/grok-bot-cli/main/demo/grok-bot-cli-demo.gif)
+![Live create, group, send, and delete smoke test](https://raw.githubusercontent.com/kikiyou/grok-bot-cli/main/demo/grok-bot-cli-demo.gif)
 
-[Watch the MP4](https://github.com/ScriptedAlchemy/grok-bot-cli/blob/main/demo/grok-bot-cli-demo.mp4)
+[Watch the MP4](https://github.com/kikiyou/grok-bot-cli/blob/main/demo/grok-bot-cli-demo.mp4)
 
 ## Install
 
 ```sh
-npm install --global grok-bot-cli
+npm i -g @tea-agent/grok-bot-cli
 ```
 
+If you previously installed upstream `grok-bot-cli`, run `npm uninstall -g grok-bot-cli` first to avoid global `gbot` / `grok-bot` / `gbot-install` binary conflicts.
+
 Requires Node.js 22.19.0+ and the Grok Bot desktop app on macOS, Linux, or Windows. Open Grok Bot and sign in once; `gbot` automatically uses the app's encrypted session and routing credentials. No token copying is required. If the app removes its cached gateway route while the cloud computer sleeps, the CLI uses the active account in `sand-secrets.json` to request a fresh route through `EnsureSandBox`. Signed-out and inactive saved accounts are never selected. Backend requests use the installed Grok Bot app version, read from the app's `desktop-status.json` (or the macOS app bundle); `SAND_CLIENT_VERSION` remains an explicit override. On Linux the app keeps its session under `~/.config/Grok Bot` (or `$XDG_CONFIG_HOME`); when it is stored in the system keyring, `gbot` reads the key with `secret-tool` (package `libsecret-tools`). On Windows the session lives under `%APPDATA%\\Grok Bot` and decrypts with the app's DPAPI-wrapped Safe Storage key.
+
+### Fork highlights (`0.13.0+`)
+
+- **Grok Bot 1.1–1.11 protocol compatibility**: gateway descriptor v4 (with 7-day TTL and `authorizationRefreshAtMs` expiry self-healing), `x-anyrun-port-token` routing headers on `EnsureSandBox` reconnects, `404 pod_not_found` read-only reconnects, and server-side Temporal bot routing (`SendGrokBotUserMessage` + `GetGrokBotSendStatus` delivery verification + `502` sandbox-refusal fallback).
+- **Diagnostics & reliability**: `gbot doctor --probe` live read-only checks, structured error classification with network `cause` reporting, `gbot wait` bounded reply polling, and Temporal session controls (`interrupt`, `fresh`, `rollback`, approvals).
+- **History & MCP surface**: backward thread pagination (`--before-seq`), thread export & cloud search, plus expanded MCP tools (`gbot_bots_list`, `gbot_doctor`, `gbot_wait`, `gbot_grok_respond`).
+
+### macOS FAQ & Troubleshooting (upstream `#155`)
+
+- **Do I need to locate a local `agents` directory on macOS?** No. Modern Grok Bot desktop versions store the live bot roster in the cloud rather than on disk. Just sign in to the Grok Bot desktop app — `gbot` reads the encrypted session automatically from `~/Library/Application Support/Grok Bot`. (Only legacy local `--files` mode uses `--dir` / `GROK_BOT_AGENTS_DIR`.)
+- **How do I verify auth and connectivity?** Run `gbot doctor --probe` (or `gbot doctor --probe --json` for redacted diagnostics). It checks the installed Grok Bot app version, gateway descriptor / `sand-secrets.json` status, and live gateway reachability without modifying state.
+- **macOS Keychain prompt or timeout**: On first run, macOS may ask to grant access to the Grok Bot Safe Storage keychain item — click **Allow** or **Always Allow**. `gbot` bounds Keychain lookups with a 5-second timeout so locked or headless sessions fail clearly instead of hanging.
+- **Still stuck?** Open an issue at [`kikiyou/grok-bot-cli/issues`](https://github.com/kikiyou/grok-bot-cli/issues) with the redacted output of `gbot doctor --json` (never paste tokens, cookies, or raw descriptor files).
 
 ## Use
 
@@ -302,14 +333,14 @@ Find a thread to answer with `codex_threads` (`query`, `activeWithin`, newest ac
 Install the committed bundle directly from GitHub without cloning or building it:
 
 ```sh
-codex plugin marketplace add ScriptedAlchemy/grok-bot-cli
+codex plugin marketplace add kikiyou/grok-bot-cli
 codex plugin add gbot@gbot-marketplace
 
-claude plugin marketplace add ScriptedAlchemy/grok-bot-cli
+claude plugin marketplace add kikiyou/grok-bot-cli
 claude plugin install gbot@gbot-marketplace
 ```
 
-Cursor users can add `https://github.com/ScriptedAlchemy/grok-bot-cli` as a
+Cursor users can add `https://github.com/kikiyou/grok-bot-cli` as a
 marketplace repository from Customize → Plugins. The repository-root host
 marketplaces all point at the committed `artifact/` bundle.
 
@@ -395,6 +426,12 @@ gbot history --path
 `--no-history` to skip one command. New dirs are `0700`, files `0600`. Conversation
 text is recorded as you typed it; gateway credentials and raw response metadata are not.
 
+## Support & Issues
+
+- Bug reports & protocol drift: [`https://github.com/kikiyou/grok-bot-cli/issues`](https://github.com/kikiyou/grok-bot-cli/issues)
+- Contributing guide: [`CONTRIBUTING.md`](CONTRIBUTING.md)
+- Upstream repository: [`ScriptedAlchemy/grok-bot-cli`](https://github.com/ScriptedAlchemy/grok-bot-cli)
+
 ## License
 
-MIT
+MIT — Copyright (c) 2026 ScriptedAlchemy (original author) and `@tea-agent/grok-bot-cli` fork contributors. See [`LICENSE`](LICENSE).

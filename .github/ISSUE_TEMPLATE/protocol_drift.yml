@@ -1,0 +1,46 @@
+name: Grok Bot Protocol Drift
+description: Report a breaking change after a Grok Bot desktop upgrade (new descriptor version, HTTP 404/409/502, or new RPC)
+labels: ["protocol-drift"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        > **Security warning**: **NEVER paste tokens, cookies, Keychain secrets, or raw encrypted payloads.**
+        > Provide redacted structure/status evidence only (`gbot doctor --probe --json`, HTTP status/reason headers, field names).
+
+  - type: input
+    id: app_version
+    attributes:
+      label: "Grok Bot desktop version"
+      placeholder: "1.12.0"
+    validations:
+      required: true
+
+  - type: input
+    id: cli_version
+    attributes:
+      label: "@tea-agent/grok-bot-cli version"
+      placeholder: "0.13.0"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: drift_kind
+    attributes:
+      label: "Type of protocol change"
+      options:
+        - Gateway descriptor version / schema change
+        - EnsureSandBox / gateway routing header or 404/417/502 error
+        - Backend RPC / Temporal harness change (409 / SendGrokBotUserMessage / etc.)
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "Redacted wire / diagnostic evidence"
+      description: Include `gbot doctor --probe --json`, HTTP status code, `x-anyrun-failure-reason` / error body, or redacted JSON key names (no secret values).
+      render: json
+    validations:
+      required: true
