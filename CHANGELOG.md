@@ -1,5 +1,52 @@
 # grok-bot-cli
 
+## 0.13.0
+
+### Minor Changes
+
+- d5626e8: Improve diagnostics, error classification, delivery confirmation, and JSON consistency across `gbot`:
+  
+  - `gbot doctor` and `inspectGrokBotGatewaySession` now report descriptor `path`, `version`, `entryCount`, `savedAtMs`/`savedAt`, classified missing/unusable `code` and `hint`, active auth source (`authSources`), `grokBotAppCredentials` status, and installed `appVersion` without exposing secrets.
+  - Gateway connection and HTTP failures now classify `descriptor-missing`, `descriptor-unsupported-version`, `descriptor-unusable`, `auth-failed`, `gateway-not-found` (404), `server-bot-unsupported` / `gateway-conflict` (409), `gateway-hibernated` (417), `gateway-rate-limited` (429), and `gateway-unavailable` (5xx) with actionable hints and preserve `status`/`verification` in `gbot send --json` failure documents.
+  - `sendPrompt` now polls `getAgentTranscriptTail` with bounded backoff to confirm `{ accepted: true }` acknowledgements by `clientNonce` (including `metadata.clientNonce`) without ever resending `sendPrompt`; `gbot send --verify` extends read-only thread confirmation to unconfirmed 200 and uncertain 5xx/transport failures, and human output now warns explicitly on `delivery: "unknown"`.
+  - `gbot thread --json` now consistently includes `cursor`, `entryCount`, and `gapReset` on initial reads (and `cursor`/`entryCount` on `--root` reads), matching `--after` and `gbot_thread`.
+- 5363766: Add thread pagination/export/cloud search, reuse relay gateway sessions, sanitize terminal output, and expand CLI route regression tests:
+  
+  - Support backward history pagination (`--before-seq`, `--since`, `--until`, and `nextBeforeSeq` output) on `gbot thread` via `getAgentTranscriptTail` and `getAgentTranscriptPage`.
+  - Add `gbot export <target>` (markdown, json, jsonl, multi-page `beforeSeq` pagination with loop/dedup guards and optional `--out <path>`).
+  - Add `gbot search <query> [target]` routing through box `searchConversation` and backend `aiserver.v1.GrokBotService/SearchGrokBotTranscripts` (`MESSAGES`), including `continuation` and `nextBeforeSeq` pagination.
+  - Sanitize terminal escape/control sequences in `formatTranscript` and `formatRecord`, and remove redundant `listAgents` calls in `addGroupMember`/`removeGroupMember`.
+  - Reuse a cached gateway session in `src/core/relay/engine.js` (`createRelayGateway`), preserving in-memory `EnsureSandBox` route refreshes across ticks and invalidating on `gateway-descriptor.json` mtime changes or 401/403 auth errors.
+  - Add end-to-end CLI regression tests covering `bots/*`, `groups/*`, `skills/*`, `approvals/*`, `thread` pagination, `export`, `search`, and relay session reuse.
+- 8b01c53: Expand Grok Bot MCP tool surface and add bounded read-only `gbot wait`:
+  
+  - Add `gbot_bots_list`, `gbot_doctor` (with optional read-only `probe`), and `gbot_wait` MCP tools (sharing core doctor and wait helpers with CLI).
+  - Align `gbot_send` (`clientNonce`, `replyTo`, `verify`) and `gbot_thread` (`root`, `beforeSeq`, `cursor` alias, `nextBeforeSeq`) parameters with the CLI.
+  - Add `gbot wait <target>` CLI command for read-only bounded polling of thread replies (supporting `--after`, `--client-nonce`, `--timeout-ms`, `--interval-ms`, `--limit`, `--full`, and consistent `--json` output, including pending approval detection).
+- 2afe424: Harden gateway routing, fallback handling, error diagnostics, and release tooling before 0.13.0:
+  
+  - Map `EnsureSandBox` `gatewayPortToken` (and `gateway_port_token` / `anyrunPortToken` / `anyrun_port_token` aliases) to the `x-anyrun-port-token` request header while merging with `gatewayHeaders` and `x-anyrun-network-token`, and expand `redactSecrets` to redact port/network token fields and headers.
+  - Raise the response size cap for `listAgents` alone to 32 MiB (`LIST_AGENTS_MAX_RESPONSE_BYTES`) while keeping the 2 MiB cap for all other gateway endpoints, and prevent explicit `GROK_BOT_GATEWAY_URL` + `GROK_BOT_GATEWAY_TOKEN` overrides from borrowing `CURSOR_ACCESS_TOKEN`.
+  - Fall back to `SendGrokBotUserMessage` with the same `clientNonce` when a non-temporal/unmarked bot receives an explicit HTTP 502 sandbox session refusal (`Sand box session is not permitted` / `Sandbox session may not make this request`), while keeping generic 5xx failures as `delivery: "unknown"` with no automatic resend; reconnect read-only gateway calls once via `EnsureSandBox` on HTTP 404 `pod_not_found`.
+  - Wrap `fetch failed` network errors across `EnsureSandBox`, `gatewayCall`, `backendCall`, and `probeGateway` to preserve `err.cause`, step name, host, `reason: "network-error"`, and redacted `causeSummary` while keeping `sendPrompt` transport errors as `delivery: "unknown"`.
+  - Upgrade `@changesets/cli` to `3.2.0`, update `actions/setup-node` workflow digests to `8fccf15`, and update `@types/node` (`26.6.12`) and `@types/react` (`19.3.3`) in `package-lock.json`.
+- 9e28772: Improve send reliability/idempotency and gateway auth/descriptor self-healing with live diagnostics:
+  
+  - Forward `--reply-to` as `replyToId` on both box and temporal `SendGrokBotUserMessage` send paths, add `--client-nonce` input (defaulting to `envelopeId`, never auto-resending), and surface `clientNonce` in send receipts, human output, and error documents.
+  - Prioritize `GetGrokBotSendStatus` in temporal `verifySendDelivery` with bounded read-only polling for `PENDING`, explicit `delivery: "rejected"` failure with `rejectionCode` on `REJECTED`, and transcript-tail fallback on `NOT_FOUND`/unavailable with expanded 50/100 tail limits.
+  - Auto-recover from `EMPTY_ENTRIES` and expired (`savedAtMs` 7-day TTL or `authorizationRefreshAtMs`) gateway descriptors via active `sand-secrets.json` credentials + `EnsureSandBox`, match multi-account descriptors by `accountScope` (account key and optional team id), cache keychain reads across token/team decryptions, and add 5s timeouts to all `execFileSync` keychain/DPAPI/PlistBuddy calls (`KEYCHAIN_TIMEOUT`).
+  - Stop `send`, `thread`, and `skills` from silently falling back to `--files` when gateway auth is absent; report missing gateway auth with `gbot doctor` guidance instead.
+  - Add read-only `gbot doctor --probe` (`/health`, `listAgents`, latency, and harness breakdown), expose `harness` in `bots list`/`bots get`, and sync Desktop 1.11.1 avatar shapes and colors.
+- 60afb57: Add Temporal backend routing for approvals/client-state settings/roster fallback and session controls:
+  
+  - Route temporal bot approval resolutions (`ResolveGrokBotAutoReviewApproval`, `ResolveGrokBotLocalToolPermission`) and client-state settings (`SetGrokBotAgentClientState` for `notifyOnAgentUpdates` and `hiddenFromSidebar`) directly to `aiserver.v1.GrokBotService` (with HTTP 409 `server-bot-unsupported` fallback).
+  - Add `listServerAgents` (`ListGrokBotAgents`) and opt-in `fallbackToBackend` roster recovery when the box gateway is hibernated or unavailable.
+  - Add `gbot interrupt`, `gbot fresh`, and `gbot rollback` CLI commands and dual-routed gateway helpers (`interruptAgentRun`/`InterruptGrokBotAgentRun`, `startFreshConversation`/`StartFreshGrokBotConversation`, `rollBackConversation`/`RollBackGrokBotConversation`).
+
+### Patch Changes
+
+- 3ca5bae: Read version 4 Grok Bot gateway descriptors (Grok Bot 1.11), which keep the version 2/3 entries layout.
+
 ## 0.12.5
 
 ### Patch Changes
