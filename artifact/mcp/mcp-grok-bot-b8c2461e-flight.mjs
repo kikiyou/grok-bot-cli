@@ -28659,14 +28659,17 @@ var __webpack_modules__ = {
                             fallbackToBackend: true,
                             ...options
                         }),
-                    resolve: (ref, options)=>gw.resolveRef(session, ref, options),
+                    resolve: (ref, options)=>gw.resolveRef(session, ref, {
+                            fallbackToBackend: true,
+                            ...options
+                        }),
                     createAgent: (input)=>gw.createAgent(session, input),
-                    updateAgent: (ref, patch)=>gw.updateAgent(session, ref, patch),
-                    deleteAgent: (ref)=>gw.deleteAgent(session, ref),
-                    createGroup: (input)=>gw.createGroup(session, input),
-                    setGroupMembers: (group, members)=>gw.setGroupMembers(session, group, members),
-                    addGroupMember: (group, bot)=>gw.addGroupMember(session, group, bot),
-                    removeGroupMember: (group, bot)=>gw.removeGroupMember(session, group, bot),
+                    updateAgent: (ref, patch, extra)=>gw.updateAgent(session, ref, patch, extra),
+                    deleteAgent: (ref, extra)=>gw.deleteAgent(session, ref, extra),
+                    createGroup: (input, extra)=>gw.createGroup(session, input, extra),
+                    setGroupMembers: (group, members, extra)=>gw.setGroupMembers(session, group, members, extra),
+                    addGroupMember: (group, bot, extra)=>gw.addGroupMember(session, group, bot, extra),
+                    removeGroupMember: (group, bot, extra)=>gw.removeGroupMember(session, group, bot, extra),
                     send: (ref, prompt, extra)=>gw.sendPrompt(session, ref, prompt, extra),
                     transcript: (ref, limit, options)=>gw.getTranscriptTail(session, ref, limit, options),
                     thread: (ref, rootId, options)=>gw.getThread(session, ref, rootId, options),
@@ -29944,6 +29947,76 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             "gateway-not-found",
             "gateway-unavailable"
         ]);
+        const BOX_FAIL_AFTER_SERVER_SAVE_REASONS = new Set([
+            "gateway-not-found",
+            "server-bot-unsupported",
+            "sand-send-refused",
+            "gateway-hibernated",
+            "gateway-unavailable",
+            "network-error"
+        ]);
+        function isTolerableBoxErrorAfterServerSave(error) {
+            if (!(error instanceof GatewayError)) return false;
+            if (error.reason === "cancelled" || error.reason === "auth-failed") return false;
+            if (BOX_FAIL_AFTER_SERVER_SAVE_REASONS.has(error.reason)) return true;
+            if (error.status === 404) return true;
+            if (error.status === 400 && /not found|unknown agent|no such agent/i.test(error.message)) return true;
+            return false;
+        }
+        function mergeAgentRosters(boxRows = [], serverRows = []) {
+            const merged = new Map();
+            for (const row of boxRows){
+                if (row?.id) merged.set(row.id, row);
+            }
+            for (const s of serverRows){
+                if (!s?.id) continue;
+                const existing = merged.get(s.id);
+                if (!existing) {
+                    merged.set(s.id, s);
+                    continue;
+                }
+                const serverAuthoritative = s.harness === "temporal" || s.isGroup === true;
+                if (serverAuthoritative) {
+                    const memberIds = Array.isArray(s.memberIds) && s.memberIds.length > 0 ? s.memberIds : existing.memberIds;
+                    merged.set(s.id, {
+                        ...existing,
+                        id: existing.id,
+                        ...s.serverId !== undefined ? {
+                            serverId: s.serverId
+                        } : {},
+                        ...s.viewerIsOwner !== undefined ? {
+                            viewerIsOwner: s.viewerIsOwner
+                        } : {},
+                        name: s.name || existing.name,
+                        title: s.title || existing.title,
+                        description: s.description || existing.description,
+                        avatarShape: s.avatarShape || existing.avatarShape,
+                        avatarColor: s.avatarColor || existing.avatarColor,
+                        ...s.harness !== undefined ? {
+                            harness: s.harness
+                        } : {},
+                        isGroup: Boolean(s.isGroup || existing.isGroup),
+                        memberIds: Array.isArray(memberIds) ? memberIds : []
+                    });
+                } else {
+                    merged.set(s.id, {
+                        ...existing,
+                        ...s.serverId !== undefined ? {
+                            serverId: s.serverId
+                        } : {},
+                        ...s.viewerIsOwner !== undefined ? {
+                            viewerIsOwner: s.viewerIsOwner
+                        } : {},
+                        ...!existing.harness && s.harness !== undefined ? {
+                            harness: s.harness
+                        } : {}
+                    });
+                }
+            }
+            return [
+                ...merged.values()
+            ];
+        }
         async function listServerAgents(session, { signal, appSessionOptions, credentials } = {}) {
             const creds = credentials !== undefined ? credentials : resolveBackendCredentials(session, {
                 appSessionOptions
@@ -29962,24 +30035,68 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             });
             return unwrapList(data).map(asServerAgentRecord).filter((r)=>r && r.id);
         }
-        async function listAgents(session, { signal, appSessionOptions, fallbackToBackend = false } = {}) {
-            try {
-                const data = await gatewayCall(session, "listAgents", {}, {
-                    signal
-                });
-                return unwrapList(data).map(asRecord).filter((r)=>r && r.id);
-            } catch (error) {
-                if (fallbackToBackend && error instanceof GatewayError && BACKEND_FALLBACK_REASONS.has(error.reason)) {
-                    const creds = resolveBackendCredentials(session, {
+        async function listAgents(session, { signal, appSessionOptions, fallbackToBackend = false, includeServerRoster = true } = {}) {
+            assertGatewayActive(signal);
+            const boxPromise = gatewayCall(session, "listAgents", {}, {
+                signal
+            });
+            let creds = null;
+            let credError = null;
+            if (includeServerRoster || fallbackToBackend) {
+                try {
+                    creds = resolveBackendCredentials(session, {
                         appSessionOptions
                     });
+                } catch (error) {
+                    credError = error;
+                }
+            }
+            let serverAbort = null;
+            let serverPromise = null;
+            if (includeServerRoster && creds) {
+                serverAbort = new AbortController();
+                const serverSignal = signal ? AbortSignal.any([
+                    signal,
+                    serverAbort.signal
+                ]) : serverAbort.signal;
+                serverPromise = listServerAgents(session, {
+                    signal: serverSignal,
+                    appSessionOptions,
+                    credentials: creds
+                }).then((rows)=>({
+                        ok: true,
+                        rows
+                    }), (error)=>({
+                        ok: false,
+                        error
+                    }));
+            }
+            try {
+                const data = await boxPromise;
+                const boxRows = unwrapList(data).map(asRecord).filter((r)=>r && r.id);
+                if (!serverPromise) return boxRows;
+                const serverResult = await serverPromise;
+                assertGatewayActive(signal);
+                if (serverResult.ok) return mergeAgentRosters(boxRows, serverResult.rows);
+                return boxRows;
+            } catch (error) {
+                const canFallback = fallbackToBackend && error instanceof GatewayError && BACKEND_FALLBACK_REASONS.has(error.reason);
+                if (canFallback) {
+                    if (serverPromise) {
+                        const serverResult = await serverPromise;
+                        if (serverResult.ok) return serverResult.rows;
+                        throw serverResult.error;
+                    }
+                    if (credError) throw credError;
                     if (creds) {
                         return listServerAgents(session, {
                             signal,
-                            appSessionOptions
+                            appSessionOptions,
+                            credentials: creds
                         });
                     }
                 }
+                serverAbort?.abort();
                 throw error;
             }
         }
@@ -30000,11 +30117,12 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                 hint: "Multiple targets match; pass the exact id from `gbot bots list` or `gbot groups list`."
             });
         }
-        async function resolveRef(session, ref, { signal, appSessionOptions, fallbackToBackend = false } = {}) {
+        async function resolveRef(session, ref, { signal, appSessionOptions, fallbackToBackend = false, includeServerRoster = true } = {}) {
             return resolveFromList(await listAgents(session, {
                 signal,
                 appSessionOptions,
-                fallbackToBackend
+                fallbackToBackend,
+                includeServerRoster
             }), ref);
         }
         async function createAgent(session, input) {
@@ -30025,11 +30143,16 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             "avatarShape",
             "avatarColor"
         ];
-        async function ownedServerAgentId(session, agentId, { signal, appSessionOptions, credentials } = {}) {
+        async function ownedServerAgentId(session, rec, { signal, appSessionOptions, credentials } = {}) {
             const creds = credentials !== undefined ? credentials : resolveBackendCredentials(session, {
                 appSessionOptions
             });
             if (!creds) return null;
+            if (rec && typeof rec === "object" && rec.serverId !== undefined) {
+                return rec.viewerIsOwner !== false && rec.harness === "temporal" && rec.serverId ? rec.serverId : null;
+            }
+            const agentId = typeof rec === "string" ? rec : rec?.id;
+            if (!agentId) return null;
             const agents = await listServerAgents(session, {
                 signal,
                 appSessionOptions,
@@ -30042,10 +30165,10 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             const editedFields = PROFILE_FIELDS.filter((field)=>patch[field] !== undefined);
             const hasProfilePatch = editedFields.length > 0;
             const hasClientStatePatch = patch.notifyOnAgentUpdates !== undefined || patch.hiddenFromSidebar !== undefined;
-            const rec = await resolveRef(session, ref, {
+            const rec = extra.resolvedRecord ?? await resolveRef(session, ref, {
                 signal: extra.signal,
                 appSessionOptions: extra.appSessionOptions,
-                fallbackToBackend: !hasProfilePatch && hasClientStatePatch
+                fallbackToBackend: true
             });
             if (patch.name !== undefined && !String(patch.name).trim()) {
                 throw new GatewayError("Name cannot be blank.");
@@ -30053,6 +30176,10 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             const creds = hasProfilePatch || hasClientStatePatch ? resolveBackendCredentials(session, {
                 appSessionOptions: extra.appSessionOptions
             }) : null;
+            let serverSavedProfile = false;
+            let serverSavedAgent = null;
+            let boxUpdateTolerated = false;
+            let savedProfilePatch = null;
             if (hasProfilePatch) {
                 const profile = {
                     name: patch.name !== undefined ? String(patch.name).trim() : rec.name,
@@ -30062,7 +30189,7 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                 if (patch.avatarShape !== undefined) profile.avatarShape = assertAvatar("shape", patch.avatarShape, AVATAR_SHAPES);
                 if (patch.avatarColor !== undefined) profile.avatarColor = assertAvatar("color", patch.avatarColor, AVATAR_COLORS);
                 let held = {};
-                const serverId = await ownedServerAgentId(session, rec.id, {
+                const serverId = await ownedServerAgentId(session, rec, {
                     signal: extra.signal,
                     appSessionOptions: extra.appSessionOptions,
                     credentials: creds
@@ -30080,6 +30207,11 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                         signal: extra.signal
                     });
                     assertNoServerRefusal(saved, "UpdateGrokBotAgent");
+                    serverSavedProfile = true;
+                    savedProfilePatch = changed;
+                    if (saved?.agent) {
+                        serverSavedAgent = asServerAgentRecord(saved.agent);
+                    }
                     const savedAtMs = Number(pick(saved?.agent, "updatedAtMs", "updated_at_ms"));
                     held = {
                         serverHeldFields: editedFields,
@@ -30088,14 +30220,22 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                         } : {}
                     };
                 }
-                await gatewayCall(session, "updateAgent", {
-                    id: rec.id,
-                    profile,
-                    editedFields,
-                    ...held
-                }, {
-                    signal: extra.signal
-                });
+                try {
+                    await gatewayCall(session, "updateAgent", {
+                        id: rec.id,
+                        profile,
+                        editedFields,
+                        ...held
+                    }, {
+                        signal: extra.signal
+                    });
+                } catch (boxErr) {
+                    if (serverSavedProfile && isTolerableBoxErrorAfterServerSave(boxErr)) {
+                        boxUpdateTolerated = true;
+                    } else {
+                        throw boxErr;
+                    }
+                }
             }
             let usedServerClientState = false;
             if (hasClientStatePatch) {
@@ -30143,14 +30283,65 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                     }
                 }
             }
-            const fresh = (await listAgents(session, {
-                signal: extra.signal,
-                appSessionOptions: extra.appSessionOptions,
-                fallbackToBackend: usedServerClientState
-            })).find((r)=>r.id === rec.id);
-            const merged = fresh || rec;
+            let fresh = null;
+            if (!boxUpdateTolerated) {
+                try {
+                    fresh = (await listAgents(session, {
+                        signal: extra.signal,
+                        appSessionOptions: extra.appSessionOptions,
+                        fallbackToBackend: usedServerClientState || serverSavedProfile,
+                        includeServerRoster: !serverSavedProfile
+                    })).find((r)=>r.id === rec.id) ?? null;
+                } catch (refreshErr) {
+                    if (!serverSavedProfile && !usedServerClientState) throw refreshErr;
+                }
+            }
+            let merged = fresh || rec;
+            if (serverSavedProfile) {
+                const savedOverlay = serverSavedAgent ? {
+                    ...serverSavedAgent.serverId !== undefined ? {
+                        serverId: serverSavedAgent.serverId
+                    } : {},
+                    ...serverSavedAgent.viewerIsOwner !== undefined ? {
+                        viewerIsOwner: serverSavedAgent.viewerIsOwner
+                    } : {},
+                    ...serverSavedAgent.harness !== undefined ? {
+                        harness: serverSavedAgent.harness
+                    } : {},
+                    ...serverSavedAgent.name ? {
+                        name: serverSavedAgent.name
+                    } : {},
+                    ...serverSavedAgent.title ? {
+                        title: serverSavedAgent.title
+                    } : {},
+                    ...serverSavedAgent.description ? {
+                        description: serverSavedAgent.description
+                    } : {},
+                    ...serverSavedAgent.avatarShape ? {
+                        avatarShape: serverSavedAgent.avatarShape
+                    } : {},
+                    ...serverSavedAgent.avatarColor ? {
+                        avatarColor: serverSavedAgent.avatarColor
+                    } : {}
+                } : {};
+                merged = {
+                    ...rec,
+                    ...merged,
+                    ...rec.serverId !== undefined && merged.serverId === undefined ? {
+                        serverId: rec.serverId
+                    } : {},
+                    ...rec.viewerIsOwner !== undefined && merged.viewerIsOwner === undefined ? {
+                        viewerIsOwner: rec.viewerIsOwner
+                    } : {},
+                    ...rec.harness !== undefined && merged.harness === undefined ? {
+                        harness: rec.harness
+                    } : {},
+                    ...savedOverlay,
+                    ...savedProfilePatch
+                };
+            }
             if (usedServerClientState) {
-                return {
+                merged = {
                     ...merged,
                     ...patch.notifyOnAgentUpdates !== undefined ? {
                         notifyOnAgentUpdates: Boolean(patch.notifyOnAgentUpdates)
@@ -30162,11 +30353,50 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             }
             return merged;
         }
-        async function deleteAgent(session, ref) {
-            const rec = await resolveRef(session, ref);
-            await gatewayCall(session, "deleteAgent", {
-                id: rec.id
+        async function deleteAgent(session, ref, extra = {}) {
+            assertGatewayActive(extra.signal);
+            const rec = await resolveRef(session, ref, {
+                signal: extra.signal,
+                appSessionOptions: extra.appSessionOptions,
+                fallbackToBackend: true
             });
+            const creds = resolveBackendCredentials(session, {
+                appSessionOptions: extra.appSessionOptions
+            });
+            if (rec.harness === "temporal" && creds) {
+                const res = await backendCall(creds, "DeleteGrokBotAgent", {
+                    id: rec.id
+                }, {
+                    signal: extra.signal
+                });
+                assertNoServerRefusal(res, "DeleteGrokBotAgent");
+                try {
+                    await gatewayCall(session, "deleteAgent", {
+                        id: rec.id
+                    }, {
+                        signal: extra.signal
+                    });
+                } catch  {}
+                return rec;
+            }
+            try {
+                await gatewayCall(session, "deleteAgent", {
+                    id: rec.id
+                }, {
+                    signal: extra.signal
+                });
+            } catch (boxErr) {
+                if (isDefinitiveSendBoxRefusal(boxErr) && creds) {
+                    const res = await backendCall(creds, "DeleteGrokBotAgent", {
+                        id: rec.id
+                    }, {
+                        signal: extra.signal
+                    });
+                    assertNoServerRefusal(res, "DeleteGrokBotAgent");
+                } else {
+                    throw boxErr;
+                }
+            }
             return rec;
         }
         const SKILL_MAX_BODY_LENGTH = 100000;
@@ -30268,7 +30498,7 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                 ...memberIds
             ];
         }
-        async function backendCreateRoom(session, { name, description, memberAgentIds }, { signal, appSessionOptions, mirrorPollAttempts = 20, mirrorPollDelayMs = 1000 } = {}) {
+        async function backendCreateRoom(session, { name, description, memberAgentIds }, { signal, appSessionOptions } = {}) {
             const creds = resolveBackendCredentials(session, {
                 appSessionOptions
             });
@@ -30290,28 +30520,22 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                     method: "CreateGrokBotRoom"
                 });
             }
-            const attempts = Math.max(1, Math.trunc(Number(mirrorPollAttempts) || 20));
-            for(let attempt = 0; attempt < attempts; attempt++){
-                const rec = (await listAgents(session, {
-                    signal
-                })).find((r)=>r.id === clientNonce);
-                if (rec) return rec;
-                if (attempt + 1 < attempts) {
-                    await sleepWithSignal(mirrorPollDelayMs, signal);
-                    assertGatewayActive(signal);
-                }
-            }
+            const parsed = asServerAgentRecord(data.agent);
             return {
+                ...parsed,
                 id: clientNonce,
-                name,
-                description,
-                memberIds: memberAgentIds,
-                isGroup: true
+                name: parsed?.name || name,
+                description: parsed?.description || description,
+                harness: parsed?.harness || "temporal",
+                isGroup: true,
+                memberIds: parsed?.memberIds?.length ? parsed.memberIds : memberAgentIds
             };
         }
         async function createGroup(session, input, extra = {}) {
             const records = await listAgents(session, {
-                signal: extra.signal
+                signal: extra.signal,
+                appSessionOptions: extra.appSessionOptions,
+                fallbackToBackend: true
             });
             const memberAgentIds = normalizeMemberIds(records, input.memberIds || []);
             const fields = {
@@ -30326,29 +30550,84 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             if (input.title) extras.title = input.title;
             if (input.avatarShape) extras.avatarShape = input.avatarShape;
             if (input.avatarColor) extras.avatarColor = input.avatarColor;
-            if (Object.keys(extras).length && rec?.id) return updateAgent(session, rec.id, extras, extra);
+            if (Object.keys(extras).length && rec?.id) {
+                return updateAgent(session, rec.id, extras, {
+                    ...extra,
+                    resolvedRecord: rec
+                });
+            }
             return rec;
         }
-        async function applyGroupMembers(session, records, group, memberRefs) {
+        async function applyGroupMembers(session, records, group, memberRefs, extra = {}) {
             const memberAgentIds = normalizeMemberIds(records, memberRefs);
-            const data = await gatewayCall(session, "setGroupMembers", {
-                id: group.id,
-                memberAgentIds
+            const creds = resolveBackendCredentials(session, {
+                appSessionOptions: extra.appSessionOptions
             });
-            return unwrapOne(data) || {
-                ...group,
-                memberIds: memberAgentIds,
-                isGroup: true
+            const setViaServer = async ()=>{
+                const data = await backendCall(creds, "SetGrokBotRoomMembers", {
+                    agentId: group.id,
+                    memberAgentIds
+                }, {
+                    signal: extra.signal
+                });
+                assertNoServerRefusal(data, "SetGrokBotRoomMembers");
+                const parsed = asServerAgentRecord(data?.agent);
+                if (parsed && parsed.id) {
+                    return {
+                        ...group,
+                        ...parsed,
+                        id: parsed.id || group.id,
+                        name: parsed.name || group.name,
+                        harness: parsed.harness || group.harness || "temporal",
+                        isGroup: true,
+                        memberIds: parsed.memberIds?.length ? parsed.memberIds : memberAgentIds
+                    };
+                }
+                return {
+                    ...group,
+                    harness: group.harness || "temporal",
+                    memberIds: memberAgentIds,
+                    isGroup: true
+                };
             };
+            if (group.harness === "temporal" && creds) {
+                return setViaServer();
+            }
+            try {
+                const data = await gatewayCall(session, "setGroupMembers", {
+                    id: group.id,
+                    memberAgentIds
+                }, {
+                    signal: extra.signal
+                });
+                return unwrapOne(data) || {
+                    ...group,
+                    memberIds: memberAgentIds,
+                    isGroup: true
+                };
+            } catch (boxErr) {
+                if (isDefinitiveSendBoxRefusal(boxErr) && creds) {
+                    return setViaServer();
+                }
+                throw boxErr;
+            }
         }
-        async function setGroupMembers(session, groupRef, memberRefs) {
-            const records = await listAgents(session);
+        async function setGroupMembers(session, groupRef, memberRefs, extra = {}) {
+            const records = await listAgents(session, {
+                signal: extra.signal,
+                appSessionOptions: extra.appSessionOptions,
+                fallbackToBackend: true
+            });
             const group = resolveFromList(records, groupRef);
             if (!group.isGroup) throw new GatewayError(`"${group.name}" is a bot, not a group.`);
-            return applyGroupMembers(session, records, group, memberRefs);
+            return applyGroupMembers(session, records, group, memberRefs, extra);
         }
-        async function addGroupMember(session, groupRef, memberRef) {
-            const records = await listAgents(session);
+        async function addGroupMember(session, groupRef, memberRef, extra = {}) {
+            const records = await listAgents(session, {
+                signal: extra.signal,
+                appSessionOptions: extra.appSessionOptions,
+                fallbackToBackend: true
+            });
             const group = resolveFromList(records, groupRef);
             if (!group.isGroup) throw new GatewayError(`"${group.name}" is a bot, not a group.`);
             const member = resolveFromList(records, memberRef);
@@ -30358,15 +30637,19 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                     member.id
                 ])
             ];
-            return applyGroupMembers(session, records, group, next);
+            return applyGroupMembers(session, records, group, next, extra);
         }
-        async function removeGroupMember(session, groupRef, memberRef) {
-            const records = await listAgents(session);
+        async function removeGroupMember(session, groupRef, memberRef, extra = {}) {
+            const records = await listAgents(session, {
+                signal: extra.signal,
+                appSessionOptions: extra.appSessionOptions,
+                fallbackToBackend: true
+            });
             const group = resolveFromList(records, groupRef);
             if (!group.isGroup) throw new GatewayError(`"${group.name}" is a bot, not a group.`);
             const member = resolveFromList(records, memberRef);
             const next = group.memberIds.filter((id)=>id !== member.id);
-            return applyGroupMembers(session, records, group, next);
+            return applyGroupMembers(session, records, group, next, extra);
         }
         const SERVER_USER_MESSAGE_DELIVERIES = new Map([
             [
@@ -30696,7 +30979,8 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
         async function sendPrompt(session, ref, prompt, extra = {}) {
             assertGatewayActive(extra.signal);
             const rec = await resolveRef(session, ref, {
-                signal: extra.signal
+                signal: extra.signal,
+                appSessionOptions: extra.appSessionOptions
             });
             const clientNonce = typeof extra.clientNonce === "string" && extra.clientNonce.trim() ? extra.clientNonce.trim() : (0, node_crypto__rspack_import_0.randomUUID)();
             const body = {
@@ -31831,7 +32115,8 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             let listResult;
             try {
                 const agents = await listAgents(session, {
-                    signal: probeDeadline(signal, timeoutMs)
+                    signal: probeDeadline(signal, timeoutMs),
+                    appSessionOptions
                 });
                 const latencyMs = Date.now() - listStart;
                 const bots = agents.filter((a)=>!a.isGroup);

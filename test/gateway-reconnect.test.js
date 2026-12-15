@@ -118,6 +118,7 @@ test("a second hibernation response ends the read instead of looping", async (t)
   let ensures = 0, reads = 0;
   t.mock.method(globalThis, "fetch", async (url) => {
     if (url.endsWith("/EnsureSandBox")) { ensures++; return fresh(); }
+    if (url.endsWith("/ListGrokBotAgents")) return Response.json({ agents: [] });
     reads++;
     return sleeping();
   });
@@ -176,7 +177,11 @@ for (const status of [401, 403, 500]) {
   test(`HTTP ${status} never starts a reconnect`, async (t) => {
     const f = fixture(t);
     let calls = 0;
-    t.mock.method(globalThis, "fetch", async () => { calls++; return new Response("", { status }); });
+    t.mock.method(globalThis, "fetch", async (url) => {
+      if (url.endsWith("/ListGrokBotAgents")) return Response.json({ agents: [] });
+      calls++;
+      return new Response("", { status });
+    });
     await assert.rejects(listAgents(await connectGateway(f)), { status });
     assert.equal(calls, 1);
   });
@@ -186,9 +191,17 @@ test("generic 417 and transport errors do not reconnect", async (t) => {
   const f = fixture(t);
   const session = await connectGateway(f);
   let calls = 0;
-  t.mock.method(globalThis, "fetch", async () => { calls++; return new Response("", { status: 417 }); });
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (url.endsWith("/ListGrokBotAgents")) return Response.json({ agents: [] });
+    calls++;
+    return new Response("", { status: 417 });
+  });
   await assert.rejects(listAgents(session), { status: 417 });
-  t.mock.method(globalThis, "fetch", async () => { calls++; throw new TypeError("fetch failed"); });
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (url.endsWith("/ListGrokBotAgents")) return Response.json({ agents: [] });
+    calls++;
+    throw new TypeError("fetch failed");
+  });
   await assert.rejects(listAgents(session), /fetch failed/);
   assert.equal(calls, 2);
 });
@@ -234,6 +247,7 @@ test("refreshed destinations remain subject to credential-host policy", async (t
   const session = await connectGateway(f);
   let calls = 0;
   t.mock.method(globalThis, "fetch", async (url) => {
+    if (url.endsWith("/ListGrokBotAgents")) return Response.json({ agents: [] });
     calls++;
     if (url.endsWith("/EnsureSandBox")) return Response.json({ gatewayUrl: "https://untrusted.invalid", gatewayToken: "new" });
     return sleeping();
@@ -267,6 +281,7 @@ for (const operation of ["sendPrompt", "createAgent"]) {
     let writes = 0, ensures = 0;
     t.mock.method(globalThis, "fetch", async (url) => {
       if (url.endsWith("/EnsureSandBox")) { ensures++; return fresh(); }
+      if (url.endsWith("/ListGrokBotAgents")) return Response.json({ agents: [] });
       if (url.endsWith("/listAgents")) return Response.json(roster);
       writes++;
       return sleeping();
@@ -342,6 +357,7 @@ test("404 pod_not_found read reconnects once via EnsureSandBox and forwards x-an
       ensures++;
       return fresh();
     }
+    if (url.endsWith("/ListGrokBotAgents")) return Response.json({ agents: [] });
     reads++;
     if (url.startsWith("http://127.0.0.1:1341/")) return podNotFound();
     assert.equal(options.headers.authorization, "Bearer new-gateway");
@@ -364,6 +380,7 @@ test("404 pod_not_found without x-anyrun-error-source still reconnects once and 
       ensures++;
       return fresh();
     }
+    if (url.endsWith("/ListGrokBotAgents")) return Response.json({ agents: [] });
     reads++;
     return new Response("The request could not be routed", {
       status: 404,
@@ -378,7 +395,8 @@ test("404 pod_not_found without x-anyrun-error-source still reconnects once and 
 test("generic 404 without pod_not_found header never reconnects", async (t) => {
   const f = fixture(t);
   let calls = 0;
-  t.mock.method(globalThis, "fetch", async () => {
+  t.mock.method(globalThis, "fetch", async (url) => {
+    if (url.endsWith("/ListGrokBotAgents")) return Response.json({ agents: [] });
     calls++;
     return new Response("Not Found", { status: 404 });
   });
@@ -392,6 +410,7 @@ for (const operation of ["sendPrompt", "createAgent"]) {
     let writes = 0, ensures = 0;
     t.mock.method(globalThis, "fetch", async (url) => {
       if (url.endsWith("/EnsureSandBox")) { ensures++; return fresh(); }
+      if (url.endsWith("/ListGrokBotAgents")) return Response.json({ agents: [] });
       if (url.endsWith("/listAgents")) return Response.json(roster);
       writes++;
       return podNotFound();

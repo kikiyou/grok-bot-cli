@@ -2,6 +2,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   addGroupMember,
+  connectGateway,
   createGroup,
   removeGroupMember,
   setGroupMembers,
@@ -113,4 +114,139 @@ test("add and remove send valid updated membership", async (t) => {
     { id: group.id, memberAgentIds: [bots[0].id, bots[1].id, bots[2].id] },
     { id: group.id, memberAgentIds: [bots[1].id] },
   ]);
+});
+
+function withEnv(t, overrides) {
+  const keys = Object.keys(overrides);
+  const prev = Object.fromEntries(keys.map((k) => [k, process.env[k]]));
+  for (const [k, v] of Object.entries(overrides)) {
+    if (v === null || v === undefined) delete process.env[k];
+    else process.env[k] = v;
+  }
+  t.after(() => {
+    for (const [k, v] of Object.entries(prev)) {
+      if (v === undefined) delete process.env[k];
+      else process.env[k] = v;
+    }
+  });
+}
+
+test("setGroupMembers, addGroupMember, and removeGroupMember route temporal rooms to SetGrokBotRoomMembers", async (t) => {
+  withEnv(t, {
+    CURSOR_ACCESS_TOKEN: "test-access",
+    CURSOR_API_BASE_URL: "http://127.0.0.1:1341",
+    GROK_BOT_GATEWAY_URL: null,
+    GROK_BOT_GATEWAY_TOKEN: null,
+  });
+  let serverRoom = {
+    id: "9300",
+    agentId: "room-temporal-1",
+    name: "CloudSquad",
+    kind: "GROK_BOT_AGENT_KIND_ROOM",
+    harness: "temporal",
+    viewerIsOwner: true,
+    memberAgentIds: [bots[0].id],
+  };
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    const method = new URL(url).pathname.split("/").pop();
+    const body = JSON.parse(options.body);
+    calls.push({ method, url: String(url), body });
+    if (method === "EnsureSandBox") {
+      return new Response(JSON.stringify({ gatewayUrl: "http://127.0.0.1:1340", gatewayToken: "gw" }), { status: 200 });
+    }
+    // Box does NOT contain the pure server room.
+    if (method === "listAgents") {
+      return new Response(JSON.stringify({ agents: bots }), { status: 200 });
+    }
+    if (method === "ListGrokBotAgents") {
+      return new Response(JSON.stringify({ agents: [serverRoom] }), { status: 200 });
+    }
+    if (method === "SetGrokBotRoomMembers") {
+      serverRoom = { ...serverRoom, memberAgentIds: body.memberAgentIds };
+      return new Response(JSON.stringify({ agent: serverRoom }), { status: 200 });
+    }
+    return new Response(JSON.stringify({ error: `unexpected ${method}` }), { status: 500 });
+  });
+
+  const live = await connectGateway({ appSessionOptions: { home: "/nonexistent-home" } });
+
+  const added = await addGroupMember(live, "CloudSquad", bots[1].name);
+  assert.deepEqual(added.memberIds, [bots[0].id, bots[1].id]);
+  assert.equal(added.harness, "temporal");
+
+  const removed = await removeGroupMember(live, "CloudSquad", bots[0].id);
+  assert.deepEqual(removed.memberIds, [bots[1].id]);
+
+  const replaced = await setGroupMembers(live, "CloudSquad", [bots[0].name, bots[2].name]);
+  assert.deepEqual(replaced.memberIds, [bots[0].id, bots[2].id]);
+
+  // Validation still blocks invalid mutations before hitting SetGrokBotRoomMembers.
+  const serverMutCountBefore = calls.filter((c) => c.method === "SetGrokBotRoomMembers").length;
+  await assert.rejects(setGroupMembers(live, "CloudSquad", []), /at least one existing member/);
+  await assert.rejects(setGroupMembers(live, "CloudSquad", ["CloudSquad"]), /Nested groups/);
+  await assert.rejects(setGroupMembers(live, "CloudSquad", bots.map((b) => b.id)), /at most 6 members/);
+  assert.equal(calls.filter((c) => c.method === "SetGrokBotRoomMembers").length, serverMutCountBefore);
+  assert.equal(calls.some((c) => c.method === "setGroupMembers"), false, "temporal room must not call box setGroupMembers");
+
+  const setCalls = calls.filter((c) => c.method === "SetGrokBotRoomMembers");
+  assert.equal(setCalls.length, 3);
+  assert.match(setCalls[0].url, /\/aiserver\.v1\.GrokBotService\/SetGrokBotRoomMembers$/);
+  assert.deepEqual(setCalls.map((c) => c.body), [
+    { agentId: "room-temporal-1", memberAgentIds: [bots[0].id, bots[1].id] },
+    { agentId: "room-temporal-1", memberAgentIds: [bots[1].id] },
+    { agentId: "room-temporal-1", memberAgentIds: [bots[0].id, bots[2].id] },
+  ]);
+});
+
+test("setGroupMembers falls back to SetGrokBotRoomMembers on box refusal and honors override isolation", async (t) => {
+  withEnv(t, {
+    CURSOR_ACCESS_TOKEN: "test-access",
+    CURSOR_API_BASE_URL: "http://127.0.0.1:1341",
+    GROK_BOT_GATEWAY_URL: null,
+    GROK_BOT_GATEWAY_TOKEN: null,
+  });
+  const calls = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    const method = new URL(url).pathname.split("/").pop();
+    const body = JSON.parse(options.body);
+    calls.push({ method, url: String(url), body });
+    if (method === "EnsureSandBox") return new Response(JSON.stringify({ gatewayUrl: "http://127.0.0.1:1340", gatewayToken: "gw" }), { status: 200 });
+    if (method === "listAgents") return new Response(JSON.stringify({ agents: [...bots, group] }), { status: 200 });
+    if (method === "ListGrokBotAgents") return new Response(JSON.stringify({ agents: [] }), { status: 200 });
+    if (method === "setGroupMembers") return new Response(JSON.stringify({ message: "A Sand box session is not permitted" }), { status: 502 });
+    if (method === "SetGrokBotRoomMembers") {
+      return new Response(JSON.stringify({
+        agent: { id: "9301", agentId: body.agentId, name: group.name, kind: "GROK_BOT_AGENT_KIND_ROOM", harness: "temporal", memberAgentIds: body.memberAgentIds },
+      }), { status: 200 });
+    }
+    return new Response("{}", { status: 200 });
+  });
+  const live = await connectGateway({ appSessionOptions: { home: "/nonexistent-home" } });
+  const updated = await setGroupMembers(live, group.name, [bots[0].id, bots[1].id]);
+  assert.deepEqual(updated.memberIds, [bots[0].id, bots[1].id]);
+  assert.equal(calls.some((c) => c.method === "SetGrokBotRoomMembers"), true);
+
+  // Override session must stay on box setGroupMembers and never borrow CURSOR_ACCESS_TOKEN.
+  withEnv(t, {
+    CURSOR_ACCESS_TOKEN: "should-not-be-used",
+    CURSOR_API_BASE_URL: "http://127.0.0.1:1341",
+    GROK_BOT_GATEWAY_URL: "http://127.0.0.1:1340",
+    GROK_BOT_GATEWAY_TOKEN: "override-token",
+  });
+  const overrideCalls = [];
+  t.mock.method(globalThis, "fetch", async (url, options) => {
+    const method = new URL(url).pathname.split("/").pop();
+    const body = JSON.parse(options.body);
+    overrideCalls.push({ method, url: String(url), body });
+    if (method === "listAgents") {
+      return new Response(JSON.stringify({ agents: [...bots, { ...group, harness: "temporal" }] }), { status: 200 });
+    }
+    return new Response(JSON.stringify({ agent: { ...group, memberIds: body.memberAgentIds } }), { status: 200 });
+  });
+  const overrideSession = await connectGateway();
+  const boxResult = await setGroupMembers(overrideSession, group.name, [bots[0].id, bots[1].id]);
+  assert.deepEqual(boxResult.memberIds, [bots[0].id, bots[1].id]);
+  assert.equal(overrideCalls.some((c) => c.url.includes("GrokBotService")), false);
+  assert.equal(overrideCalls.some((c) => c.method === "setGroupMembers"), true);
 });
