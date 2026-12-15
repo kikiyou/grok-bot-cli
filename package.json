@@ -1,6 +1,6 @@
 {
   "name": "@tea-agent/grok-bot-cli",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "description": "Unofficial community-maintained fork: CLI and Agent Bundle plugin for Grok Bot agents and groups: create, update, message, inspect threads, and automate cleanup",
   "type": "module",
   "publishConfig": {
