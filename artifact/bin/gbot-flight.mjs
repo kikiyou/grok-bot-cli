@@ -26989,6 +26989,9 @@ var __webpack_modules__ = {
         function finiteNumber(value) {
             return typeof value === "number" && Number.isFinite(value) ? value : undefined;
         }
+        function isPlainObject(value) {
+            return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+        }
         function createSecretDecryptor({ platform, home, env, getKeychainPassword, unprotectData }) {
             let windowsKey;
             let cachedPassword;
@@ -27061,6 +27064,9 @@ var __webpack_modules__ = {
             return null;
         }
         function selectDescriptorEntry(wrapped, { accountScope, home, platform, env, decrypt } = {}) {
+            if (!isPlainObject(wrapped)) {
+                throw new GrokBotGatewaySessionError("MISSING_ENCRYPTED_PAYLOAD", "Grok Bot gateway descriptor is missing an encrypted payload.");
+            }
             if (wrapped.version != null && ![
                 1,
                 2,
@@ -27071,8 +27077,9 @@ var __webpack_modules__ = {
             }
             let entry;
             let entryKey;
+            let savedAtMs;
             if (wrapped.version === 2 || wrapped.version === 3 || wrapped.version === 4) {
-                const entriesMap = wrapped.entries && typeof wrapped.entries === "object" && !Array.isArray(wrapped.entries) ? wrapped.entries : {};
+                const entriesMap = isPlainObject(wrapped.entries) ? wrapped.entries : {};
                 const keys = Object.keys(entriesMap);
                 if (keys.length === 0) {
                     throw new GrokBotGatewaySessionError("EMPTY_ENTRIES", "Grok Bot gateway descriptor has no saved gateway entries.");
@@ -27100,8 +27107,17 @@ var __webpack_modules__ = {
                     entryKey = matched;
                     entry = entriesMap[matched];
                 }
+                if (wrapped.version === 4) {
+                    if (!isPlainObject(entry) || typeof entry.savedAtMs !== "number" || !Number.isFinite(entry.savedAtMs)) {
+                        throw new GrokBotGatewaySessionError("INVALID_ENTRY", "Grok Bot gateway descriptor entry is missing a valid savedAtMs timestamp.");
+                    }
+                    savedAtMs = entry.savedAtMs;
+                } else {
+                    savedAtMs = finiteNumber(entry?.savedAtMs);
+                }
             } else {
                 entry = wrapped;
+                savedAtMs = finiteNumber(entry?.savedAtMs);
             }
             const encrypted = entry?.encrypted;
             if (typeof encrypted !== "string" || !encrypted) {
@@ -27110,7 +27126,7 @@ var __webpack_modules__ = {
             return {
                 entryKey,
                 encrypted,
-                savedAtMs: finiteNumber(entry?.savedAtMs)
+                savedAtMs
             };
         }
         function safeStorageKey(password, platform) {
@@ -27341,7 +27357,7 @@ var __webpack_modules__ = {
                 }
             };
         }
-        function loadGrokBotGatewaySessionDetailed({ platform = process.platform, home = (0, node_os__rspack_import_3.homedir)(), env = process.env, appData, accountScope, nowMs = Date.now(), getKeychainPassword = readKeychainPassword, unprotectData = unprotectWithDpapi } = {}) {
+        function loadGrokBotGatewaySessionDetailed({ platform = process.platform, home = (0, node_os__rspack_import_3.homedir)(), env = process.env, appData, accountScope, nowMs, now = Date.now, maxAgeMs = GATEWAY_DESCRIPTOR_TTL_MS, getKeychainPassword = readKeychainPassword, unprotectData = unprotectWithDpapi } = {}) {
             if (!SUPPORTED_PLATFORMS.has(platform)) return null;
             const effectiveEnv = sessionEnv({
                 env,
@@ -27364,8 +27380,9 @@ var __webpack_modules__ = {
                 env: effectiveEnv,
                 decrypt
             });
-            const effectiveNow = finiteNumber(nowMs) ?? Date.now();
-            if (savedAtMs !== undefined && effectiveNow - savedAtMs > GATEWAY_DESCRIPTOR_TTL_MS) {
+            const effectiveNow = finiteNumber(nowMs) ?? (typeof now === "function" ? finiteNumber(now()) : undefined) ?? Date.now();
+            const effectiveMaxAgeMs = finiteNumber(maxAgeMs) ?? GATEWAY_DESCRIPTOR_TTL_MS;
+            if (savedAtMs !== undefined && effectiveNow - savedAtMs > effectiveMaxAgeMs) {
                 throw new GrokBotGatewaySessionError("EXPIRED_DESCRIPTOR", "Grok Bot gateway descriptor has expired (older than 7 days).", {
                     stale: true,
                     savedAtMs,
@@ -27374,24 +27391,33 @@ var __webpack_modules__ = {
             }
             const clear = decrypt(encrypted);
             const descriptor = JSON.parse(clear);
-            if (!descriptor.baseUrl || !descriptor.token) {
+            if (!isPlainObject(descriptor) || typeof descriptor.baseUrl !== "string" || !descriptor.baseUrl.trim() || typeof descriptor.token !== "string" || !descriptor.token.trim()) {
                 throw new GrokBotGatewaySessionError("INCOMPLETE_DESCRIPTOR", "Decrypted Grok Bot gateway descriptor is incomplete.");
             }
-            const authorizationRefreshAtMs = finiteNumber(descriptor.authorizationRefreshAtMs);
-            if (authorizationRefreshAtMs !== undefined && effectiveNow >= authorizationRefreshAtMs) {
-                throw new GrokBotGatewaySessionError("EXPIRED_DESCRIPTOR", "Grok Bot gateway descriptor authorization has expired.", {
-                    stale: true,
-                    ...savedAtMs !== undefined ? {
-                        savedAtMs,
-                        ageMs: Math.max(0, effectiveNow - savedAtMs)
-                    } : {},
-                    authorizationRefreshAtMs
-                });
+            if (descriptor.headers !== undefined && (!isPlainObject(descriptor.headers) || !Object.values(descriptor.headers).every((value)=>typeof value === "string"))) {
+                throw new GrokBotGatewaySessionError("INCOMPLETE_DESCRIPTOR", "Decrypted Grok Bot gateway descriptor has invalid headers.");
+            }
+            let authorizationRefreshAtMs;
+            if (descriptor.authorizationRefreshAtMs !== undefined) {
+                if (typeof descriptor.authorizationRefreshAtMs !== "number" || !Number.isFinite(descriptor.authorizationRefreshAtMs)) {
+                    throw new GrokBotGatewaySessionError("INCOMPLETE_DESCRIPTOR", "Decrypted Grok Bot gateway descriptor has an invalid authorizationRefreshAtMs timestamp.");
+                }
+                authorizationRefreshAtMs = descriptor.authorizationRefreshAtMs;
+                if (effectiveNow >= authorizationRefreshAtMs) {
+                    throw new GrokBotGatewaySessionError("EXPIRED_DESCRIPTOR", "Grok Bot gateway descriptor authorization has expired.", {
+                        stale: true,
+                        ...savedAtMs !== undefined ? {
+                            savedAtMs,
+                            ageMs: Math.max(0, effectiveNow - savedAtMs)
+                        } : {},
+                        authorizationRefreshAtMs
+                    });
+                }
             }
             return {
                 session: {
-                    gatewayUrl: String(descriptor.baseUrl).replace(/\/$/, ""),
-                    gatewayToken: String(descriptor.token),
+                    gatewayUrl: descriptor.baseUrl.trim().replace(/\/$/, ""),
+                    gatewayToken: descriptor.token.trim(),
                     headers: descriptor.headers ?? {}
                 },
                 meta: {
@@ -27425,6 +27451,8 @@ var __webpack_modules__ = {
                     return "Multiple cached gateway entries exist without a matching active account scope. Sign in to the active account in Grok Bot desktop, or set CURSOR_ACCESS_TOKEN / GROK_BOT_GATEWAY_URL + GROK_BOT_GATEWAY_TOKEN.";
                 case "KEYCHAIN_TIMEOUT":
                     return "Timed out waiting for the OS keychain/keyring/DPAPI. Unlock your keyring (or avoid a blocked headless Secret Service), or set CURSOR_ACCESS_TOKEN.";
+                case "INVALID_ENTRY":
+                    return "Gateway descriptor entry is malformed (missing or invalid savedAtMs). Re-open Grok Bot desktop to regenerate gateway-descriptor.json, or set CURSOR_ACCESS_TOKEN.";
                 case "MISSING_ENCRYPTED_PAYLOAD":
                     return "Gateway descriptor is missing its encrypted payload. Re-open Grok Bot desktop to regenerate it.";
                 case "INCOMPLETE_DESCRIPTOR":
@@ -31627,6 +31655,8 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
         function asServerAgentRecord(agent) {
             if (!agent) return null;
             const id = agent.agentId || agent.agent_id || agent.id;
+            const serverId = agent.id != null && agent.id !== "" ? String(agent.id) : undefined;
+            const viewerIsOwner = agent.viewerIsOwner ?? agent.viewer_is_owner;
             const memberIds = agent.memberAgentIds || agent.member_agent_ids || agent.memberIds || [];
             const harness = typeof agent.harness === "string" && agent.harness ? agent.harness : undefined;
             const rawKind = agent.kind;
@@ -31634,6 +31664,12 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             const isAgent = rawKind === 1 || rawKind === "1" || rawKind === "AGENT" || rawKind === "GROK_BOT_AGENT_KIND_AGENT";
             return {
                 id,
+                ...serverId !== undefined ? {
+                    serverId
+                } : {},
+                ...viewerIsOwner !== undefined ? {
+                    viewerIsOwner: Boolean(viewerIsOwner)
+                } : {},
                 name: agent.name || "",
                 title: agent.title || "",
                 description: agent.description || "",
@@ -31651,8 +31687,8 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             "gateway-not-found",
             "gateway-unavailable"
         ]);
-        async function listServerAgents(session, { signal, appSessionOptions } = {}) {
-            const creds = resolveBackendCredentials(session, {
+        async function listServerAgents(session, { signal, appSessionOptions, credentials } = {}) {
+            const creds = credentials !== undefined ? credentials : resolveBackendCredentials(session, {
                 appSessionOptions
             });
             if (!creds) {
@@ -31725,8 +31761,29 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             });
             return unwrapOne(data);
         }
+        const PROFILE_FIELDS = [
+            "name",
+            "description",
+            "title",
+            "avatarShape",
+            "avatarColor"
+        ];
+        async function ownedServerAgentId(session, agentId, { signal, appSessionOptions, credentials } = {}) {
+            const creds = credentials !== undefined ? credentials : resolveBackendCredentials(session, {
+                appSessionOptions
+            });
+            if (!creds) return null;
+            const agents = await listServerAgents(session, {
+                signal,
+                appSessionOptions,
+                credentials: creds
+            });
+            const agent = agents.find((a)=>a.id === agentId);
+            return agent && agent.viewerIsOwner !== false && agent.harness === "temporal" && agent.serverId ? agent.serverId : null;
+        }
         async function updateAgent(session, ref, patch = {}, extra = {}) {
-            const hasProfilePatch = patch.name !== undefined || patch.description !== undefined || patch.title !== undefined || patch.avatarShape !== undefined || patch.avatarColor !== undefined;
+            const editedFields = PROFILE_FIELDS.filter((field)=>patch[field] !== undefined);
+            const hasProfilePatch = editedFields.length > 0;
             const hasClientStatePatch = patch.notifyOnAgentUpdates !== undefined || patch.hiddenFromSidebar !== undefined;
             const rec = await resolveRef(session, ref, {
                 signal: extra.signal,
@@ -31736,7 +31793,10 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             if (patch.name !== undefined && !String(patch.name).trim()) {
                 throw new GatewayError("Name cannot be blank.");
             }
-            if (hasProfilePatch || !hasClientStatePatch) {
+            const creds = hasProfilePatch || hasClientStatePatch ? resolveBackendCredentials(session, {
+                appSessionOptions: extra.appSessionOptions
+            }) : null;
+            if (hasProfilePatch) {
                 const profile = {
                     name: patch.name !== undefined ? String(patch.name).trim() : rec.name,
                     description: patch.description !== undefined ? String(patch.description) : rec.description
@@ -31744,9 +31804,38 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                 if (patch.title !== undefined) profile.title = String(patch.title);
                 if (patch.avatarShape !== undefined) profile.avatarShape = assertAvatar("shape", patch.avatarShape, _store_js__rspack_import_3.Jb);
                 if (patch.avatarColor !== undefined) profile.avatarColor = assertAvatar("color", patch.avatarColor, _store_js__rspack_import_3.T7);
+                let held = {};
+                const serverId = await ownedServerAgentId(session, rec.id, {
+                    signal: extra.signal,
+                    appSessionOptions: extra.appSessionOptions,
+                    credentials: creds
+                });
+                if (serverId) {
+                    const changed = Object.fromEntries(editedFields.map((field)=>[
+                            field,
+                            profile[field]
+                        ]));
+                    const saved = await backendCall(creds, "UpdateGrokBotAgent", {
+                        id: serverId,
+                        ...changed,
+                        partialUpdate: true
+                    }, {
+                        signal: extra.signal
+                    });
+                    assertNoServerRefusal(saved, "UpdateGrokBotAgent");
+                    const savedAtMs = Number(pick(saved?.agent, "updatedAtMs", "updated_at_ms"));
+                    held = {
+                        serverHeldFields: editedFields,
+                        ...Number.isFinite(savedAtMs) && savedAtMs > 0 ? {
+                            serverSavedAtMs: savedAtMs
+                        } : {}
+                    };
+                }
                 await gatewayCall(session, "updateAgent", {
                     id: rec.id,
-                    profile
+                    profile,
+                    editedFields,
+                    ...held
                 }, {
                     signal: extra.signal
                 });
@@ -31762,9 +31851,6 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                         hiddenFromSidebar: Boolean(patch.hiddenFromSidebar)
                     } : {}
                 };
-                const creds = resolveBackendCredentials(session, {
-                    appSessionOptions: extra.appSessionOptions
-                });
                 if (rec.harness === "temporal" && creds) {
                     await backendCall(creds, "SetGrokBotAgentClientState", clientStatePayload, {
                         signal: extra.signal
@@ -31925,20 +32011,65 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                 ...memberIds
             ];
         }
-        async function createGroup(session, input) {
-            const records = await listAgents(session);
+        async function backendCreateRoom(session, { name, description, memberAgentIds }, { signal, appSessionOptions, mirrorPollAttempts = 20, mirrorPollDelayMs = 1000 } = {}) {
+            const creds = resolveBackendCredentials(session, {
+                appSessionOptions
+            });
+            if (!creds) return null;
+            const clientNonce = (0, node_crypto__rspack_import_0.randomUUID)();
+            const data = await backendCall(creds, "CreateGrokBotRoom", {
+                agentId: clientNonce,
+                name,
+                description,
+                memberAgentIds,
+                humanMemberUserIds: []
+            }, {
+                signal
+            });
+            assertNoServerRefusal(data, "CreateGrokBotRoom");
+            const confirmedAgentId = pick(data?.agent, "agentId", "agent_id");
+            if (confirmedAgentId !== clientNonce) {
+                throw new GatewayError("CreateGrokBotRoom did not confirm the new group's id", {
+                    method: "CreateGrokBotRoom"
+                });
+            }
+            const attempts = Math.max(1, Math.trunc(Number(mirrorPollAttempts) || 20));
+            for(let attempt = 0; attempt < attempts; attempt++){
+                const rec = (await listAgents(session, {
+                    signal
+                })).find((r)=>r.id === clientNonce);
+                if (rec) return rec;
+                if (attempt + 1 < attempts) {
+                    await sleepWithSignal(mirrorPollDelayMs, signal);
+                    assertGatewayActive(signal);
+                }
+            }
+            return {
+                id: clientNonce,
+                name,
+                description,
+                memberIds: memberAgentIds,
+                isGroup: true
+            };
+        }
+        async function createGroup(session, input, extra = {}) {
+            const records = await listAgents(session, {
+                signal: extra.signal
+            });
             const memberAgentIds = normalizeMemberIds(records, input.memberIds || []);
-            const data = await gatewayCall(session, "createGroup", {
+            const fields = {
                 name: input.name,
                 description: input.description || "",
                 memberAgentIds
-            });
-            const rec = unwrapOne(data);
+            };
+            const rec = await backendCreateRoom(session, fields, extra) ?? unwrapOne(await gatewayCall(session, "createGroup", fields, {
+                signal: extra.signal
+            }));
             const extras = {};
             if (input.title) extras.title = input.title;
             if (input.avatarShape) extras.avatarShape = input.avatarShape;
             if (input.avatarColor) extras.avatarColor = input.avatarColor;
-            if (Object.keys(extras).length && rec?.id) return updateAgent(session, rec.id, extras);
+            if (Object.keys(extras).length && rec?.id) return updateAgent(session, rec.id, extras, extra);
             return rec;
         }
         async function applyGroupMembers(session, records, group, memberRefs) {

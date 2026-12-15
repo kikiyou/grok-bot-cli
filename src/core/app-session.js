@@ -30,6 +30,10 @@ function finiteNumber(value) {
   return typeof value === "number" && Number.isFinite(value) ? value : undefined;
 }
 
+function isPlainObject(value) {
+  return Boolean(value) && typeof value === "object" && !Array.isArray(value);
+}
+
 function createSecretDecryptor({ platform, home, env, getKeychainPassword, unprotectData }) {
   let windowsKey;
   let cachedPassword;
@@ -92,6 +96,12 @@ function resolveAccountScopeKey(entriesMap, { home, platform, env, decrypt }) {
 }
 
 function selectDescriptorEntry(wrapped, { accountScope, home, platform, env, decrypt } = {}) {
+  if (!isPlainObject(wrapped)) {
+    throw new GrokBotGatewaySessionError(
+      "MISSING_ENCRYPTED_PAYLOAD",
+      "Grok Bot gateway descriptor is missing an encrypted payload.",
+    );
+  }
   if (wrapped.version != null && ![1, 2, 3, 4].includes(wrapped.version)) {
     throw new GrokBotGatewaySessionError(
       "UNSUPPORTED_VERSION",
@@ -100,10 +110,9 @@ function selectDescriptorEntry(wrapped, { accountScope, home, platform, env, dec
   }
   let entry;
   let entryKey;
+  let savedAtMs;
   if (wrapped.version === 2 || wrapped.version === 3 || wrapped.version === 4) {
-    const entriesMap = wrapped.entries && typeof wrapped.entries === "object" && !Array.isArray(wrapped.entries)
-      ? wrapped.entries
-      : {};
+    const entriesMap = isPlainObject(wrapped.entries) ? wrapped.entries : {};
     const keys = Object.keys(entriesMap);
     if (keys.length === 0) {
       throw new GrokBotGatewaySessionError(
@@ -137,8 +146,20 @@ function selectDescriptorEntry(wrapped, { accountScope, home, platform, env, dec
       entryKey = matched;
       entry = entriesMap[matched];
     }
+    if (wrapped.version === 4) {
+      if (!isPlainObject(entry) || typeof entry.savedAtMs !== "number" || !Number.isFinite(entry.savedAtMs)) {
+        throw new GrokBotGatewaySessionError(
+          "INVALID_ENTRY",
+          "Grok Bot gateway descriptor entry is missing a valid savedAtMs timestamp.",
+        );
+      }
+      savedAtMs = entry.savedAtMs;
+    } else {
+      savedAtMs = finiteNumber(entry?.savedAtMs);
+    }
   } else {
     entry = wrapped;
+    savedAtMs = finiteNumber(entry?.savedAtMs);
   }
   const encrypted = entry?.encrypted;
   if (typeof encrypted !== "string" || !encrypted) {
@@ -150,7 +171,7 @@ function selectDescriptorEntry(wrapped, { accountScope, home, platform, env, dec
   return {
     entryKey,
     encrypted,
-    savedAtMs: finiteNumber(entry?.savedAtMs),
+    savedAtMs,
   };
 }
 
@@ -405,7 +426,9 @@ function loadGrokBotGatewaySessionDetailed({
   env = process.env,
   appData,
   accountScope,
-  nowMs = Date.now(),
+  nowMs,
+  now = Date.now,
+  maxAgeMs = GATEWAY_DESCRIPTOR_TTL_MS,
   getKeychainPassword = readKeychainPassword,
   unprotectData = unprotectWithDpapi,
 } = {}) {
@@ -424,8 +447,9 @@ function loadGrokBotGatewaySessionDetailed({
     env: effectiveEnv,
     decrypt,
   });
-  const effectiveNow = finiteNumber(nowMs) ?? Date.now();
-  if (savedAtMs !== undefined && effectiveNow - savedAtMs > GATEWAY_DESCRIPTOR_TTL_MS) {
+  const effectiveNow = finiteNumber(nowMs) ?? (typeof now === "function" ? finiteNumber(now()) : undefined) ?? Date.now();
+  const effectiveMaxAgeMs = finiteNumber(maxAgeMs) ?? GATEWAY_DESCRIPTOR_TTL_MS;
+  if (savedAtMs !== undefined && effectiveNow - savedAtMs > effectiveMaxAgeMs) {
     throw new GrokBotGatewaySessionError(
       "EXPIRED_DESCRIPTOR",
       "Grok Bot gateway descriptor has expired (older than 7 days).",
@@ -435,29 +459,52 @@ function loadGrokBotGatewaySessionDetailed({
 
   const clear = decrypt(encrypted);
   const descriptor = JSON.parse(clear);
-  if (!descriptor.baseUrl || !descriptor.token) {
+  // Request headers require a non-empty gateway bearer token, so keep token required.
+  if (
+    !isPlainObject(descriptor) ||
+    typeof descriptor.baseUrl !== "string" || !descriptor.baseUrl.trim() ||
+    typeof descriptor.token !== "string" || !descriptor.token.trim()
+  ) {
     throw new GrokBotGatewaySessionError(
       "INCOMPLETE_DESCRIPTOR",
       "Decrypted Grok Bot gateway descriptor is incomplete.",
     );
   }
-  const authorizationRefreshAtMs = finiteNumber(descriptor.authorizationRefreshAtMs);
-  if (authorizationRefreshAtMs !== undefined && effectiveNow >= authorizationRefreshAtMs) {
+  if (
+    descriptor.headers !== undefined &&
+    (!isPlainObject(descriptor.headers) || !Object.values(descriptor.headers).every((value) => typeof value === "string"))
+  ) {
     throw new GrokBotGatewaySessionError(
-      "EXPIRED_DESCRIPTOR",
-      "Grok Bot gateway descriptor authorization has expired.",
-      {
-        stale: true,
-        ...(savedAtMs !== undefined ? { savedAtMs, ageMs: Math.max(0, effectiveNow - savedAtMs) } : {}),
-        authorizationRefreshAtMs,
-      },
+      "INCOMPLETE_DESCRIPTOR",
+      "Decrypted Grok Bot gateway descriptor has invalid headers.",
     );
+  }
+  let authorizationRefreshAtMs;
+  if (descriptor.authorizationRefreshAtMs !== undefined) {
+    if (typeof descriptor.authorizationRefreshAtMs !== "number" || !Number.isFinite(descriptor.authorizationRefreshAtMs)) {
+      throw new GrokBotGatewaySessionError(
+        "INCOMPLETE_DESCRIPTOR",
+        "Decrypted Grok Bot gateway descriptor has an invalid authorizationRefreshAtMs timestamp.",
+      );
+    }
+    authorizationRefreshAtMs = descriptor.authorizationRefreshAtMs;
+    if (effectiveNow >= authorizationRefreshAtMs) {
+      throw new GrokBotGatewaySessionError(
+        "EXPIRED_DESCRIPTOR",
+        "Grok Bot gateway descriptor authorization has expired.",
+        {
+          stale: true,
+          ...(savedAtMs !== undefined ? { savedAtMs, ageMs: Math.max(0, effectiveNow - savedAtMs) } : {}),
+          authorizationRefreshAtMs,
+        },
+      );
+    }
   }
 
   return {
     session: {
-      gatewayUrl: String(descriptor.baseUrl).replace(/\/$/, ""),
-      gatewayToken: String(descriptor.token),
+      gatewayUrl: descriptor.baseUrl.trim().replace(/\/$/, ""),
+      gatewayToken: descriptor.token.trim(),
       headers: descriptor.headers ?? {},
     },
     meta: {
@@ -492,6 +539,8 @@ export function descriptorErrorHint(code, version) {
       return "Multiple cached gateway entries exist without a matching active account scope. Sign in to the active account in Grok Bot desktop, or set CURSOR_ACCESS_TOKEN / GROK_BOT_GATEWAY_URL + GROK_BOT_GATEWAY_TOKEN.";
     case "KEYCHAIN_TIMEOUT":
       return "Timed out waiting for the OS keychain/keyring/DPAPI. Unlock your keyring (or avoid a blocked headless Secret Service), or set CURSOR_ACCESS_TOKEN.";
+    case "INVALID_ENTRY":
+      return "Gateway descriptor entry is malformed (missing or invalid savedAtMs). Re-open Grok Bot desktop to regenerate gateway-descriptor.json, or set CURSOR_ACCESS_TOKEN.";
     case "MISSING_ENCRYPTED_PAYLOAD":
       return "Gateway descriptor is missing its encrypted payload. Re-open Grok Bot desktop to regenerate it.";
     case "INCOMPLETE_DESCRIPTOR":
