@@ -33145,7 +33145,7 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
     },
     "./package.json" (module) {
         module.exports = {
-            "rE": "0.13.1"
+            "rE": "0.13.2"
         };
     }
 };
@@ -33258,7 +33258,7 @@ globalThis.__rspack_rsc_manifest__ ??= Object.freeze({
 });
 if (node_worker_threads__rspack_import_0.parentPort === null) throw new Error('Generated Flight worker requires a parent port.');
 process.stdout.write = process.stderr.write.bind(process.stderr);
-const ARTIFACT_EPOCH = "gbot@0.13.1";
+const ARTIFACT_EPOCH = "gbot@0.13.2";
 const processLifetime = {
     hits: 0,
     instanceId: crypto.randomUUID(),
