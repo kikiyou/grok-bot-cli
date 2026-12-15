@@ -536,6 +536,8 @@ function unwrapOne(data) {
 function asServerAgentRecord(agent) {
   if (!agent) return null;
   const id = agent.agentId || agent.agent_id || agent.id;
+  const serverId = agent.id != null && agent.id !== "" ? String(agent.id) : undefined;
+  const viewerIsOwner = agent.viewerIsOwner ?? agent.viewer_is_owner;
   const memberIds = agent.memberAgentIds || agent.member_agent_ids || agent.memberIds || [];
   const harness = typeof agent.harness === "string" && agent.harness ? agent.harness : undefined;
   const rawKind = agent.kind;
@@ -551,6 +553,8 @@ function asServerAgentRecord(agent) {
     rawKind === "GROK_BOT_AGENT_KIND_AGENT";
   return {
     id,
+    ...(serverId !== undefined ? { serverId } : {}),
+    ...(viewerIsOwner !== undefined ? { viewerIsOwner: Boolean(viewerIsOwner) } : {}),
     name: agent.name || "",
     title: agent.title || "",
     description: agent.description || "",
@@ -564,8 +568,10 @@ function asServerAgentRecord(agent) {
 
 const BACKEND_FALLBACK_REASONS = new Set(["gateway-hibernated", "gateway-not-found", "gateway-unavailable"]);
 
-export async function listServerAgents(session, { signal, appSessionOptions } = {}) {
-  const creds = resolveBackendCredentials(session, { appSessionOptions });
+export async function listServerAgents(session, { signal, appSessionOptions, credentials } = {}) {
+  const creds = credentials !== undefined
+    ? credentials
+    : resolveBackendCredentials(session, { appSessionOptions });
   if (!creds) {
     throw new GatewayError("Backend credentials unavailable for ListGrokBotAgents.", {
       method: "ListGrokBotAgents",
@@ -630,13 +636,24 @@ export async function createAgent(session, input) {
   return unwrapOne(data);
 }
 
+const PROFILE_FIELDS = ["name", "description", "title", "avatarShape", "avatarColor"];
+
+// The backend id of a cloud bot this account owns, or null (local bots, groups we don't own, no credentials).
+async function ownedServerAgentId(session, agentId, { signal, appSessionOptions, credentials } = {}) {
+  const creds = credentials !== undefined
+    ? credentials
+    : resolveBackendCredentials(session, { appSessionOptions });
+  if (!creds) return null;
+  const agents = await listServerAgents(session, { signal, appSessionOptions, credentials: creds });
+  const agent = agents.find((a) => a.id === agentId);
+  return agent && agent.viewerIsOwner !== false && agent.harness === "temporal" && agent.serverId
+    ? agent.serverId
+    : null;
+}
+
 export async function updateAgent(session, ref, patch = {}, extra = {}) {
-  const hasProfilePatch =
-    patch.name !== undefined ||
-    patch.description !== undefined ||
-    patch.title !== undefined ||
-    patch.avatarShape !== undefined ||
-    patch.avatarColor !== undefined;
+  const editedFields = PROFILE_FIELDS.filter((field) => patch[field] !== undefined);
+  const hasProfilePatch = editedFields.length > 0;
   const hasClientStatePatch =
     patch.notifyOnAgentUpdates !== undefined ||
     patch.hiddenFromSidebar !== undefined;
@@ -648,7 +665,10 @@ export async function updateAgent(session, ref, patch = {}, extra = {}) {
   if (patch.name !== undefined && !String(patch.name).trim()) {
     throw new GatewayError("Name cannot be blank.");
   }
-  if (hasProfilePatch || !hasClientStatePatch) {
+  const creds = (hasProfilePatch || hasClientStatePatch)
+    ? resolveBackendCredentials(session, { appSessionOptions: extra.appSessionOptions })
+    : null;
+  if (hasProfilePatch) {
     const profile = {
       name: patch.name !== undefined ? String(patch.name).trim() : rec.name,
       description: patch.description !== undefined ? String(patch.description) : rec.description,
@@ -656,7 +676,31 @@ export async function updateAgent(session, ref, patch = {}, extra = {}) {
     if (patch.title !== undefined) profile.title = String(patch.title);
     if (patch.avatarShape !== undefined) profile.avatarShape = assertAvatar("shape", patch.avatarShape, AVATAR_SHAPES);
     if (patch.avatarColor !== undefined) profile.avatarColor = assertAvatar("color", patch.avatarColor, AVATAR_COLORS);
-    await gatewayCall(session, "updateAgent", { id: rec.id, profile }, { signal: extra.signal });
+
+    // Grok Bot 1.1+ keeps cloud bots' profiles on the backend: like the app, save the edited fields there
+    // first, then tell the box which fields the server now holds. A box-only write is undone by the next sync.
+    let held = {};
+    const serverId = await ownedServerAgentId(session, rec.id, {
+      signal: extra.signal,
+      appSessionOptions: extra.appSessionOptions,
+      credentials: creds,
+    });
+    if (serverId) {
+      const changed = Object.fromEntries(editedFields.map((field) => [field, profile[field]]));
+      const saved = await backendCall(
+        creds,
+        "UpdateGrokBotAgent",
+        { id: serverId, ...changed, partialUpdate: true },
+        { signal: extra.signal },
+      );
+      assertNoServerRefusal(saved, "UpdateGrokBotAgent");
+      const savedAtMs = Number(pick(saved?.agent, "updatedAtMs", "updated_at_ms"));
+      held = {
+        serverHeldFields: editedFields,
+        ...(Number.isFinite(savedAtMs) && savedAtMs > 0 ? { serverSavedAtMs: savedAtMs } : {}),
+      };
+    }
+    await gatewayCall(session, "updateAgent", { id: rec.id, profile, editedFields, ...held }, { signal: extra.signal });
   }
   let usedServerClientState = false;
   if (hasClientStatePatch) {
@@ -669,7 +713,6 @@ export async function updateAgent(session, ref, patch = {}, extra = {}) {
         ? { hiddenFromSidebar: Boolean(patch.hiddenFromSidebar) }
         : {}),
     };
-    const creds = resolveBackendCredentials(session, { appSessionOptions: extra.appSessionOptions });
     if (rec.harness === "temporal" && creds) {
       await backendCall(creds, "SetGrokBotAgentClientState", clientStatePayload, { signal: extra.signal });
       usedServerClientState = true;
@@ -801,20 +844,60 @@ function normalizeMemberIds(records, memberRefs) {
   return [...memberIds];
 }
 
-export async function createGroup(session, input) {
-  const records = await listAgents(session);
+// Grok Bot 1.1+ creates groups ("rooms") on the backend with CreateGrokBotRoom; the box mirrors them.
+// The gateway's createGroup now answers 502 "A Sand box session is not permitted" for box credentials.
+async function backendCreateRoom(
+  session,
+  { name, description, memberAgentIds },
+  { signal, appSessionOptions, mirrorPollAttempts = 20, mirrorPollDelayMs = 1000 } = {},
+) {
+  const creds = resolveBackendCredentials(session, { appSessionOptions });
+  if (!creds) return null;
+  const clientNonce = randomUUID();
+  const data = await backendCall(
+    creds,
+    "CreateGrokBotRoom",
+    {
+      agentId: clientNonce,
+      name,
+      description,
+      memberAgentIds,
+      humanMemberUserIds: [],
+    },
+    { signal },
+  );
+  assertNoServerRefusal(data, "CreateGrokBotRoom");
+  const confirmedAgentId = pick(data?.agent, "agentId", "agent_id");
+  if (confirmedAgentId !== clientNonce) {
+    throw new GatewayError("CreateGrokBotRoom did not confirm the new group's id", { method: "CreateGrokBotRoom" });
+  }
+  // Wait (briefly) for the box to mirror the room so follow-up edits can resolve it.
+  const attempts = Math.max(1, Math.trunc(Number(mirrorPollAttempts) || 20));
+  for (let attempt = 0; attempt < attempts; attempt++) {
+    const rec = (await listAgents(session, { signal })).find((r) => r.id === clientNonce);
+    if (rec) return rec;
+    if (attempt + 1 < attempts) {
+      await sleepWithSignal(mirrorPollDelayMs, signal);
+      assertGatewayActive(signal);
+    }
+  }
+  return { id: clientNonce, name, description, memberIds: memberAgentIds, isGroup: true };
+}
+
+export async function createGroup(session, input, extra = {}) {
+  const records = await listAgents(session, { signal: extra.signal });
   const memberAgentIds = normalizeMemberIds(records, input.memberIds || []);
-  const data = await gatewayCall(session, "createGroup", {
+  const fields = {
     name: input.name,
     description: input.description || "",
     memberAgentIds,
-  });
-  const rec = unwrapOne(data);
+  };
+  const rec = (await backendCreateRoom(session, fields, extra)) ?? unwrapOne(await gatewayCall(session, "createGroup", fields, { signal: extra.signal }));
   const extras = {};
   if (input.title) extras.title = input.title;
   if (input.avatarShape) extras.avatarShape = input.avatarShape;
   if (input.avatarColor) extras.avatarColor = input.avatarColor;
-  if (Object.keys(extras).length && rec?.id) return updateAgent(session, rec.id, extras);
+  if (Object.keys(extras).length && rec?.id) return updateAgent(session, rec.id, extras, extra);
   return rec;
 }
 

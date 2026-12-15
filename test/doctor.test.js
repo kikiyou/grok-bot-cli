@@ -209,6 +209,27 @@ test("doctor reports stale/expired descriptor and active app-credentials fallbac
   assert.match(textRes.stdout, /active: app-credentials/);
 });
 
+test("doctor reports malformed version 4 app session (missing savedAtMs) as INVALID_ENTRY without touching keychains", {
+  skip: !["darwin", "linux", "win32"].includes(process.platform) && "Unsupported app-session platform",
+}, () => {
+  const fixtureHome = mkdtempSync(join(tmpdir(), "gbot-doctor-v4-invalid-"));
+  const env = cleanDoctorEnv(fixtureHome);
+  const descriptorPath = grokBotGatewayDescriptorPath(fixtureHome, process.platform, env);
+  mkdirSync(dirname(descriptorPath), { recursive: true });
+  writeFileSync(descriptorPath, JSON.stringify({
+    version: 4,
+    entries: { primary: { encrypted: "v10corrupt-no-savedAtMs" } },
+  }));
+
+  const result = runDoctor(env, ["doctor", "--json"]);
+  assert.equal(result.status, 0, result.stderr);
+  const payload = JSON.parse(result.stdout);
+  assert.equal(payload.grokBotAppSession.present, true);
+  assert.equal(payload.grokBotAppSession.usable, false);
+  assert.equal(payload.grokBotAppSession.code, "INVALID_ENTRY");
+  assert.match(payload.grokBotAppSession.error, /savedAtMs/i);
+});
+
 test("doctor --probe checks live /health and listAgents read-only and reports harness breakdown", async (t) => {
   const seen = [];
   const server = createServer((req, res) => {
