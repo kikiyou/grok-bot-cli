@@ -352,3 +352,135 @@ test("CLI search routes box searchConversation and backend SearchGrokBotTranscri
   assert.equal(globalCall.body.continuation, "cont-token-2");
   assert.equal(globalCall.body.agentId, undefined);
 });
+
+test("CLI groups full lifecycle works end-to-end for pure server Temporal rooms absent from box listAgents", async (t) => {
+  const boxBots = [
+    { id: "bot-1", name: "Alpha", title: "Lead", description: "first", isGroup: false, harness: "temporal" },
+    { id: "bot-2", name: "Beta", title: "Sub", description: "second", isGroup: false, harness: "temporal" },
+  ];
+  const serverAgents = [
+    { id: "1001", agentId: "bot-1", name: "Alpha", title: "Lead", description: "first", kind: "GROK_BOT_AGENT_KIND_AGENT", harness: "temporal", viewerIsOwner: true },
+    { id: "1002", agentId: "bot-2", name: "Beta", title: "Sub", description: "second", kind: "GROK_BOT_AGENT_KIND_AGENT", harness: "temporal", viewerIsOwner: true },
+  ];
+  let nextServerId = 2001;
+
+  const f = await createRegressionFixture(t, {
+    boxHandler: (url, body) => {
+      // Box NEVER contains newly created Temporal rooms (matching Grok Bot Desktop 1.11.1).
+      if (url === "/api/listAgents") return [200, { agents: boxBots }];
+      if (url === "/api/updateAgent") {
+        const hit = boxBots.find((a) => a.id === body.id);
+        if (!hit) return [404, { message: "Agent not found in box" }];
+        Object.assign(hit, body.profile);
+        return [200, { agent: hit }];
+      }
+      if (url === "/api/deleteAgent") {
+        const hit = boxBots.find((a) => a.id === body.id);
+        if (!hit) return [404, { message: "Agent not found in box" }];
+        return [200, {}];
+      }
+      return [502, { message: `unexpected box route ${url}` }];
+    },
+    backendHandler: (url, body) => {
+      if (url === "/aiserver.v1.GrokBotService/EnsureSandBox") {
+        return [200, { gatewayUrl: f.boxUrl, gatewayToken: "fixture-box-token" }];
+      }
+      if (url === "/aiserver.v1.GrokBotService/ListGrokBotAgents") {
+        return [200, { agents: serverAgents }];
+      }
+      if (url === "/aiserver.v1.GrokBotService/CreateGrokBotRoom") {
+        const created = {
+          id: String(nextServerId++),
+          agentId: body.agentId,
+          name: body.name,
+          title: "",
+          description: body.description || "",
+          avatarShape: "",
+          avatarColor: "",
+          kind: "GROK_BOT_AGENT_KIND_ROOM",
+          harness: "temporal",
+          viewerIsOwner: true,
+          memberAgentIds: body.memberAgentIds,
+        };
+        serverAgents.push(created);
+        return [200, { agent: created }];
+      }
+      if (url === "/aiserver.v1.GrokBotService/UpdateGrokBotAgent") {
+        const rec = serverAgents.find((a) => a.id === body.id);
+        if (!rec) return [404, { message: "not found" }];
+        for (const key of ["name", "title", "description", "avatarShape", "avatarColor"]) {
+          if (body[key] !== undefined) rec[key] = body[key];
+        }
+        return [200, { agent: { ...rec, updatedAtMs: "1700000002000" } }];
+      }
+      if (url === "/aiserver.v1.GrokBotService/SetGrokBotRoomMembers") {
+        const rec = serverAgents.find((a) => a.agentId === body.agentId);
+        if (!rec) return [404, { message: "not found" }];
+        rec.memberAgentIds = body.memberAgentIds;
+        return [200, { agent: rec }];
+      }
+      if (url === "/aiserver.v1.GrokBotService/DeleteGrokBotAgent") {
+        const idx = serverAgents.findIndex((a) => a.agentId === body.id);
+        if (idx >= 0) serverAgents.splice(idx, 1);
+        return [200, { id: body.id }];
+      }
+      return [404, { error: `unexpected backend ${url}` }];
+    },
+  });
+
+  const authEnv = {
+    GROK_BOT_GATEWAY_URL: null,
+    GROK_BOT_GATEWAY_TOKEN: null,
+    CURSOR_ACCESS_TOKEN: "tok-temporal-groups",
+  };
+
+  // 1. Create room with --title and --avatar-color (follow-up UpdateGrokBotAgent + box 404 tolerated).
+  const created = JSON.parse((await f.run([
+    "groups", "create", "--name", "tmp-0131-probe", "--member", "Alpha", "--title", "Probe", "--avatar-color", "blue", "--json",
+  ], authEnv)).stdout);
+  assert.equal(created.name, "tmp-0131-probe");
+  assert.equal(created.kind, "group");
+  assert.equal(created.harness, "temporal");
+  assert.equal(created.title, "Probe");
+  assert.equal(created.avatarColor, "blue");
+  assert.deepEqual(created.members, ["bot-1"]);
+
+  // 2. groups list & get see the room via dual-source roster merge.
+  const listed = JSON.parse((await f.run(["groups", "list", "--json"], authEnv)).stdout);
+  assert.equal(listed.length, 1);
+  assert.equal(listed[0].id, created.id);
+
+  const got = JSON.parse((await f.run(["groups", "get", "tmp-0131-probe", "--json"], authEnv)).stdout);
+  assert.equal(got.id, created.id);
+  assert.equal(got.title, "Probe");
+
+  // 3. groups update persists via UpdateGrokBotAgent and tolerates box 404.
+  const updated = JSON.parse((await f.run([
+    "groups", "update", "tmp-0131-probe", "--description", "updated desc", "--json",
+  ], authEnv)).stdout);
+  assert.equal(updated.description, "updated desc");
+
+  // 4. groups add / members / remove / set route through SetGrokBotRoomMembers.
+  const added = JSON.parse((await f.run(["groups", "add", "tmp-0131-probe", "Beta", "--json"], authEnv)).stdout);
+  assert.deepEqual(added.members, ["bot-1", "bot-2"]);
+
+  const members = JSON.parse((await f.run(["groups", "members", "tmp-0131-probe", "--json"], authEnv)).stdout);
+  assert.equal(members.members.length, 2);
+
+  const removed = JSON.parse((await f.run(["groups", "remove", "tmp-0131-probe", "Alpha", "--json"], authEnv)).stdout);
+  assert.deepEqual(removed.members, ["bot-2"]);
+
+  const replaced = JSON.parse((await f.run([
+    "groups", "set", "tmp-0131-probe", "--member", "Alpha", "--member", "Beta", "--json",
+  ], authEnv)).stdout);
+  assert.deepEqual(replaced.members, ["bot-1", "bot-2"]);
+
+  // 5. groups delete removes via DeleteGrokBotAgent({ id: uuid }) and ignores box 404.
+  const deleted = JSON.parse((await f.run(["groups", "delete", "tmp-0131-probe", "--json"], authEnv)).stdout);
+  assert.equal(deleted.id, created.id);
+
+  // 6. groups list is now empty.
+  const afterDelete = JSON.parse((await f.run(["groups", "list", "--json"], authEnv)).stdout);
+  assert.deepEqual(afterDelete, []);
+  assert.equal(f.calls.some((c) => c.plane === "box" && c.url === "/api/setGroupMembers"), false);
+});

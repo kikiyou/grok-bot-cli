@@ -10,9 +10,12 @@ import test from "node:test";
 import { promisify } from "node:util";
 
 import {
+  connectGateway,
   interruptAgentRun,
   listAgents,
   listServerAgents,
+  mergeAgentRosters,
+  resolveRef,
   respondGrokApproval,
   rollBackConversation,
   startFreshConversation,
@@ -241,6 +244,140 @@ test("listServerAgents and listAgents fallbackToBackend recover roster via ListG
   const recovered = await listAgents(f.session, { fallbackToBackend: true });
   assert.equal(recovered.length, 2);
   assert.equal(recovered[0].id, "bot-t1");
+  const resolvedRoom = await resolveRef(f.session, "TeamRoom", { fallbackToBackend: true });
+  assert.equal(resolvedRoom.id, "room-1");
+  assert.equal(resolvedRoom.isGroup, true);
+});
+
+test("listAgents and resolveRef merge box listAgents with ListGrokBotAgents in parallel while preserving client state and override isolation", async (t) => {
+  const boxBot = {
+    id: "bot-migrated",
+    name: "OldBotName",
+    title: "OldTitle",
+    description: "stale box desc",
+    avatarShape: "circle",
+    avatarColor: "red",
+    harness: "box",
+    notifyOnAgentUpdates: false,
+    hiddenFromSidebar: true,
+    isGroup: false,
+  };
+  const localBoxBot = {
+    id: "bot-local",
+    name: "LocalOnly",
+    description: "box authoritative",
+    harness: "box",
+    isGroup: false,
+  };
+  const serverMigrated = {
+    id: "501",
+    agentId: "bot-migrated",
+    name: "NewBotName",
+    title: "NewTitle",
+    description: "fresh server desc",
+    avatarShape: "hex",
+    avatarColor: "blue",
+    harness: "temporal",
+    viewerIsOwner: true,
+    kind: "GROK_BOT_AGENT_KIND_AGENT",
+  };
+  const serverLocalRow = {
+    id: "502",
+    agentId: "bot-local",
+    name: "StaleServerName",
+    description: "stale server desc",
+    harness: "box",
+    viewerIsOwner: true,
+    kind: "GROK_BOT_AGENT_KIND_AGENT",
+  };
+  const serverOnlyRoom = {
+    id: "503",
+    agentId: "b944fc25-6395-4504-a079-9c5e6afc631d",
+    name: "tmp-0131-probe",
+    description: "pure server room",
+    harness: "temporal",
+    viewerIsOwner: true,
+    kind: "GROK_BOT_AGENT_KIND_ROOM",
+    memberAgentIds: ["bot-migrated"],
+  };
+
+  let backendStatus = 200;
+  const f = await withDualServers(
+    t,
+    (url) => {
+      if (url === "/api/listAgents") return [200, { agents: [boxBot, localBoxBot] }];
+      return [404, { error: "unexpected" }];
+    },
+    (url) => {
+      if (url === "/aiserver.v1.GrokBotService/ListGrokBotAgents") {
+        if (backendStatus !== 200) return [backendStatus, { message: "backend unavailable" }];
+        return [200, { agents: [serverMigrated, serverLocalRow, serverOnlyRoom] }];
+      }
+      return [404, { error: "unexpected" }];
+    },
+  );
+
+  // 1. Parallel merge: server-only room added, migrated bot takes server profile/harness while keeping box client state, box-harness keeps box profile.
+  const merged = await listAgents(f.session);
+  assert.equal(merged.length, 3);
+
+  const migrated = merged.find((r) => r.id === "bot-migrated");
+  assert.equal(migrated.name, "NewBotName");
+  assert.equal(migrated.title, "NewTitle");
+  assert.equal(migrated.description, "fresh server desc");
+  assert.equal(migrated.avatarShape, "hex");
+  assert.equal(migrated.avatarColor, "blue");
+  assert.equal(migrated.harness, "temporal");
+  assert.equal(migrated.serverId, "501");
+  assert.equal(migrated.viewerIsOwner, true);
+  assert.equal(migrated.notifyOnAgentUpdates, false);
+  assert.equal(migrated.hiddenFromSidebar, true);
+
+  const local = merged.find((r) => r.id === "bot-local");
+  assert.equal(local.name, "LocalOnly");
+  assert.equal(local.description, "box authoritative");
+  assert.equal(local.harness, "box");
+  assert.equal(local.serverId, "502");
+
+  const room = merged.find((r) => r.id === serverOnlyRoom.agentId);
+  assert.equal(room.name, "tmp-0131-probe");
+  assert.equal(room.isGroup, true);
+  assert.equal(room.harness, "temporal");
+  assert.equal(room.serverId, "503");
+  assert.deepEqual(room.memberIds, ["bot-migrated"]);
+
+  // 2. resolveRef finds server-only room by both name and UUID.
+  assert.equal((await resolveRef(f.session, "tmp-0131-probe")).id, serverOnlyRoom.agentId);
+  assert.equal((await resolveRef(f.session, serverOnlyRoom.agentId)).name, "tmp-0131-probe");
+
+  // 3. Backend ListGrokBotAgents 500 degrades gracefully to box roster without throwing.
+  backendStatus = 500;
+  const degraded = await listAgents(f.session);
+  assert.equal(degraded.length, 2);
+  assert.equal(degraded.find((r) => r.id === "bot-migrated").name, "OldBotName");
+
+  // 4. GROK_BOT_GATEWAY_* override session never calls ListGrokBotAgents even with CURSOR_ACCESS_TOKEN set.
+  backendStatus = 200;
+  const backendCallsBefore = f.calls.filter((c) => c.plane === "backend").length;
+  const prevUrl = process.env.GROK_BOT_GATEWAY_URL;
+  const prevTok = process.env.GROK_BOT_GATEWAY_TOKEN;
+  process.env.GROK_BOT_GATEWAY_URL = f.boxUrl;
+  process.env.GROK_BOT_GATEWAY_TOKEN = "override-only-token";
+  t.after(() => {
+    if (prevUrl === undefined) delete process.env.GROK_BOT_GATEWAY_URL;
+    else process.env.GROK_BOT_GATEWAY_URL = prevUrl;
+    if (prevTok === undefined) delete process.env.GROK_BOT_GATEWAY_TOKEN;
+    else process.env.GROK_BOT_GATEWAY_TOKEN = prevTok;
+  });
+  const overrideSession = await connectGateway();
+  const overrideList = await listAgents(overrideSession);
+  assert.equal(overrideList.length, 2);
+  assert.equal(f.calls.filter((c) => c.plane === "backend").length, backendCallsBefore);
+
+  // 5. Pure mergeAgentRosters never deletes box records when serverRows is empty.
+  const boxOnly = mergeAgentRosters([{ id: "b1", name: "KeepMe", isGroup: false, memberIds: [] }], []);
+  assert.equal(boxOnly.length, 1);
+  assert.equal(boxOnly[0].id, "b1");
 });
 
 test("session controls interrupt, fresh, rollback route by harness and fall back from box 409 to backend", async (t) => {
