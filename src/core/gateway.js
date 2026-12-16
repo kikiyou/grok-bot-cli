@@ -1,11 +1,13 @@
 import { randomUUID } from "node:crypto";
 import { backendRpcHeaders, ensureSandboxHeaders, headersFromEnsureSandbox, headersFromEnv, mergeGatewayHeaders, normalizeHeaderMap, requestHeaders } from "./headers.js";
 import {
+  accountScopeMatchesAccount,
   descriptorErrorHint,
   grokBotActiveAccountKey,
   hasGrokBotAppCredentials,
   hasGrokBotGatewaySession,
   loadGrokBotAppCredentials,
+  loadGrokBotAppCredentialsForScope,
   loadGrokBotGatewaySessionDetailed,
   resolveEffectiveAccountScope,
 } from "./app-session.js";
@@ -414,7 +416,43 @@ export async function connectGateway({ signal, accountScope, appSessionOptions }
   if (effectiveScope) {
     // Strict account-scope mode: select ONLY the exact matching descriptor entry.
     // Never fall back to env gateway overrides, CURSOR_ACCESS_TOKEN, GUI active account, or another entry.
-    const fromApp = sessionFromApp(mergedAppSessionOptions);
+    // When the matching entry is expired, allow EnsureSandBox self-healing ONLY if the active
+    // sand-secrets.json credentials match the requested account scope.
+    let fromApp;
+    try {
+      fromApp = sessionFromApp(mergedAppSessionOptions);
+    } catch (error) {
+      if (error instanceof GatewayError && error.code === "EXPIRED_DESCRIPTOR") {
+        let credentials;
+        try {
+          credentials = loadGrokBotAppCredentialsForScope(mergedAppSessionOptions);
+        } catch (credError) {
+          if (credError instanceof Error) {
+            const classified = classifySessionError(credError);
+            throw new GatewayError(`${credError.message} — ${classified.hint}`, classified);
+          }
+          throw credError;
+        }
+        if (credentials) {
+          const session = await ensureSandbox(credentials.accessToken, { signal, teamId: credentials.teamId });
+          if (grokBotActiveAccountKey(mergedAppSessionOptions) !== credentials.accountKey) {
+            throw new GatewayError("Grok Bot active account changed during reconnect; refreshed route discarded.");
+          }
+          assertGatewayActive(signal);
+          reconnectStates.set(session, {
+            accountKey: credentials.accountKey,
+            accountScope: effectiveScope,
+            strictScope: true,
+            appSessionOptions: mergedAppSessionOptions,
+            fromApp: true,
+            generation: 0,
+            pending: null,
+          });
+          return session;
+        }
+      }
+      throw error;
+    }
     if (!fromApp) {
       const hint = descriptorErrorHint("ACCOUNT_SCOPE_NOT_FOUND");
       throw new GatewayError(
@@ -485,6 +523,9 @@ async function refreshGateway(session, state, failedGeneration, signal) {
         : { accessToken: state.accessToken };
       if (!credentials?.accessToken) {
         throw new GatewayError("No matching credentials available to reconnect the hibernated gateway.");
+      }
+      if (state.strictScope && state.accountScope && !accountScopeMatchesAccount(state.accountScope, credentials.accountKey, credentials.teamId)) {
+        throw new GatewayError("Grok Bot active account scope changed; reconnect refused.", { code: "ACCOUNT_CHANGED" });
       }
       const fresh = await ensureSandbox(credentials.accessToken, { signal, teamId: credentials.teamId });
       if (state.accountKey && grokBotActiveAccountKey(state.appSessionOptions) !== state.accountKey) {
@@ -1299,7 +1340,10 @@ function resolveBackendCredentials(session, { appSessionOptions } = {}) {
           ...effectiveAppOptions,
           expectedAccountKey: state.accountKey,
         });
-        if (creds?.accessToken) {
+        if (
+          creds?.accessToken &&
+          (!state.accountScope || accountScopeMatchesAccount(state.accountScope, creds.accountKey, creds.teamId))
+        ) {
           return { ...creds, appSessionOptions: effectiveAppOptions };
         }
       } catch (error) {

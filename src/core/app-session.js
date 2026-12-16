@@ -55,6 +55,54 @@ function createSecretDecryptor({ platform, home, env, getKeychainPassword, unpro
   };
 }
 
+function validTeamId(value) {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  return /^[1-9][0-9]*$/.test(trimmed) && Number.isSafeInteger(Number(trimmed)) ? trimmed : null;
+}
+
+function hasScopedPrefix(scope, acct) {
+  return (
+    scope.startsWith(`${acct}:`) ||
+    scope.startsWith(`${acct}/`) ||
+    scope.startsWith(`${acct}|`) ||
+    scope.startsWith(`${acct}#`)
+  );
+}
+
+/**
+ * Check whether an account key (+ optional selected team id) matches a requested account scope.
+ * @param {string | undefined} requestedScope
+ * @param {string | undefined} accountKey
+ * @param {string | undefined} [teamId]
+ * @returns {boolean}
+ */
+export function accountScopeMatchesAccount(requestedScope, accountKey, teamId = undefined) {
+  const scope = typeof requestedScope === "string" ? requestedScope.trim() : "";
+  const acct = typeof accountKey === "string" ? accountKey : "";
+  if (!scope || !acct.trim()) return false;
+  if (scope === acct) return true;
+  if (teamId !== undefined) {
+    const validTeam = validTeamId(teamId);
+    if (!validTeam) return false;
+    return (
+      scope === `${acct}:${validTeam}` ||
+      scope === `${acct}::${validTeam}` ||
+      scope === `${acct}/${validTeam}` ||
+      scope === `${acct}|${validTeam}` ||
+      scope === `${acct}#${validTeam}`
+    );
+  }
+  return (
+    scope === `${acct}:personal` ||
+    scope === `${acct}::personal` ||
+    scope === `${acct}:default` ||
+    scope === `${acct}::default` ||
+    scope === `${acct}:none` ||
+    scope === `${acct}:`
+  );
+}
+
 function resolveAccountScopeKey(entriesMap, { home, platform, env, decrypt }) {
   let selected;
   try {
@@ -62,14 +110,12 @@ function resolveAccountScopeKey(entriesMap, { home, platform, env, decrypt }) {
   } catch {
     return null;
   }
-  if (!selected?.key) return null;
+  if (!selected?.key || !selected.key.trim()) return null;
   const acct = selected.key;
   if (Object.hasOwn(entriesMap, acct)) return acct;
 
   const keys = Object.keys(entriesMap);
-  const scopedKeys = keys.filter(
-    (k) => k.startsWith(`${acct}:`) || k.startsWith(`${acct}/`) || k.startsWith(`${acct}|`) || k.startsWith(`${acct}#`),
-  );
+  const scopedKeys = keys.filter((k) => hasScopedPrefix(k, acct));
   if (scopedKeys.length === 0) return null;
 
   const encryptedTeam = selected.account?.["cursor-selected-team-id"];
@@ -77,11 +123,11 @@ function resolveAccountScopeKey(entriesMap, { home, platform, env, decrypt }) {
     if (!decrypt) return null;
     let teamId;
     try {
-      teamId = decrypt(encryptedTeam).trim();
+      teamId = validTeamId(decrypt(encryptedTeam));
     } catch {
       return null;
     }
-    if (!/^[1-9][0-9]*$/.test(teamId) || !Number.isSafeInteger(Number(teamId))) {
+    if (!teamId) {
       return null;
     }
     for (const candidate of [`${acct}:${teamId}`, `${acct}::${teamId}`, `${acct}/${teamId}`, `${acct}|${teamId}`, `${acct}#${teamId}`]) {
@@ -440,6 +486,105 @@ export function loadGrokBotAppCredentials({
     throw new GrokBotGatewaySessionError("INVALID_TEAM", "Grok Bot active account has an invalid selected team.");
   }
   return { accessToken, accountKey: selected.key, ...(teamId === undefined ? {} : { teamId }) };
+}
+
+function resolveMatchingActiveAccount({
+  home = homedir(),
+  platform = process.platform,
+  env = process.env,
+  appData,
+  accountScope,
+  getKeychainPassword = readKeychainPassword,
+  unprotectData = unprotectWithDpapi,
+} = {}) {
+  const effectiveEnv = sessionEnv({ env, appData });
+  const effectiveScope = resolveEffectiveAccountScope({ accountScope, env: effectiveEnv });
+  if (!effectiveScope) return null;
+
+  let selected;
+  try {
+    selected = activeAppAccount({ home, platform, env: effectiveEnv });
+  } catch {
+    return null;
+  }
+  if (!selected?.key || !selected.key.trim()) return null;
+
+  const acct = selected.key;
+  const exactMatch = effectiveScope === acct;
+  if (!exactMatch && !hasScopedPrefix(effectiveScope, acct)) return null;
+
+  const encryptedToken = selected.account?.["cursor-access-token"];
+  if (typeof encryptedToken !== "string" || !encryptedToken) return null;
+
+  const encryptedTeam = selected.account["cursor-selected-team-id"];
+  if (!exactMatch && (encryptedTeam == null || encryptedTeam === "")) {
+    if (!accountScopeMatchesAccount(effectiveScope, acct, undefined)) return null;
+  }
+
+  let decrypt = null;
+  const getDecrypt = () => {
+    if (!decrypt) {
+      decrypt = createSecretDecryptor({ platform, home, env: effectiveEnv, getKeychainPassword, unprotectData });
+    }
+    return decrypt;
+  };
+
+  let teamId;
+  if (encryptedTeam != null) {
+    if (typeof encryptedTeam !== "string" || !encryptedTeam) return null;
+    try {
+      teamId = validTeamId(getDecrypt()(encryptedTeam));
+    } catch {
+      return null;
+    }
+    if (!teamId) return null;
+  }
+
+  if (!accountScopeMatchesAccount(effectiveScope, acct, teamId)) return null;
+
+  return {
+    accountKey: acct,
+    accountScope: effectiveScope,
+    encryptedToken,
+    ...(teamId === undefined ? {} : { teamId }),
+    getDecrypt,
+  };
+}
+
+/**
+ * Return true only when active sand-secrets.json credentials exist and their account scope
+ * explicitly matches the requested scope (never falls back to inactive accounts or unscoped creds).
+ * @param {{ home?: string, platform?: string, env?: NodeJS.ProcessEnv | Record<string, string | undefined>, appData?: string, accountScope?: string, getKeychainPassword?: (platform: string) => string, unprotectData?: (blob: Buffer) => Buffer }} [options]
+ * @returns {boolean}
+ */
+export function hasGrokBotAppCredentialsForScope(options = {}) {
+  return Boolean(resolveMatchingActiveAccount(options));
+}
+
+/**
+ * Load active sand-secrets.json credentials only when their account scope explicitly matches
+ * the requested scope; returns null (fail-closed) when credentials are missing, have no scope,
+ * or belong to a different account/team scope.
+ * @param {{ home?: string, platform?: string, env?: NodeJS.ProcessEnv | Record<string, string | undefined>, appData?: string, accountScope?: string, getKeychainPassword?: (platform: string) => string, unprotectData?: (blob: Buffer) => Buffer }} [options]
+ * @returns {{ accessToken: string, accountKey: string, accountScope: string, teamId?: string } | null}
+ */
+export function loadGrokBotAppCredentialsForScope(options = {}) {
+  const matched = resolveMatchingActiveAccount(options);
+  if (!matched) return null;
+  let accessToken;
+  try {
+    accessToken = matched.getDecrypt()(matched.encryptedToken).trim();
+  } catch (error) {
+    if (error instanceof GrokBotGatewaySessionError) throw error;
+    return null;
+  }
+  if (!accessToken) return null;
+  return {
+    accessToken,
+    accountKey: matched.accountKey,
+    accountScope: matched.accountScope,
+    ...(matched.teamId === undefined ? {} : { teamId: matched.teamId }),
+  };
 }
 
 export function loadGrokBotGatewaySessionDetailed({

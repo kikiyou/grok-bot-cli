@@ -2,6 +2,7 @@ import { z } from 'zod';
 
 import {
   grokBotAppVersion,
+  hasGrokBotAppCredentialsForScope,
   inspectGrokBotAppCredentials,
   inspectGrokBotGatewaySession,
   resolveEffectiveAccountScope,
@@ -71,8 +72,18 @@ export async function collectDoctorReport(
     !grokBotAppSession.present ||
     grokBotAppSession.code === 'EMPTY_ENTRIES' ||
     grokBotAppSession.code === 'EXPIRED_DESCRIPTOR';
+  const strictScopedCredentialsUsable = Boolean(
+    effectiveAccountScope &&
+    grokBotAppSession.code === 'EXPIRED_DESCRIPTOR' &&
+    grokBotAppCredentials.usable &&
+    hasGrokBotAppCredentialsForScope(appSessionOptions),
+  );
   const active = effectiveAccountScope
-    ? (grokBotAppSession.usable ? ('app-session' as const) : ('none' as const))
+    ? (grokBotAppSession.usable
+        ? ('app-session' as const)
+        : strictScopedCredentialsUsable
+          ? ('app-credentials' as const)
+          : ('none' as const))
     : gatewayOverride
       ? ('gateway-override' as const)
       : grokBotAppSession.usable
@@ -83,7 +94,7 @@ export async function collectDoctorReport(
             ? ('app-credentials' as const)
             : ('none' as const);
   const gatewayAuthPresent = effectiveAccountScope
-    ? Boolean(grokBotAppSession.usable)
+    ? Boolean(grokBotAppSession.usable || strictScopedCredentialsUsable)
     : hasGatewayAuth();
 
   const authSources = {

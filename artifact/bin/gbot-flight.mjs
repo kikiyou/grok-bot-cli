@@ -16503,8 +16503,9 @@ var __webpack_modules__ = {
             const gatewayOverride = Boolean((process.env.GROK_BOT_GATEWAY_URL || '').trim() && (process.env.GROK_BOT_GATEWAY_TOKEN || '').trim());
             const cursorAccessToken = Boolean((process.env.CURSOR_ACCESS_TOKEN || '').trim());
             const sessionRecoverable = !grokBotAppSession.present || grokBotAppSession.code === 'EMPTY_ENTRIES' || grokBotAppSession.code === 'EXPIRED_DESCRIPTOR';
-            const active = effectiveAccountScope ? grokBotAppSession.usable ? 'app-session' : 'none' : gatewayOverride ? 'gateway-override' : grokBotAppSession.usable ? 'app-session' : cursorAccessToken ? 'cursor-access-token' : sessionRecoverable && grokBotAppCredentials.usable ? 'app-credentials' : 'none';
-            const gatewayAuthPresent = effectiveAccountScope ? Boolean(grokBotAppSession.usable) : (0, _gateway_js__rspack_import_1.nF)();
+            const strictScopedCredentialsUsable = Boolean(effectiveAccountScope && grokBotAppSession.code === 'EXPIRED_DESCRIPTOR' && grokBotAppCredentials.usable && (0, _app_session_js__rspack_import_0.HK)(appSessionOptions));
+            const active = effectiveAccountScope ? grokBotAppSession.usable ? 'app-session' : strictScopedCredentialsUsable ? 'app-credentials' : 'none' : gatewayOverride ? 'gateway-override' : grokBotAppSession.usable ? 'app-session' : cursorAccessToken ? 'cursor-access-token' : sessionRecoverable && grokBotAppCredentials.usable ? 'app-credentials' : 'none';
+            const gatewayAuthPresent = effectiveAccountScope ? Boolean(grokBotAppSession.usable || strictScopedCredentialsUsable) : (0, _gateway_js__rspack_import_1.nF)();
             const authSources = {
                 active,
                 gatewayOverride,
@@ -27183,6 +27184,26 @@ var __webpack_modules__ = {
                 return decryptSafeStorageString(encrypted, cachedPassword, platform);
             };
         }
+        function validTeamId(value) {
+            if (typeof value !== "string") return null;
+            const trimmed = value.trim();
+            return /^[1-9][0-9]*$/.test(trimmed) && Number.isSafeInteger(Number(trimmed)) ? trimmed : null;
+        }
+        function hasScopedPrefix(scope, acct) {
+            return scope.startsWith(`${acct}:`) || scope.startsWith(`${acct}/`) || scope.startsWith(`${acct}|`) || scope.startsWith(`${acct}#`);
+        }
+        function accountScopeMatchesAccount(requestedScope, accountKey, teamId = undefined) {
+            const scope = typeof requestedScope === "string" ? requestedScope.trim() : "";
+            const acct = typeof accountKey === "string" ? accountKey : "";
+            if (!scope || !acct.trim()) return false;
+            if (scope === acct) return true;
+            if (teamId !== undefined) {
+                const validTeam = validTeamId(teamId);
+                if (!validTeam) return false;
+                return scope === `${acct}:${validTeam}` || scope === `${acct}::${validTeam}` || scope === `${acct}/${validTeam}` || scope === `${acct}|${validTeam}` || scope === `${acct}#${validTeam}`;
+            }
+            return scope === `${acct}:personal` || scope === `${acct}::personal` || scope === `${acct}:default` || scope === `${acct}::default` || scope === `${acct}:none` || scope === `${acct}:`;
+        }
         function resolveAccountScopeKey(entriesMap, { home, platform, env, decrypt }) {
             let selected;
             try {
@@ -27194,22 +27215,22 @@ var __webpack_modules__ = {
             } catch  {
                 return null;
             }
-            if (!selected?.key) return null;
+            if (!selected?.key || !selected.key.trim()) return null;
             const acct = selected.key;
             if (Object.hasOwn(entriesMap, acct)) return acct;
             const keys = Object.keys(entriesMap);
-            const scopedKeys = keys.filter((k)=>k.startsWith(`${acct}:`) || k.startsWith(`${acct}/`) || k.startsWith(`${acct}|`) || k.startsWith(`${acct}#`));
+            const scopedKeys = keys.filter((k)=>hasScopedPrefix(k, acct));
             if (scopedKeys.length === 0) return null;
             const encryptedTeam = selected.account?.["cursor-selected-team-id"];
             if (typeof encryptedTeam === "string" && encryptedTeam) {
                 if (!decrypt) return null;
                 let teamId;
                 try {
-                    teamId = decrypt(encryptedTeam).trim();
+                    teamId = validTeamId(decrypt(encryptedTeam));
                 } catch  {
                     return null;
                 }
-                if (!/^[1-9][0-9]*$/.test(teamId) || !Number.isSafeInteger(Number(teamId))) {
+                if (!teamId) {
                     return null;
                 }
                 for (const candidate of [
@@ -27539,6 +27560,93 @@ var __webpack_modules__ = {
                 accountKey: selected.key,
                 ...teamId === undefined ? {} : {
                     teamId
+                }
+            };
+        }
+        function resolveMatchingActiveAccount({ home = (0, node_os__rspack_import_3.homedir)(), platform = process.platform, env = process.env, appData, accountScope, getKeychainPassword = readKeychainPassword, unprotectData = unprotectWithDpapi } = {}) {
+            const effectiveEnv = sessionEnv({
+                env,
+                appData
+            });
+            const effectiveScope = resolveEffectiveAccountScope({
+                accountScope,
+                env: effectiveEnv
+            });
+            if (!effectiveScope) return null;
+            let selected;
+            try {
+                selected = activeAppAccount({
+                    home,
+                    platform,
+                    env: effectiveEnv
+                });
+            } catch  {
+                return null;
+            }
+            if (!selected?.key || !selected.key.trim()) return null;
+            const acct = selected.key;
+            const exactMatch = effectiveScope === acct;
+            if (!exactMatch && !hasScopedPrefix(effectiveScope, acct)) return null;
+            const encryptedToken = selected.account?.["cursor-access-token"];
+            if (typeof encryptedToken !== "string" || !encryptedToken) return null;
+            const encryptedTeam = selected.account["cursor-selected-team-id"];
+            if (!exactMatch && (encryptedTeam == null || encryptedTeam === "")) {
+                if (!accountScopeMatchesAccount(effectiveScope, acct, undefined)) return null;
+            }
+            let decrypt = null;
+            const getDecrypt = ()=>{
+                if (!decrypt) {
+                    decrypt = createSecretDecryptor({
+                        platform,
+                        home,
+                        env: effectiveEnv,
+                        getKeychainPassword,
+                        unprotectData
+                    });
+                }
+                return decrypt;
+            };
+            let teamId;
+            if (encryptedTeam != null) {
+                if (typeof encryptedTeam !== "string" || !encryptedTeam) return null;
+                try {
+                    teamId = validTeamId(getDecrypt()(encryptedTeam));
+                } catch  {
+                    return null;
+                }
+                if (!teamId) return null;
+            }
+            if (!accountScopeMatchesAccount(effectiveScope, acct, teamId)) return null;
+            return {
+                accountKey: acct,
+                accountScope: effectiveScope,
+                encryptedToken,
+                ...teamId === undefined ? {} : {
+                    teamId
+                },
+                getDecrypt
+            };
+        }
+        function hasGrokBotAppCredentialsForScope(options = {}) {
+            return Boolean(resolveMatchingActiveAccount(options));
+        }
+        function loadGrokBotAppCredentialsForScope(options = {}) {
+            const matched = resolveMatchingActiveAccount(options);
+            if (!matched) return null;
+            let accessToken;
+            try {
+                accessToken = matched.getDecrypt()(matched.encryptedToken).trim();
+            } catch (error) {
+                if (error instanceof GrokBotGatewaySessionError) throw error;
+                return null;
+            }
+            if (!accessToken) return null;
+            return {
+                accessToken,
+                accountKey: matched.accountKey,
+                accountScope: matched.accountScope,
+                ...matched.teamId === undefined ? {} : {
+                    teamId: matched.teamId
                 }
             };
         }
@@ -27979,11 +28087,14 @@ var __webpack_modules__ = {
         __webpack_require__.d(__webpack_exports__, {
             AO: ()=>grokBotAppVersion,
             B3: ()=>grokBotActiveAccountKey,
+            HK: ()=>hasGrokBotAppCredentialsForScope,
             N4: ()=>loadGrokBotGatewaySessionDetailed,
             R1: ()=>descriptorErrorHint,
             ZN: ()=>hasGrokBotGatewaySession,
             _T: ()=>hasGrokBotAppCredentials,
+            ao: ()=>accountScopeMatchesAccount,
             dQ: ()=>grokBotGatewayDescriptorPath,
+            fd: ()=>loadGrokBotAppCredentialsForScope,
             gF: ()=>loadGrokBotAppCredentials,
             hd: ()=>inspectGrokBotGatewaySession,
             kA: ()=>inspectGrokBotAppCredentials,
@@ -31840,7 +31951,44 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             const mergedAppSessionOptions = mergeAppSessionOptions(appSessionOptions, accountScope);
             const effectiveScope = (0, _app_session_js__rspack_import_2.t8)(mergedAppSessionOptions);
             if (effectiveScope) {
-                const fromApp = sessionFromApp(mergedAppSessionOptions);
+                let fromApp;
+                try {
+                    fromApp = sessionFromApp(mergedAppSessionOptions);
+                } catch (error) {
+                    if (error instanceof GatewayError && error.code === "EXPIRED_DESCRIPTOR") {
+                        let credentials;
+                        try {
+                            credentials = (0, _app_session_js__rspack_import_2.fd)(mergedAppSessionOptions);
+                        } catch (credError) {
+                            if (credError instanceof Error) {
+                                const classified = classifySessionError(credError);
+                                throw new GatewayError(`${credError.message} — ${classified.hint}`, classified);
+                            }
+                            throw credError;
+                        }
+                        if (credentials) {
+                            const session = await ensureSandbox(credentials.accessToken, {
+                                signal,
+                                teamId: credentials.teamId
+                            });
+                            if ((0, _app_session_js__rspack_import_2.B3)(mergedAppSessionOptions) !== credentials.accountKey) {
+                                throw new GatewayError("Grok Bot active account changed during reconnect; refreshed route discarded.");
+                            }
+                            assertGatewayActive(signal);
+                            reconnectStates.set(session, {
+                                accountKey: credentials.accountKey,
+                                accountScope: effectiveScope,
+                                strictScope: true,
+                                appSessionOptions: mergedAppSessionOptions,
+                                fromApp: true,
+                                generation: 0,
+                                pending: null
+                            });
+                            return session;
+                        }
+                    }
+                    throw error;
+                }
                 if (!fromApp) {
                     const hint = (0, _app_session_js__rspack_import_2.R1)("ACCOUNT_SCOPE_NOT_FOUND");
                     throw new GatewayError(`No Grok Bot gateway descriptor found for account scope "${effectiveScope}". — ${hint}`, {
@@ -31934,6 +32082,11 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                     };
                     if (!credentials?.accessToken) {
                         throw new GatewayError("No matching credentials available to reconnect the hibernated gateway.");
+                    }
+                    if (state.strictScope && state.accountScope && !(0, _app_session_js__rspack_import_2.ao)(state.accountScope, credentials.accountKey, credentials.teamId)) {
+                        throw new GatewayError("Grok Bot active account scope changed; reconnect refused.", {
+                            code: "ACCOUNT_CHANGED"
+                        });
                     }
                     const fresh = await ensureSandbox(credentials.accessToken, {
                         signal,
@@ -32946,7 +33099,7 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                             ...effectiveAppOptions,
                             expectedAccountKey: state.accountKey
                         });
-                        if (creds?.accessToken) {
+                        if (creds?.accessToken && (!state.accountScope || (0, _app_session_js__rspack_import_2.ao)(state.accountScope, creds.accountKey, creds.teamId))) {
                             return {
                                 ...creds,
                                 appSessionOptions: effectiveAppOptions

@@ -12,8 +12,11 @@ import { promisify } from "node:util";
 
 import {
   GATEWAY_DESCRIPTOR_TTL_MS,
+  accountScopeMatchesAccount,
   grokBotGatewayDescriptorPath,
+  hasGrokBotAppCredentialsForScope,
   inspectGrokBotGatewaySession,
+  loadGrokBotAppCredentialsForScope,
   loadGrokBotGatewaySession,
   resolveEffectiveAccountScope,
 } from "../src/core/app-session.js";
@@ -28,8 +31,8 @@ function encryptLinuxV10(clear) {
   return Buffer.concat([Buffer.from("v10", "latin1"), cipher.update(clear, "utf8"), cipher.final()]).toString("base64");
 }
 
-function encDescriptor(baseUrl, token, headers = undefined) {
-  return encryptLinuxV10(JSON.stringify({ baseUrl, token, ...(headers ? { headers } : {}) }));
+function encDescriptor(baseUrl, token, headers = undefined, extra = undefined) {
+  return encryptLinuxV10(JSON.stringify({ baseUrl, token, ...(headers ? { headers } : {}), ...(extra ?? {}) }));
 }
 
 async function withEnv(values, fn) {
@@ -600,4 +603,403 @@ test("CLI commands honor --account-scope and GROK_BOT_ACCOUNT_SCOPE strictly wit
       return true;
     },
   );
+});
+
+test("accountScopeMatchesAccount and scoped app-credential helpers match exact/team/personal scopes and fail closed on mismatch or missing scope", (t) => {
+  assert.equal(accountScopeMatchesAccount("acct-b", "acct-b"), true);
+  assert.equal(accountScopeMatchesAccount("acct-b:personal", "acct-b"), true);
+  assert.equal(accountScopeMatchesAccount("acct-b::default", "acct-b"), true);
+  assert.equal(accountScopeMatchesAccount("acct-b:42", "acct-b", "42"), true);
+  assert.equal(accountScopeMatchesAccount("acct-b::42", "acct-b", "42"), true);
+  assert.equal(accountScopeMatchesAccount("acct-b", "acct-b", "42"), true);
+
+  // Mismatches and missing scope info must return false.
+  assert.equal(accountScopeMatchesAccount("acct-a", "acct-b"), false);
+  assert.equal(accountScopeMatchesAccount("acct-b:10", "acct-b", "42"), false);
+  assert.equal(accountScopeMatchesAccount("acct-b:personal", "acct-b", "42"), false);
+  assert.equal(accountScopeMatchesAccount("acct-b:42", "acct-b"), false);
+  assert.equal(accountScopeMatchesAccount("acct-b", ""), false);
+  assert.equal(accountScopeMatchesAccount("acct-b", "   "), false);
+  assert.equal(accountScopeMatchesAccount("acct-b", undefined), false);
+  assert.equal(accountScopeMatchesAccount("", "acct-b"), false);
+
+  const nowMs = Date.now();
+  const teamFixture = writeMultiAccountFixture(t, {
+    activeAccount: "acct-b",
+    accounts: {
+      "acct-a": { "cursor-access-token": encryptLinuxV10("tok-a") },
+      "acct-b": {
+        "cursor-access-token": encryptLinuxV10("tok-b-team42"),
+        "cursor-selected-team-id": encryptLinuxV10("42"),
+      },
+    },
+    entries: {
+      "acct-b:42": { encrypted: encDescriptor("http://127.0.0.1:4102", "stale-tok"), savedAtMs: nowMs },
+    },
+  });
+
+  const baseOpts = { platform: "linux", home: teamFixture.home, env: teamFixture.env };
+  assert.equal(hasGrokBotAppCredentialsForScope({ ...baseOpts, accountScope: "acct-b:42" }), true);
+  assert.deepEqual(loadGrokBotAppCredentialsForScope({ ...baseOpts, accountScope: "acct-b:42" }), {
+    accessToken: "tok-b-team42",
+    accountKey: "acct-b",
+    accountScope: "acct-b:42",
+    teamId: "42",
+  });
+  assert.equal(hasGrokBotAppCredentialsForScope({ ...baseOpts, accountScope: "acct-b:10" }), false);
+  assert.equal(loadGrokBotAppCredentialsForScope({ ...baseOpts, accountScope: "acct-b:10" }), null);
+  assert.equal(hasGrokBotAppCredentialsForScope({ ...baseOpts, accountScope: "acct-b:personal" }), false);
+  assert.equal(loadGrokBotAppCredentialsForScope({ ...baseOpts, accountScope: "acct-a" }), null);
+
+  // Blank/missing active account scope info fails closed.
+  const noScopeFixture = writeMultiAccountFixture(t, {
+    activeAccount: "   ",
+    accounts: {
+      "   ": { "cursor-access-token": encryptLinuxV10("tok-blank") },
+    },
+    entries: {
+      "acct-b": { encrypted: encDescriptor("http://127.0.0.1:4102", "stale-tok"), savedAtMs: nowMs },
+    },
+  });
+  assert.equal(
+    hasGrokBotAppCredentialsForScope({ platform: "linux", home: noScopeFixture.home, env: noScopeFixture.env, accountScope: "acct-b" }),
+    false,
+  );
+  assert.equal(
+    loadGrokBotAppCredentialsForScope({ platform: "linux", home: noScopeFixture.home, env: noScopeFixture.env, accountScope: "acct-b" }),
+    null,
+  );
+});
+
+test("strict accountScope + expired descriptor self-heals via EnsureSandBox when sand-secrets scope matches, and fails closed on mismatch or missing credentials", async (t) => {
+  if (process.platform !== "linux") {
+    t.skip("Linux basic_text v10 fixture");
+    return;
+  }
+
+  const healedBox = await startMockBox(t, {
+    label: "HEALED",
+    expectedToken: "healed-gw-token",
+    bots: [{ id: "bot-healed", name: "HealedBot", isGroup: false, harness: "box" }],
+  });
+  const overrideBox = await startMockBox(t, {
+    label: "OVR",
+    expectedToken: "override-gw-token",
+    bots: [{ id: "bot-ovr", name: "OverrideBot", isGroup: false, harness: "box" }],
+  });
+
+  const backendCalls = [];
+  const backendServer = createServer(async (req, res) => {
+    let raw = "";
+    for await (const chunk of req) raw += chunk;
+    backendCalls.push({
+      url: req.url,
+      authorization: req.headers.authorization,
+      teamId: req.headers["x-cursor-team-id"],
+      body: raw,
+    });
+    res.setHeader("content-type", "application/json");
+    if (req.url === "/aiserver.v1.GrokBotService/EnsureSandBox") {
+      res.end(JSON.stringify({
+        gatewayUrl: healedBox.url,
+        gatewayToken: "healed-gw-token",
+      }));
+      return;
+    }
+    if (req.url === "/aiserver.v1.GrokBotService/ListGrokBotAgents") {
+      res.end(JSON.stringify({ agents: [] }));
+      return;
+    }
+    res.writeHead(404);
+    res.end(JSON.stringify({ error: `unexpected ${req.url}` }));
+  });
+  backendServer.listen(0, "127.0.0.1");
+  await once(backendServer, "listening");
+  t.after(() => new Promise((resolve) => backendServer.close(resolve)));
+  const backendUrl = `http://127.0.0.1:${backendServer.address().port}`;
+
+  const nowMs = Date.now();
+  const expiredAuthEntry = () => ({
+    savedAtMs: nowMs - 2 * 24 * 60 * 60 * 1000,
+    encrypted: encDescriptor("http://127.0.0.1:4199", "stale-tok", undefined, {
+      authorizationRefreshAtMs: nowMs - 60_000,
+    }),
+  });
+  const expiredTtlEntry = () => ({
+    savedAtMs: nowMs - GATEWAY_DESCRIPTOR_TTL_MS - 60_000,
+    encrypted: encDescriptor("http://127.0.0.1:4199", "stale-tok"),
+  });
+
+  // 1. Correct scope + expired (both authorizationRefreshAtMs elapsed and savedAtMs TTL) + matching sand-secrets scope -> self-heals via EnsureSandBox.
+  for (const scenario of [
+    {
+      name: "exact accountKey + authorizationRefreshAtMs expired",
+      scope: "acct-b",
+      activeAccount: "acct-b",
+      accounts: {
+        "acct-a": { "cursor-access-token": encryptLinuxV10("secret-access-a") },
+        "acct-b": { "cursor-access-token": encryptLinuxV10("secret-access-b") },
+      },
+      entries: {
+        "acct-a": expiredAuthEntry(),
+        "acct-b": expiredAuthEntry(),
+      },
+      expectedAuth: "Bearer secret-access-b",
+      expectedTeamId: undefined,
+    },
+    {
+      name: "exact accountKey + savedAtMs TTL expired",
+      scope: "acct-b",
+      activeAccount: "acct-b",
+      accounts: {
+        "acct-b": { "cursor-access-token": encryptLinuxV10("secret-access-b-ttl") },
+      },
+      entries: {
+        "acct-b": expiredTtlEntry(),
+      },
+      expectedAuth: "Bearer secret-access-b-ttl",
+      expectedTeamId: undefined,
+    },
+    {
+      name: "team-scoped accountKey:teamId + authorizationRefreshAtMs expired",
+      scope: "acct-b:42",
+      activeAccount: "acct-b",
+      accounts: {
+        "acct-b": {
+          "cursor-access-token": encryptLinuxV10("secret-access-b-team"),
+          "cursor-selected-team-id": encryptLinuxV10("42"),
+        },
+      },
+      entries: {
+        "acct-b:42": expiredAuthEntry(),
+        "acct-b:10": expiredAuthEntry(),
+      },
+      expectedAuth: "Bearer secret-access-b-team",
+      expectedTeamId: "42",
+    },
+    {
+      name: "personal-scoped accountKey:personal + authorizationRefreshAtMs expired",
+      scope: "acct-b:personal",
+      activeAccount: "acct-b",
+      accounts: {
+        "acct-b": { "cursor-access-token": encryptLinuxV10("secret-access-b-personal") },
+      },
+      entries: {
+        "acct-b:personal": expiredAuthEntry(),
+      },
+      expectedAuth: "Bearer secret-access-b-personal",
+      expectedTeamId: undefined,
+    },
+  ]) {
+    backendCalls.length = 0;
+    const fixture = writeMultiAccountFixture(t, {
+      activeAccount: scenario.activeAccount,
+      accounts: scenario.accounts,
+      entries: scenario.entries,
+    });
+
+    await withEnv(
+      {
+        GROK_BOT_TEST: "1",
+        HOME: fixture.home,
+        USERPROFILE: fixture.home,
+        XDG_CONFIG_HOME: fixture.env.XDG_CONFIG_HOME,
+        GROK_BOT_ALLOW_LOCAL_GATEWAY: "1",
+        GROK_BOT_GATEWAY_URL: overrideBox.url,
+        GROK_BOT_GATEWAY_TOKEN: "override-gw-token",
+        CURSOR_ACCESS_TOKEN: "hostile-env-cursor-token",
+        CURSOR_API_BASE_URL: backendUrl,
+        GROK_BOT_ACCOUNT_SCOPE: null,
+      },
+      async () => {
+        const session = await connectGateway({ accountScope: scenario.scope });
+        assert.equal(session.gatewayUrl, healedBox.url, scenario.name);
+        assert.equal(session.gatewayToken, "healed-gw-token", scenario.name);
+        const ensureCall = backendCalls.find((c) => c.url.endsWith("/EnsureSandBox"));
+        assert.ok(ensureCall, `${scenario.name}: must call EnsureSandBox`);
+        assert.equal(ensureCall.authorization, scenario.expectedAuth, `${scenario.name}: must use sand-secrets token, never CURSOR_ACCESS_TOKEN`);
+        assert.equal(ensureCall.teamId, scenario.expectedTeamId, scenario.name);
+        assert.equal(overrideBox.calls.length, 0, `${scenario.name}: must never touch env override box`);
+
+        const agents = await listAgents(session, { includeServerRoster: false });
+        assert.deepEqual(agents.map((a) => a.name), ["HealedBot"], scenario.name);
+
+        const probed = await probeGateway({ accountScope: scenario.scope });
+        assert.equal(probed.ok, true, scenario.name);
+        assert.equal(probed.connected, true, scenario.name);
+        assert.equal(probed.listAgents.bots, 1, scenario.name);
+      },
+    );
+  }
+
+  // Also verify CLI doctor --account-scope --probe reports app-credentials and heals cleanly.
+  {
+    const fixture = writeMultiAccountFixture(t, {
+      activeAccount: "acct-b",
+      accounts: {
+        "acct-b": { "cursor-access-token": encryptLinuxV10("secret-access-b-cli") },
+      },
+      entries: {
+        "acct-b": expiredAuthEntry(),
+      },
+    });
+    const cleanEnv = { ...process.env, HOME: fixture.home, USERPROFILE: fixture.home, XDG_CONFIG_HOME: fixture.env.XDG_CONFIG_HOME };
+    for (const key of Object.keys(cleanEnv)) {
+      if (/^(GROK_BOT_|CURSOR_|SAND_)/.test(key)) delete cleanEnv[key];
+    }
+    const { stdout } = await execFileAsync(process.execPath, [CLI, "doctor", "--account-scope", "acct-b", "--probe", "--json"], {
+      env: {
+        ...cleanEnv,
+        GROK_BOT_TEST: "1",
+        GROK_BOT_ALLOW_LOCAL_GATEWAY: "1",
+        GROK_BOT_GATEWAY_URL: overrideBox.url,
+        GROK_BOT_GATEWAY_TOKEN: "override-gw-token",
+        CURSOR_ACCESS_TOKEN: "hostile-env-cursor-token",
+        CURSOR_API_BASE_URL: backendUrl,
+      },
+      timeout: 20_000,
+    });
+    const doc = JSON.parse(stdout);
+    assert.equal(doc.accountScope, "acct-b");
+    assert.equal(doc.gatewayAuthPresent, true);
+    assert.equal(doc.authSources.active, "app-credentials");
+    assert.equal(doc.grokBotAppSession.code, "EXPIRED_DESCRIPTOR");
+    assert.equal(doc.probe.ok, true);
+    assert.equal(doc.probe.connected, true);
+    assert.equal(overrideBox.calls.length, 0);
+  }
+
+  // 2. Credential scope mismatches, missing scope info, and missing credentials all stay fail-closed with zero fallback.
+  for (const failCase of [
+    {
+      name: "mismatched active account (requested acct-a, active acct-b)",
+      scope: "acct-a",
+      activeAccount: "acct-b",
+      accounts: {
+        "acct-a": { "cursor-access-token": encryptLinuxV10("secret-access-a") },
+        "acct-b": { "cursor-access-token": encryptLinuxV10("secret-access-b") },
+      },
+      entries: {
+        "acct-a": expiredAuthEntry(),
+        "acct-b": expiredAuthEntry(),
+      },
+    },
+    {
+      name: "mismatched teamId (requested acct-b:10, active acct-b team 42)",
+      scope: "acct-b:10",
+      activeAccount: "acct-b",
+      accounts: {
+        "acct-b": {
+          "cursor-access-token": encryptLinuxV10("secret-access-b"),
+          "cursor-selected-team-id": encryptLinuxV10("42"),
+        },
+      },
+      entries: {
+        "acct-b:10": expiredAuthEntry(),
+      },
+    },
+    {
+      name: "personal scope requested while active credentials have teamId 42",
+      scope: "acct-b:personal",
+      activeAccount: "acct-b",
+      accounts: {
+        "acct-b": {
+          "cursor-access-token": encryptLinuxV10("secret-access-b"),
+          "cursor-selected-team-id": encryptLinuxV10("42"),
+        },
+      },
+      entries: {
+        "acct-b:personal": expiredAuthEntry(),
+      },
+    },
+    {
+      name: "team scope requested while active credentials have no teamId",
+      scope: "acct-b:42",
+      activeAccount: "acct-b",
+      accounts: {
+        "acct-b": { "cursor-access-token": encryptLinuxV10("secret-access-b") },
+      },
+      entries: {
+        "acct-b:42": expiredAuthEntry(),
+      },
+    },
+    {
+      name: "credentials with no scope info (active is null)",
+      scope: "acct-b",
+      activeAccount: null,
+      accounts: {
+        "acct-b": { "cursor-access-token": encryptLinuxV10("secret-access-b") },
+      },
+      entries: {
+        "acct-b": expiredAuthEntry(),
+      },
+    },
+    {
+      name: "credentials with blank active scope key",
+      scope: "acct-b",
+      activeAccount: "   ",
+      accounts: {
+        "   ": { "cursor-access-token": encryptLinuxV10("secret-access-blank") },
+      },
+      entries: {
+        "acct-b": expiredAuthEntry(),
+      },
+    },
+    {
+      name: "no sand-secrets.json file at all",
+      scope: "acct-b",
+      activeAccount: "acct-b",
+      accounts: null,
+      entries: {
+        "acct-b": expiredAuthEntry(),
+      },
+    },
+    {
+      name: "matching active account without cursor-access-token",
+      scope: "acct-b",
+      activeAccount: "acct-b",
+      accounts: {
+        "acct-b": {},
+      },
+      entries: {
+        "acct-b": expiredAuthEntry(),
+      },
+    },
+  ]) {
+    backendCalls.length = 0;
+    const fixture = writeMultiAccountFixture(t, {
+      activeAccount: failCase.activeAccount,
+      accounts: failCase.accounts,
+      entries: failCase.entries,
+    });
+
+    await withEnv(
+      {
+        GROK_BOT_TEST: "1",
+        HOME: fixture.home,
+        USERPROFILE: fixture.home,
+        XDG_CONFIG_HOME: fixture.env.XDG_CONFIG_HOME,
+        GROK_BOT_ALLOW_LOCAL_GATEWAY: "1",
+        GROK_BOT_GATEWAY_URL: overrideBox.url,
+        GROK_BOT_GATEWAY_TOKEN: "override-gw-token",
+        CURSOR_ACCESS_TOKEN: "hostile-env-cursor-token",
+        CURSOR_API_BASE_URL: backendUrl,
+        GROK_BOT_ACCOUNT_SCOPE: null,
+      },
+      async () => {
+        await assert.rejects(
+          connectGateway({ accountScope: failCase.scope }),
+          (error) => {
+            assert.equal(error.name, "GatewayError", failCase.name);
+            assert.equal(error.code, "EXPIRED_DESCRIPTOR", failCase.name);
+            assert.equal(error.reason, "descriptor-expired", failCase.name);
+            return true;
+          },
+          failCase.name,
+        );
+        assert.equal(backendCalls.length, 0, `${failCase.name}: must not call EnsureSandBox or backend`);
+        assert.equal(overrideBox.calls.length, 0, `${failCase.name}: must not touch env override box`);
+      },
+    );
+  }
 });
