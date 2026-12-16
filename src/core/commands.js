@@ -1,11 +1,17 @@
+import { resolveEffectiveAccountScope } from "./app-session.js";
 import * as files from "./store.js";
 import * as gw from "./gateway.js";
 
 function chooseBackend(opts) {
   const forceFiles = Boolean(opts.root) || opts.files;
   const forceGw = Boolean(opts.gateway);
+  const explicitAccountScope = typeof opts.accountScope === "string" && opts.accountScope.trim().length > 0;
+  const effectiveAccountScope = resolveEffectiveAccountScope({ accountScope: opts.accountScope });
   if (forceGw && forceFiles) {
     throw new files.StoreError("Use --dir/--files or --gateway, not both.");
+  }
+  if (explicitAccountScope && forceFiles) {
+    throw new files.StoreError("Use --dir/--files or --account-scope, not both.");
   }
   if (forceGw) return "gateway";
   if (forceFiles) {
@@ -14,14 +20,16 @@ function chooseBackend(opts) {
     }
     return "files";
   }
-  if (opts.requiresGateway || gw.hasGatewayAuth()) return "gateway";
+  if (effectiveAccountScope || opts.requiresGateway || gw.hasGatewayAuth()) return "gateway";
   return "files";
 }
 
 export async function openBackend(opts) {
   const kind = chooseBackend(opts);
   if (kind === "gateway") {
-    const session = await gw.connectGateway();
+    const session = await gw.connectGateway(
+      opts.accountScope !== undefined ? { accountScope: opts.accountScope } : undefined,
+    );
     return {
       kind,
       session,

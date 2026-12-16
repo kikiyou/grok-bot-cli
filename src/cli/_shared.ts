@@ -4,8 +4,17 @@ import { openBackend } from '../core/commands.js';
 import { AVATAR_COLORS, AVATAR_SHAPES } from '../core/store.js';
 import { withRedactedErrors } from '../gbot.js';
 
+export const accountScopeSchema = z
+  .string()
+  .trim()
+  .min(1)
+  .max(256)
+  .optional()
+  .describe('Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed)');
+
 /** Shared backend selection flags (were leading globals on the hand CLI). */
 export const backendFlagsSchema = z.object({
+  accountScope: accountScopeSchema,
   dir: z.string().min(1).optional().describe('Agents directory for --files mode'),
   files: z.boolean().optional().describe('Force the on-disk agents store'),
   gateway: z.boolean().optional().describe('Force the live gateway'),
@@ -33,12 +42,14 @@ const redactBackendErrors = <T extends object>(backend: T): T =>
 
 export const openBackendFromInput = async (
   input: {
+    readonly accountScope?: string;
     readonly dir?: string;
     readonly files?: boolean;
     readonly gateway?: boolean;
   },
   options: { readonly requiresGateway?: boolean } = {},
 ) => withRedactedErrors(async () => redactBackendErrors(await openBackend({
+  accountScope: input.accountScope,
   files: Boolean(input.files),
   gateway: Boolean(input.gateway),
   requiresGateway: Boolean(options.requiresGateway),

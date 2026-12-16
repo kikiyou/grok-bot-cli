@@ -13,6 +13,7 @@ export const config = {
   inputJsonSchema: {
     additionalProperties: false,
     properties: {
+      accountScope: { description: 'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed)', type: 'string' },
       dir: { description: 'Agents directory for --files mode', type: 'string' },
       files: { description: 'Force the on-disk agents store', type: 'boolean' },
       gateway: { description: 'Force the live gateway', type: 'boolean' },

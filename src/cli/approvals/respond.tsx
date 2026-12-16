@@ -6,6 +6,7 @@ export const config = {
   description: 'Explicit user decision: accept a Grok request once or decline; never grant persistent permissions.',
   inputJsonSchema: {
     type: 'object', properties: {
+      accountScope: { description: 'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed)', type: 'string' },
       target: { type: 'string' }, entryId: { type: 'string' }, requestId: { type: 'string' },
       decision: { type: 'string', enum: ['accept', 'decline'] },
     }, required: ['target', 'entryId', 'requestId', 'decision'], additionalProperties: false,

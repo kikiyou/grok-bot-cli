@@ -8,6 +8,7 @@ import { connectGateway, listAgents, withRedactedErrors } from '../../../gbot.js
 
 export const inputSchema = z
   .object({
+    accountScope: z.string().trim().min(1).max(256).optional(),
     kind: z.enum(['all', 'bot', 'group']).default('all'),
   })
   .strict();
@@ -31,6 +32,10 @@ export default defineTool(
     inputJsonSchema: {
       additionalProperties: false,
       properties: {
+        accountScope: {
+          description: 'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).',
+          type: 'string',
+        },
         kind: {
           default: 'all',
           description: 'Filter by record kind: all (default), bot, or group.',
@@ -41,8 +46,10 @@ export default defineTool(
       type: 'object',
     },
   },
-  async ({ kind }) => {
-    const all = await withRedactedErrors(async () => listAgents(await connectGateway(), { fallbackToBackend: true }));
+  async ({ accountScope, kind }) => {
+    const all = await withRedactedErrors(async () =>
+      listAgents(await connectGateway(accountScope ? { accountScope } : undefined), { fallbackToBackend: true }),
+    );
     const rows = kind === 'all'
       ? all
       : all.filter((rec: { isGroup?: boolean }) => (kind === 'group' ? Boolean(rec.isGroup) : !rec.isGroup));

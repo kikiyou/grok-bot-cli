@@ -16,6 +16,7 @@ export const config = {
   inputJsonSchema: {
     additionalProperties: false,
     properties: {
+      accountScope: { description: 'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed)', type: 'string' },
       dir: { description: 'Agents directory for --files mode', type: 'string' },
       files: { description: 'Force the on-disk agents store', type: 'boolean' },
       gateway: { description: 'Force the live gateway', type: 'boolean' },
@@ -41,7 +42,7 @@ export default async function groupsUpdate({ input }: CliRouteProps<typeof input
   const backend = await openBackendFromInput(input);
   const current = await backend.resolve(input.ref);
   if (!current.isGroup) throw new Error(`"${current.name}" is a bot, not a group. Use bots update.`);
-  const { dir: _d, files: _f, gateway: _g, ref, ...fields } = input;
+  const { accountScope: _a, dir: _d, files: _f, gateway: _g, ref, ...fields } = input;
   const rec = await backend.updateAgent(ref, toUpdatePatch(fields));
   return (
     <Agent.Result value={summarize(rec)}>

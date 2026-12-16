@@ -2,8 +2,10 @@ import { z } from 'zod';
 
 import {
   grokBotAppVersion,
+  hasGrokBotAppCredentialsForScope,
   inspectGrokBotAppCredentials,
   inspectGrokBotGatewaySession,
+  resolveEffectiveAccountScope,
 } from './app-session.js';
 import { hasGatewayAuth, probeGateway } from './gateway.js';
 import {
@@ -14,6 +16,7 @@ import {
 } from './store.js';
 
 export const doctorResultSchema = z.object({
+  accountScope: z.string().optional(),
   appVersion: z.string().nullable(),
   authSources: z.object({
     active: z.enum(['gateway-override', 'app-session', 'cursor-access-token', 'app-credentials', 'none']),
@@ -43,7 +46,7 @@ function stripUndefined(record: Record<string, unknown>): Record<string, z.infer
 }
 
 export async function collectDoctorReport(
-  options: { readonly dir?: string; readonly probe?: boolean } = {},
+  options: { readonly accountScope?: string; readonly dir?: string; readonly probe?: boolean } = {},
 ): Promise<DoctorResult> {
   const candidates = defaultCandidateRoots().filter((c): c is string => typeof c === 'string');
   const found = candidates.filter(looksLikeAgentsRoot);
@@ -54,8 +57,9 @@ export async function collectDoctorReport(
     if (!(err instanceof StoreError)) throw err;
   }
   const note = 'Live roster is on the box. A missing cached route can reconnect through the active Grok Bot account.';
-  const gatewayAuthPresent = hasGatewayAuth();
-  const grokBotAppSession = inspectGrokBotGatewaySession();
+  const effectiveAccountScope = resolveEffectiveAccountScope({ accountScope: options.accountScope });
+  const appSessionOptions = effectiveAccountScope ? { accountScope: effectiveAccountScope } : undefined;
+  const grokBotAppSession = inspectGrokBotGatewaySession(appSessionOptions);
   const grokBotAppCredentials = inspectGrokBotAppCredentials();
   const appVersion = grokBotAppVersion();
 
@@ -68,15 +72,30 @@ export async function collectDoctorReport(
     !grokBotAppSession.present ||
     grokBotAppSession.code === 'EMPTY_ENTRIES' ||
     grokBotAppSession.code === 'EXPIRED_DESCRIPTOR';
-  const active = gatewayOverride
-    ? ('gateway-override' as const)
-    : grokBotAppSession.usable
-      ? ('app-session' as const)
-      : cursorAccessToken
-        ? ('cursor-access-token' as const)
-        : sessionRecoverable && grokBotAppCredentials.usable
+  const strictScopedCredentialsUsable = Boolean(
+    effectiveAccountScope &&
+    grokBotAppSession.code === 'EXPIRED_DESCRIPTOR' &&
+    grokBotAppCredentials.usable &&
+    hasGrokBotAppCredentialsForScope(appSessionOptions),
+  );
+  const active = effectiveAccountScope
+    ? (grokBotAppSession.usable
+        ? ('app-session' as const)
+        : strictScopedCredentialsUsable
           ? ('app-credentials' as const)
-          : ('none' as const);
+          : ('none' as const))
+    : gatewayOverride
+      ? ('gateway-override' as const)
+      : grokBotAppSession.usable
+        ? ('app-session' as const)
+        : cursorAccessToken
+          ? ('cursor-access-token' as const)
+          : sessionRecoverable && grokBotAppCredentials.usable
+            ? ('app-credentials' as const)
+            : ('none' as const);
+  const gatewayAuthPresent = effectiveAccountScope
+    ? Boolean(grokBotAppSession.usable || strictScopedCredentialsUsable)
+    : hasGatewayAuth();
 
   const authSources = {
     active,
@@ -87,10 +106,13 @@ export async function collectDoctorReport(
   };
   const sessionJson = stripUndefined(grokBotAppSession as Record<string, unknown>);
   const credentialsJson = stripUndefined(grokBotAppCredentials as Record<string, unknown>);
-  const probeRaw = options.probe ? await probeGateway() : undefined;
+  const probeRaw = options.probe
+    ? await probeGateway(appSessionOptions ? { appSessionOptions } : {})
+    : undefined;
   const probeJson = probeRaw ? stripUndefined(probeRaw as Record<string, unknown>) : undefined;
 
   return {
+    ...(effectiveAccountScope ? { accountScope: effectiveAccountScope } : {}),
     resolved,
     found,
     candidates,
@@ -130,6 +152,21 @@ export function formatDoctorReport(value: DoctorResult): string {
   } else {
     sessionLines.push(`Grok Bot app session: not found${sessionCode}`);
     if (sessionHint) sessionLines.push(`  hint: ${sessionHint}`);
+  }
+  const rawEntries = Array.isArray(sessionJson.entries) ? sessionJson.entries : [];
+  if (rawEntries.length > 0) {
+    const formattedEntries: string[] = [];
+    for (const entry of rawEntries) {
+      if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+      const scope = typeof entry.scope === 'string' ? entry.scope : '(unknown)';
+      const parts: string[] = [];
+      if (entry.active === true) parts.push('active');
+      if (typeof entry.savedAt === 'string') parts.push(`saved ${entry.savedAt}`);
+      formattedEntries.push(parts.length ? `${scope} (${parts.join(', ')})` : scope);
+    }
+    if (formattedEntries.length > 0) {
+      sessionLines.push(`  entries: ${formattedEntries.join('; ')}`);
+    }
   }
 
   const credCode = typeof credentialsJson.code === 'string' ? ` [${credentialsJson.code}]` : '';
@@ -201,6 +238,7 @@ export function formatDoctorReport(value: DoctorResult): string {
 
   return [
     `resolved: ${value.resolved ?? '(none)'}`,
+    ...(value.accountScope ? [`account scope: ${value.accountScope} (strict)`] : []),
     `gateway auth: ${value.gatewayAuthPresent ? `present (active: ${value.authSources.active})` : 'no'}`,
     ...sessionLines,
     ...credLines,

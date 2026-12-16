@@ -4,7 +4,15 @@ import { listSchema as inputSchema, resultSchema, listOperation } from '../../co
 export { inputSchema, resultSchema };
 export const config = {
   description: 'List current Grok approval cards (latest 200 entries).', positionals: ['target'],
-  inputJsonSchema: { type: 'object', properties: { target: { type: 'string' } }, required: ['target'], additionalProperties: false },
+  inputJsonSchema: {
+    type: 'object',
+    properties: {
+      accountScope: { description: 'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed)', type: 'string' },
+      target: { type: 'string' },
+    },
+    required: ['target'],
+    additionalProperties: false,
+  },
 } satisfies CliRouteConfig;
 export default async function route({ input }: CliRouteProps<typeof inputSchema>) {
   const out = await listOperation(input);

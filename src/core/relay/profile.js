@@ -9,6 +9,7 @@ export const digest = (value) =>
 // Only explicit overrides are hashed. App-session token refresh retains its source identity.
 export function relayProfile(env = process.env) {
   const keys = [
+    "GROK_BOT_ACCOUNT_SCOPE",
     "GROK_BOT_GATEWAY_URL",
     "SAND_HOST_GATEWAY_URL",
     "SAND_HOST_PORT",

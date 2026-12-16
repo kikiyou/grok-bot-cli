@@ -13,6 +13,7 @@ import {
 import { failureDocumentSchema } from '../cli/_shared.js';
 
 export const waitBaseFields = {
+  accountScope: z.string().trim().min(1).max(256).optional(),
   after: z.string().min(1).max(RECEIPT_CURSOR_MAX).optional(),
   clientNonce: z.string().trim().min(1).max(128).optional(),
   intervalMs: z.number().int().min(50).max(30_000).default(1_500),
@@ -121,7 +122,13 @@ export async function waitOperation(
   signal?: AbortSignal,
 ): Promise<WaitOutcome> {
   const raw = await withRedactedErrors(async () =>
-    waitForReply(await connectGateway({ signal }), input.target, {
+    waitForReply(
+      await connectGateway({
+        signal,
+        ...(input.accountScope ? { accountScope: input.accountScope } : {}),
+      }),
+      input.target,
+      {
       after: input.after,
       clientNonce: input.clientNonce,
       intervalMs: input.intervalMs,

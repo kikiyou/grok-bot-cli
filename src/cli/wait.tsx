@@ -17,6 +17,7 @@ export const config = {
   inputJsonSchema: {
     additionalProperties: false,
     properties: {
+      accountScope: { description: 'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed)', type: 'string' },
       after: { description: 'Wait for a reply strictly after this entry id / cursor', type: 'string' },
       clientNonce: { description: 'Wait for a reply after the user message carrying this clientNonce', type: 'string' },
       dir: { description: 'Agents directory for --files mode', type: 'string' },

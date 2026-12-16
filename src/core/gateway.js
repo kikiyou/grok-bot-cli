@@ -1,12 +1,15 @@
 import { randomUUID } from "node:crypto";
 import { backendRpcHeaders, ensureSandboxHeaders, headersFromEnsureSandbox, headersFromEnv, mergeGatewayHeaders, normalizeHeaderMap, requestHeaders } from "./headers.js";
 import {
+  accountScopeMatchesAccount,
   descriptorErrorHint,
   grokBotActiveAccountKey,
   hasGrokBotAppCredentials,
   hasGrokBotGatewaySession,
   loadGrokBotAppCredentials,
-  loadGrokBotGatewaySession,
+  loadGrokBotAppCredentialsForScope,
+  loadGrokBotGatewaySessionDetailed,
+  resolveEffectiveAccountScope,
 } from "./app-session.js";
 import { AVATAR_COLORS, AVATAR_SHAPES, MAX_GROUP_MEMBERS } from "./store.js";
 import { assertAllowedCredentialUrl, redactSecrets } from "./url-policy.js";
@@ -191,13 +194,15 @@ function classifySessionError(error) {
   const code = error && typeof error === "object" && typeof error.code === "string"
     ? error.code
     : "UNUSABLE_SESSION";
-  const reason = code === "UNSUPPORTED_VERSION"
-    ? "descriptor-unsupported-version"
-    : code === "EXPIRED_DESCRIPTOR"
-      ? "descriptor-expired"
-      : code === "KEYCHAIN_TIMEOUT"
-        ? "keychain-timeout"
-        : "descriptor-unusable";
+  const reason = code === "ACCOUNT_SCOPE_NOT_FOUND"
+    ? "account-scope-not-found"
+    : code === "UNSUPPORTED_VERSION"
+      ? "descriptor-unsupported-version"
+      : code === "EXPIRED_DESCRIPTOR"
+        ? "descriptor-expired"
+        : code === "KEYCHAIN_TIMEOUT"
+          ? "keychain-timeout"
+          : "descriptor-unusable";
   const versionMatch = error instanceof Error ? /version\s+(\d+)/i.exec(error.message) : null;
   const hint = descriptorErrorHint(code, versionMatch ? Number(versionMatch[1]) : undefined);
   return { code, reason, hint };
@@ -263,24 +268,32 @@ function gatewayOverride() {
   return null;
 }
 
+function mergeAppSessionOptions(appSessionOptions, accountScope) {
+  if (accountScope === undefined) return appSessionOptions;
+  return { ...(appSessionOptions ?? {}), accountScope };
+}
+
 function sessionFromApp(options) {
-  let loaded;
+  const effectiveScope = resolveEffectiveAccountScope(options);
+  let detailed;
   try {
-    loaded = loadGrokBotGatewaySession(options);
+    detailed = loadGrokBotGatewaySessionDetailed(options);
   } catch (error) {
-    // Descriptor present but unusable (e.g. Windows Local State missing). Fall
-    // through to CURSOR_ACCESS_TOKEN → EnsureSandBox when that token is set.
-    if (accessTokenFromEnv()) return null;
-    // Empty (box slept) or expired (savedAtMs TTL / authorizationRefreshAtMs) descriptors
-    // can recover automatically via active sand-secrets.json credentials → EnsureSandBox.
-    if (
-      error &&
-      typeof error === "object" &&
-      typeof error.code === "string" &&
-      RECOVERABLE_DESCRIPTOR_CODES.has(error.code) &&
-      hasGrokBotAppCredentials(options)
-    ) {
-      return null;
+    if (!effectiveScope) {
+      // Descriptor present but unusable (e.g. Windows Local State missing). Fall
+      // through to CURSOR_ACCESS_TOKEN → EnsureSandBox when that token is set.
+      if (accessTokenFromEnv()) return null;
+      // Empty (box slept) or expired (savedAtMs TTL / authorizationRefreshAtMs) descriptors
+      // can recover automatically via active sand-secrets.json credentials → EnsureSandBox.
+      if (
+        error &&
+        typeof error === "object" &&
+        typeof error.code === "string" &&
+        RECOVERABLE_DESCRIPTOR_CODES.has(error.code) &&
+        hasGrokBotAppCredentials(options)
+      ) {
+        return null;
+      }
     }
     if (error instanceof Error) {
       const classified = classifySessionError(error);
@@ -288,16 +301,28 @@ function sessionFromApp(options) {
     }
     throw error;
   }
+  const loaded = detailed?.session ?? null;
   if (!loaded) return null;
   return {
-    gatewayUrl: assertAllowedCredentialUrl(loaded.gatewayUrl, { kind: "gateway" }),
-    gatewayToken: loaded.gatewayToken,
-    gatewayHeaders: mergeGatewayHeaders(normalizeHeaderMap(loaded.headers), headersFromEnv()),
+    session: {
+      gatewayUrl: assertAllowedCredentialUrl(loaded.gatewayUrl, { kind: "gateway" }),
+      gatewayToken: loaded.gatewayToken,
+      gatewayHeaders: mergeGatewayHeaders(normalizeHeaderMap(loaded.headers), headersFromEnv()),
+    },
+    meta: detailed?.meta ?? {},
   };
 }
 
-export function hasGatewayAuth() {
-  return Boolean(gatewayOverride() || accessTokenFromEnv() || hasGrokBotGatewaySession() || hasGrokBotAppCredentials());
+/**
+ * @param {{ accountScope?: string, appSessionOptions?: Record<string, unknown> }} [options]
+ */
+export function hasGatewayAuth({ accountScope, appSessionOptions } = {}) {
+  const merged = mergeAppSessionOptions(appSessionOptions, accountScope);
+  const effectiveScope = resolveEffectiveAccountScope(merged);
+  if (effectiveScope) {
+    return hasGrokBotGatewaySession(merged);
+  }
+  return Boolean(gatewayOverride() || accessTokenFromEnv() || hasGrokBotGatewaySession(merged) || hasGrokBotAppCredentials(merged));
 }
 
 async function readTextCapped(res, maxBytes) {
@@ -381,31 +406,100 @@ async function ensureSandbox(accessToken, { signal, teamId } = {}) {
   return { gatewayUrl: assertAllowedCredentialUrl(String(gatewayUrl).replace(/\/$/, ""), { kind: "gateway" }), gatewayToken: String(gatewayToken), gatewayHeaders: mergeGatewayHeaders(headersFromEnsureSandbox(body), headersFromEnv()) };
 }
 
-export async function connectGateway({ signal, appSessionOptions } = {}) {
+/**
+ * @param {{ signal?: AbortSignal, accountScope?: string, appSessionOptions?: Record<string, unknown> }} [options]
+ */
+export async function connectGateway({ signal, accountScope, appSessionOptions } = {}) {
   assertGatewayActive(signal);
+  const mergedAppSessionOptions = mergeAppSessionOptions(appSessionOptions, accountScope);
+  const effectiveScope = resolveEffectiveAccountScope(mergedAppSessionOptions);
+  if (effectiveScope) {
+    // Strict account-scope mode: select ONLY the exact matching descriptor entry.
+    // Never fall back to env gateway overrides, CURSOR_ACCESS_TOKEN, GUI active account, or another entry.
+    // When the matching entry is expired, allow EnsureSandBox self-healing ONLY if the active
+    // sand-secrets.json credentials match the requested account scope.
+    let fromApp;
+    try {
+      fromApp = sessionFromApp(mergedAppSessionOptions);
+    } catch (error) {
+      if (error instanceof GatewayError && error.code === "EXPIRED_DESCRIPTOR") {
+        let credentials;
+        try {
+          credentials = loadGrokBotAppCredentialsForScope(mergedAppSessionOptions);
+        } catch (credError) {
+          if (credError instanceof Error) {
+            const classified = classifySessionError(credError);
+            throw new GatewayError(`${credError.message} — ${classified.hint}`, classified);
+          }
+          throw credError;
+        }
+        if (credentials) {
+          const session = await ensureSandbox(credentials.accessToken, { signal, teamId: credentials.teamId });
+          if (grokBotActiveAccountKey(mergedAppSessionOptions) !== credentials.accountKey) {
+            throw new GatewayError("Grok Bot active account changed during reconnect; refreshed route discarded.");
+          }
+          assertGatewayActive(signal);
+          reconnectStates.set(session, {
+            accountKey: credentials.accountKey,
+            accountScope: effectiveScope,
+            strictScope: true,
+            appSessionOptions: mergedAppSessionOptions,
+            fromApp: true,
+            generation: 0,
+            pending: null,
+          });
+          return session;
+        }
+      }
+      throw error;
+    }
+    if (!fromApp) {
+      const hint = descriptorErrorHint("ACCOUNT_SCOPE_NOT_FOUND");
+      throw new GatewayError(
+        `No Grok Bot gateway descriptor found for account scope "${effectiveScope}". — ${hint}`,
+        { code: "ACCOUNT_SCOPE_NOT_FOUND", reason: "account-scope-not-found", hint },
+      );
+    }
+    reconnectStates.set(fromApp.session, {
+      accountKey: fromApp.meta?.matchedActiveAccountKey ?? null,
+      accountScope: effectiveScope,
+      strictScope: true,
+      appSessionOptions: mergedAppSessionOptions,
+      fromApp: true,
+      generation: 0,
+      pending: null,
+    });
+    return fromApp.session;
+  }
   const override = gatewayOverride();
   if (override) {
     reconnectStates.set(override, { override: true, generation: 0, pending: null });
     return override;
   }
-  const fromApp = sessionFromApp(appSessionOptions);
+  const fromApp = sessionFromApp(mergedAppSessionOptions);
   if (fromApp) {
     // Malformed account metadata disables reconnect, not the cached session.
     let accountKey = null;
-    try { accountKey = grokBotActiveAccountKey(appSessionOptions); } catch { /* no safe reconnect identity */ }
-    reconnectStates.set(fromApp, { accountKey, appSessionOptions, fromApp: true, generation: 0, pending: null });
-    return fromApp;
+    try { accountKey = grokBotActiveAccountKey(mergedAppSessionOptions); } catch { /* no safe reconnect identity */ }
+    reconnectStates.set(fromApp.session, {
+      accountKey,
+      appSessionOptions: mergedAppSessionOptions,
+      fromApp: true,
+      generation: 0,
+      pending: null,
+    });
+    return fromApp.session;
   }
   const token = accessTokenFromEnv();
   if (!token) {
-    const credentials = loadGrokBotAppCredentials(appSessionOptions);
+    const credentials = loadGrokBotAppCredentials(mergedAppSessionOptions);
     if (credentials) {
       const session = await ensureSandbox(credentials.accessToken, { signal, teamId: credentials.teamId });
-      if (grokBotActiveAccountKey(appSessionOptions) !== credentials.accountKey) {
+      if (grokBotActiveAccountKey(mergedAppSessionOptions) !== credentials.accountKey) {
         throw new GatewayError("Grok Bot active account changed during reconnect; refreshed route discarded.");
       }
       assertGatewayActive(signal);
-      reconnectStates.set(session, { accountKey: credentials.accountKey, appSessionOptions, generation: 0, pending: null });
+      reconnectStates.set(session, { accountKey: credentials.accountKey, appSessionOptions: mergedAppSessionOptions, generation: 0, pending: null });
       return session;
     }
     const hint = "Open Grok Bot desktop and sign in (or wake the box), or set CURSOR_ACCESS_TOKEN or GROK_BOT_GATEWAY_URL + GROK_BOT_GATEWAY_TOKEN. Run `gbot doctor` to inspect visible auth sources.";
@@ -429,6 +523,9 @@ async function refreshGateway(session, state, failedGeneration, signal) {
         : { accessToken: state.accessToken };
       if (!credentials?.accessToken) {
         throw new GatewayError("No matching credentials available to reconnect the hibernated gateway.");
+      }
+      if (state.strictScope && state.accountScope && !accountScopeMatchesAccount(state.accountScope, credentials.accountKey, credentials.teamId)) {
+        throw new GatewayError("Grok Bot active account scope changed; reconnect refused.", { code: "ACCOUNT_CHANGED" });
       }
       const fresh = await ensureSandbox(credentials.accessToken, { signal, teamId: credentials.teamId });
       if (state.accountKey && grokBotActiveAccountKey(state.appSessionOptions) !== state.accountKey) {
@@ -1233,10 +1330,32 @@ function detectDeviceTimeZone() {
 
 function resolveBackendCredentials(session, { appSessionOptions } = {}) {
   const state = reconnectStates.get(session);
+  const effectiveAppOptions = appSessionOptions ?? state?.appSessionOptions;
+  const strictScope = Boolean(state?.strictScope || resolveEffectiveAccountScope(effectiveAppOptions));
+  if (strictScope) {
+    // Strict scope forbids falling back to env tokens or an unmatched GUI active account.
+    if (state?.accountKey) {
+      try {
+        const creds = loadGrokBotAppCredentials({
+          ...effectiveAppOptions,
+          expectedAccountKey: state.accountKey,
+        });
+        if (
+          creds?.accessToken &&
+          (!state.accountScope || accountScopeMatchesAccount(state.accountScope, creds.accountKey, creds.teamId))
+        ) {
+          return { ...creds, appSessionOptions: effectiveAppOptions };
+        }
+      } catch (error) {
+        if (error && typeof error === "object" && error.code === "ACCOUNT_CHANGED") throw error;
+        return null;
+      }
+    }
+    return null;
+  }
   if (state?.override || hasGatewayOverrideEnv()) {
     return null;
   }
-  const effectiveAppOptions = appSessionOptions ?? state?.appSessionOptions;
   const envToken = accessTokenFromEnv();
   if (envToken) {
     return { accessToken: envToken, appSessionOptions: effectiveAppOptions };
@@ -2328,12 +2447,16 @@ function probeDeadline(signal, timeoutMs = PROBE_TIMEOUT_MS) {
   return signal ? AbortSignal.any([signal, timeout]) : timeout;
 }
 
-// Strictly read-only live gateway health and roster probe (never sends messages).
-export async function probeGateway({ signal, appSessionOptions, timeoutMs = PROBE_TIMEOUT_MS } = {}) {
+/**
+ * Strictly read-only live gateway health and roster probe (never sends messages).
+ * @param {{ signal?: AbortSignal, accountScope?: string, appSessionOptions?: Record<string, unknown>, timeoutMs?: number }} [options]
+ */
+export async function probeGateway({ signal, accountScope, appSessionOptions, timeoutMs = PROBE_TIMEOUT_MS } = {}) {
+  const mergedAppSessionOptions = mergeAppSessionOptions(appSessionOptions, accountScope);
   const connectStart = Date.now();
   let session;
   try {
-    session = await connectGateway({ signal, appSessionOptions });
+    session = await connectGateway({ signal, appSessionOptions: mergedAppSessionOptions });
   } catch (error) {
     return {
       ok: false,
@@ -2393,7 +2516,7 @@ export async function probeGateway({ signal, appSessionOptions, timeoutMs = PROB
   const listStart = Date.now();
   let listResult;
   try {
-    const agents = await listAgents(session, { signal: probeDeadline(signal, timeoutMs), appSessionOptions });
+    const agents = await listAgents(session, { signal: probeDeadline(signal, timeoutMs), appSessionOptions: mergedAppSessionOptions });
     const latencyMs = Date.now() - listStart;
     const bots = agents.filter((a) => !a.isGroup);
     const groups = agents.filter((a) => a.isGroup);

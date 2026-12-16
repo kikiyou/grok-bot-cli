@@ -22,6 +22,7 @@ export const routeFields = {
 };
 export const grokSendSchema = z
   .object({
+    accountScope: z.string().trim().min(1).max(256).optional(),
     target: z.string().min(1),
     message: z.string().min(1),
     replyMode: z.enum(["auto", "manual"]).optional(),
@@ -93,8 +94,11 @@ export function nativeCodexThread(context: AgentRequest) {
     ? context.lineage.value.conversation
     : undefined;
 }
-function options(context?: AgentRequest) {
+function options(context?: AgentRequest, accountScope?: string) {
   return {
+    ...(accountScope
+      ? { env: { ...process.env, GROK_BOT_ACCOUNT_SCOPE: accountScope } }
+      : {}),
     pluginRoot:
       context?.plugin.state === "available"
         ? context.plugin.value.root
@@ -144,7 +148,7 @@ export async function grokSendOperation(
           ...(input.bindingId ? { bindingId: input.bindingId } : {}),
           ...(input.requestId ? { requestId: input.requestId } : {}),
         },
-        options(context),
+        options(context, input.accountScope),
       ),
     );
   }
@@ -162,7 +166,11 @@ export async function grokSendOperation(
     cwd: route.expectedCwd,
   });
   const sent = await withRedactedErrors(async () =>
-    sendPrompt(await connectGateway(), input.target, message, {
+    sendPrompt(
+      await connectGateway(input.accountScope ? { accountScope: input.accountScope } : undefined),
+      input.target,
+      message,
+      {
       ...(input.clientNonce ? { clientNonce: input.clientNonce } : {}),
       ...(input.replyTo ? { replyToId: input.replyTo } : {}),
       ...(input.verify ? { verify: true } : {}),
