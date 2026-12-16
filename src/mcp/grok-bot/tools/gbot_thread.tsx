@@ -15,6 +15,7 @@ import {
 
 export const inputSchema = z
   .object({
+    accountScope: z.string().trim().min(1).max(256).optional(),
     // ponytail: the route inputJsonSchema type cannot express minimum/maximum, so the
     // 1-200 bound lives here in zod (and in the CLI/gateway); widen the route type to align them.
     after: z.string().min(1).max(RECEIPT_CURSOR_MAX).optional(),
@@ -48,6 +49,10 @@ export default defineTool(
     inputJsonSchema: {
       additionalProperties: false,
       properties: {
+        accountScope: {
+          description: 'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).',
+          type: 'string',
+        },
         after: {
           description: 'Opaque cursor from the previous call. Returns entries strictly after it; an unknown cursor resets with a bounded snapshot.',
           type: 'string',
@@ -91,10 +96,11 @@ export default defineTool(
     }),
     title: 'Read a Grok Bot thread',
   },
-  async ({ after, beforeSeq, cursor, limit, target, full, root }) => {
+  async ({ accountScope, after, beforeSeq, cursor, limit, target, full, root }) => {
     const effectiveAfter = after ?? cursor;
+    const connectOpts = accountScope ? { accountScope } : undefined;
     if (root !== undefined) {
-      const rooted = await withRedactedErrors(async () => getThread(await connectGateway(), target, root));
+      const rooted = await withRedactedErrors(async () => getThread(await connectGateway(connectOpts), target, root));
       const delta = transcriptDelta(rooted.thread, { limit });
       const entries = transcriptEntries({ entries: delta.entries });
       const summary = `${delta.entryCount} entries`;
@@ -120,7 +126,7 @@ export default defineTool(
 
     const tail = await withRedactedErrors(async () =>
       getTranscriptTail(
-        await connectGateway(),
+        await connectGateway(connectOpts),
         target,
         limit,
         beforeSeq !== undefined ? { beforeSeq } : undefined,

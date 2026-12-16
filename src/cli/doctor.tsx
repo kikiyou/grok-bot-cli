@@ -14,6 +14,7 @@ export const config = {
   inputJsonSchema: {
     additionalProperties: false,
     properties: {
+      accountScope: { description: 'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed)', type: 'string' },
       dir: { description: 'Agents directory for --files mode', type: 'string' },
       files: { description: 'Force the on-disk agents store', type: 'boolean' },
       gateway: { description: 'Force the live gateway', type: 'boolean' },
@@ -30,7 +31,7 @@ export const inputSchema = backendFlagsSchema.extend({
 export const resultSchema = doctorResultSchema;
 
 export default async function doctor({ input }: CliRouteProps<typeof inputSchema>) {
-  const value = await collectDoctorReport({ dir: input.dir, probe: input.probe });
+  const value = await collectDoctorReport({ accountScope: input.accountScope, dir: input.dir, probe: input.probe });
   return (
     <Agent.Result value={value}>
       <Agent.Text>{formatDoctorReport(value)}</Agent.Text>

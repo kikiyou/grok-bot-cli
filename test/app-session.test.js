@@ -136,6 +136,15 @@ for (const version of [2, 3, 4]) {
       path: grokBotGatewayDescriptorPath(home, "darwin"),
       version,
       entryCount: 1,
+      entries: [
+        {
+          scope: "primary",
+          savedAtMs,
+          savedAt: new Date(savedAtMs).toISOString(),
+          active: true,
+        },
+      ],
+      accountScope: "primary",
       savedAtMs,
       savedAt: new Date(savedAtMs).toISOString(),
     });
@@ -262,6 +271,7 @@ test("reports a present but unusable Grok Bot app session", () => {
     path: grokBotGatewayDescriptorPath(home, "darwin"),
     version: 2,
     entryCount: 0,
+    entries: [],
     code: "EMPTY_ENTRIES",
     error: "Grok Bot gateway descriptor has no saved gateway entries.",
     hint: status.hint,
@@ -460,6 +470,15 @@ for (const version of [3, 4]) {
       path: grokBotGatewayDescriptorPath("/tmp/unused", "win32", { APPDATA: appData }),
       version,
       entryCount: 1,
+      entries: [
+        {
+          scope: "primary",
+          savedAtMs,
+          savedAt: new Date(savedAtMs).toISOString(),
+          active: true,
+        },
+      ],
+      accountScope: "primary",
       savedAtMs,
       savedAt: new Date(savedAtMs).toISOString(),
     });
@@ -556,6 +575,12 @@ test("reports a Windows app session without a Safe Storage key", () => {
     path: grokBotGatewayDescriptorPath("/tmp/unused", "win32", { APPDATA: appData }),
     version: 2,
     entryCount: 1,
+    entries: [
+      {
+        scope: "primary",
+        active: true,
+      },
+    ],
     code: "MISSING_SAFE_STORAGE_KEY",
     error: "Grok Bot Local State has no Safe Storage key.",
     hint: status.hint,

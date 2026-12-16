@@ -16,6 +16,7 @@ export const config = {
   inputJsonSchema: {
     additionalProperties: false,
     properties: {
+      accountScope: { description: 'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed)', type: 'string' },
       beforeSeq: { description: 'Search entries strictly before this sequence number', type: 'number' },
       continuation: { description: 'Continuation token returned by a previous backend cloud search', type: 'string' },
       dir: { description: 'Agents directory for --files mode', type: 'string' },

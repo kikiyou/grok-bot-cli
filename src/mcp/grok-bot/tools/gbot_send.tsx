@@ -18,6 +18,11 @@ export default defineTool(
     inputJsonSchema: {
       type: 'object',
       properties: {
+        accountScope: {
+          type: 'string',
+          description:
+            'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).',
+        },
         hop: {
           type: 'number',
           description:

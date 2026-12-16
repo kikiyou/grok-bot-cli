@@ -16,6 +16,7 @@ export const config = {
   inputJsonSchema: {
     additionalProperties: false,
     properties: {
+      accountScope: { description: 'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed)', type: 'string' },
       dir: { description: 'Agents directory for --files mode', type: 'string' },
       files: { description: 'Force the on-disk agents store', type: 'boolean' },
       gateway: { description: 'Force the live gateway', type: 'boolean' },
@@ -38,7 +39,7 @@ export const resultSchema = agentSummarySchema;
 
 export default async function groupsCreate({ input }: CliRouteProps<typeof inputSchema>) {
   const backend = await openBackendFromInput(input);
-  const { dir: _d, files: _f, gateway: _g, member, ...fields } = input;
+  const { accountScope: _a, dir: _d, files: _f, gateway: _g, member, ...fields } = input;
   const rec = await backend.createGroup({ ...toCreateInput(fields), memberIds: member });
   return (
     <Agent.Result value={summarize(rec)}>

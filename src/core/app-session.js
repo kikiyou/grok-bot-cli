@@ -74,6 +74,7 @@ function resolveAccountScopeKey(entriesMap, { home, platform, env, decrypt }) {
 
   const encryptedTeam = selected.account?.["cursor-selected-team-id"];
   if (typeof encryptedTeam === "string" && encryptedTeam) {
+    if (!decrypt) return null;
     let teamId;
     try {
       teamId = decrypt(encryptedTeam).trim();
@@ -95,6 +96,17 @@ function resolveAccountScopeKey(entriesMap, { home, platform, env, decrypt }) {
   return null;
 }
 
+/**
+ * @param {{ accountScope?: string, env?: NodeJS.ProcessEnv | Record<string, string | undefined> }} [options]
+ * @returns {string | undefined}
+ */
+export function resolveEffectiveAccountScope({ accountScope, env = process.env } = {}) {
+  const explicit = typeof accountScope === "string" ? accountScope.trim() : "";
+  if (explicit) return explicit;
+  const fromEnv = typeof env?.GROK_BOT_ACCOUNT_SCOPE === "string" ? env.GROK_BOT_ACCOUNT_SCOPE.trim() : "";
+  return fromEnv || undefined;
+}
+
 function selectDescriptorEntry(wrapped, { accountScope, home, platform, env, decrypt } = {}) {
   if (!isPlainObject(wrapped)) {
     throw new GrokBotGatewaySessionError(
@@ -108,28 +120,31 @@ function selectDescriptorEntry(wrapped, { accountScope, home, platform, env, dec
       `Unsupported Grok Bot gateway descriptor version ${wrapped.version}.`,
     );
   }
+  const explicitScope = typeof accountScope === "string" ? accountScope.trim() : "";
   let entry;
   let entryKey;
   let savedAtMs;
   if (wrapped.version === 2 || wrapped.version === 3 || wrapped.version === 4) {
     const entriesMap = isPlainObject(wrapped.entries) ? wrapped.entries : {};
     const keys = Object.keys(entriesMap);
-    if (keys.length === 0) {
+    if (explicitScope) {
+      if (Object.hasOwn(entriesMap, explicitScope)) {
+        entryKey = explicitScope;
+        entry = entriesMap[explicitScope];
+      } else {
+        throw new GrokBotGatewaySessionError(
+          "ACCOUNT_SCOPE_NOT_FOUND",
+          keys.length === 0
+            ? `Grok Bot gateway descriptor has no entry matching account scope "${explicitScope}" (descriptor has no saved gateway entries).`
+            : `Grok Bot gateway descriptor has no entry matching account scope "${explicitScope}".`,
+          { accountScope: explicitScope },
+        );
+      }
+    } else if (keys.length === 0) {
       throw new GrokBotGatewaySessionError(
         "EMPTY_ENTRIES",
         "Grok Bot gateway descriptor has no saved gateway entries.",
       );
-    }
-    if (typeof accountScope === "string" && accountScope) {
-      if (Object.hasOwn(entriesMap, accountScope)) {
-        entryKey = accountScope;
-        entry = entriesMap[accountScope];
-      } else {
-        throw new GrokBotGatewaySessionError(
-          "AMBIGUOUS_ENTRIES",
-          "Grok Bot gateway descriptor has no entry matching the requested account scope.",
-        );
-      }
     } else if (keys.length === 1) {
       entryKey = keys[0];
       entry = entriesMap[entryKey];
@@ -158,6 +173,13 @@ function selectDescriptorEntry(wrapped, { accountScope, home, platform, env, dec
       savedAtMs = finiteNumber(entry?.savedAtMs);
     }
   } else {
+    if (explicitScope) {
+      throw new GrokBotGatewaySessionError(
+        "ACCOUNT_SCOPE_NOT_FOUND",
+        `Grok Bot gateway descriptor has no scoped entry matching account scope "${explicitScope}".`,
+        { accountScope: explicitScope },
+      );
+    }
     entry = wrapped;
     savedAtMs = finiteNumber(entry?.savedAtMs);
   }
@@ -420,7 +442,7 @@ export function loadGrokBotAppCredentials({
   return { accessToken, accountKey: selected.key, ...(teamId === undefined ? {} : { teamId }) };
 }
 
-function loadGrokBotGatewaySessionDetailed({
+export function loadGrokBotGatewaySessionDetailed({
   platform = process.platform,
   home = homedir(),
   env = process.env,
@@ -432,16 +454,35 @@ function loadGrokBotGatewaySessionDetailed({
   getKeychainPassword = readKeychainPassword,
   unprotectData = unprotectWithDpapi,
 } = {}) {
-  if (!SUPPORTED_PLATFORMS.has(platform)) return null;
-
   const effectiveEnv = sessionEnv({ env, appData });
+  const effectiveScope = resolveEffectiveAccountScope({ accountScope, env: effectiveEnv });
+  if (!SUPPORTED_PLATFORMS.has(platform)) {
+    if (effectiveScope) {
+      throw new GrokBotGatewaySessionError(
+        "UNSUPPORTED_PLATFORM",
+        "Grok Bot desktop app sessions are supported on macOS, Linux, and Windows only.",
+        { accountScope: effectiveScope },
+      );
+    }
+    return null;
+  }
+
   const path = grokBotGatewayDescriptorPath(home, platform, effectiveEnv);
-  if (!existsSync(path)) return null;
+  if (!existsSync(path)) {
+    if (effectiveScope) {
+      throw new GrokBotGatewaySessionError(
+        "ACCOUNT_SCOPE_NOT_FOUND",
+        `No Grok Bot gateway descriptor found for account scope "${effectiveScope}".`,
+        { accountScope: effectiveScope },
+      );
+    }
+    return null;
+  }
 
   const wrapped = JSON.parse(readFileSync(path, "utf8"));
   const decrypt = createSecretDecryptor({ platform, home, env: effectiveEnv, getKeychainPassword, unprotectData });
-  const { encrypted, savedAtMs } = selectDescriptorEntry(wrapped, {
-    accountScope,
+  const { entryKey, encrypted, savedAtMs } = selectDescriptorEntry(wrapped, {
+    accountScope: effectiveScope,
     home,
     platform,
     env: effectiveEnv,
@@ -501,6 +542,35 @@ function loadGrokBotGatewaySessionDetailed({
     }
   }
 
+  let activeEntryKey = null;
+  let matchedActiveAccountKey = null;
+  if (isPlainObject(wrapped.entries)) {
+    try {
+      activeEntryKey = resolveActiveEntryKeyForSummary(wrapped.entries, {
+        home,
+        platform,
+        env: effectiveEnv,
+        decrypt,
+      });
+      if (effectiveScope && activeEntryKey === entryKey) {
+        const active = activeAppAccount({ home, platform, env: effectiveEnv });
+        if (active?.key) {
+          const scopeMatch = resolveAccountScopeKey(wrapped.entries, {
+            home,
+            platform,
+            env: effectiveEnv,
+            decrypt,
+          });
+          if (scopeMatch === entryKey) {
+            matchedActiveAccountKey = active.key;
+          }
+        }
+      }
+    } catch {
+      // Never fail a valid decrypted session because of optional active-account metadata.
+    }
+  }
+
   return {
     session: {
       gatewayUrl: descriptor.baseUrl.trim().replace(/\/$/, ""),
@@ -508,6 +578,10 @@ function loadGrokBotGatewaySessionDetailed({
       headers: descriptor.headers ?? {},
     },
     meta: {
+      ...(entryKey !== undefined ? { accountScope: entryKey } : {}),
+      ...(effectiveScope !== undefined ? { requestedAccountScope: effectiveScope } : {}),
+      ...(activeEntryKey !== null ? { activeEntryKey } : {}),
+      ...(effectiveScope !== undefined ? { matchedActiveAccountKey } : {}),
       ...(savedAtMs !== undefined ? { savedAtMs, savedAt: new Date(savedAtMs).toISOString() } : {}),
       ...(authorizationRefreshAtMs !== undefined
         ? {
@@ -536,7 +610,9 @@ export function descriptorErrorHint(code, version) {
     case "EXPIRED_DESCRIPTOR":
       return "The cached gateway descriptor is stale/expired. Open Grok Bot desktop to refresh gateway-descriptor.json, rely on active sand-secrets.json credentials for automatic reconnect, or set CURSOR_ACCESS_TOKEN.";
     case "AMBIGUOUS_ENTRIES":
-      return "Multiple cached gateway entries exist without a matching active account scope. Sign in to the active account in Grok Bot desktop, or set CURSOR_ACCESS_TOKEN / GROK_BOT_GATEWAY_URL + GROK_BOT_GATEWAY_TOKEN.";
+      return "Multiple cached gateway entries exist without a matching active account scope. Pass --account-scope <scope> (or set GROK_BOT_ACCOUNT_SCOPE), sign in to the active account in Grok Bot desktop, or set CURSOR_ACCESS_TOKEN / GROK_BOT_GATEWAY_URL + GROK_BOT_GATEWAY_TOKEN.";
+    case "ACCOUNT_SCOPE_NOT_FOUND":
+      return "No cached gateway entry matched the requested account scope (strict mode forbids fallback to env tokens or the active desktop account). Run `gbot doctor --json` to list available entry scopes, or open Grok Bot desktop under that account.";
     case "KEYCHAIN_TIMEOUT":
       return "Timed out waiting for the OS keychain/keyring/DPAPI. Unlock your keyring (or avoid a blocked headless Secret Service), or set CURSOR_ACCESS_TOKEN.";
     case "INVALID_ENTRY":
@@ -552,7 +628,30 @@ export function descriptorErrorHint(code, version) {
   }
 }
 
-function readDescriptorMetadata(path) {
+function resolveActiveEntryKeyForSummary(entriesMap, { home, platform, env, decrypt } = {}) {
+  const keys = Object.keys(entriesMap);
+  if (keys.length === 0) return null;
+  const matched = resolveAccountScopeKey(entriesMap, { home, platform, env, decrypt });
+  if (matched) return matched;
+  if (keys.length === 1) return keys[0];
+  return null;
+}
+
+function summarizeDescriptorEntries(entriesMap, activeKey) {
+  return Object.keys(entriesMap).map((scope) => {
+    const raw = entriesMap[scope];
+    const entrySavedAtMs = finiteNumber(raw?.savedAtMs);
+    return {
+      scope,
+      ...(entrySavedAtMs !== undefined
+        ? { savedAtMs: entrySavedAtMs, savedAt: new Date(entrySavedAtMs).toISOString() }
+        : {}),
+      active: scope === activeKey,
+    };
+  });
+}
+
+function readDescriptorMetadata(path, { home, platform, env, decrypt } = {}) {
   let wrapped;
   try {
     wrapped = JSON.parse(readFileSync(path, "utf8"));
@@ -566,10 +665,12 @@ function readDescriptorMetadata(path) {
   }
   let savedAtMs;
   if (wrapped.entries && typeof wrapped.entries === "object" && !Array.isArray(wrapped.entries)) {
-    const entries = Object.values(wrapped.entries);
-    meta.entryCount = entries.length;
-    if (entries.length === 1 && typeof entries[0]?.savedAtMs === "number" && Number.isFinite(entries[0].savedAtMs)) {
-      savedAtMs = entries[0].savedAtMs;
+    const keys = Object.keys(wrapped.entries);
+    meta.entryCount = keys.length;
+    const activeKey = resolveActiveEntryKeyForSummary(wrapped.entries, { home, platform, env, decrypt });
+    meta.entries = summarizeDescriptorEntries(wrapped.entries, activeKey);
+    if (keys.length === 1 && typeof wrapped.entries[keys[0]]?.savedAtMs === "number" && Number.isFinite(wrapped.entries[keys[0]].savedAtMs)) {
+      savedAtMs = wrapped.entries[keys[0]].savedAtMs;
     }
   } else if (typeof wrapped.savedAtMs === "number" && Number.isFinite(wrapped.savedAtMs)) {
     savedAtMs = wrapped.savedAtMs;
@@ -665,18 +766,31 @@ export function inspectGrokBotAppCredentials(options = {}) {
 
 export function inspectGrokBotGatewaySession(options = {}) {
   const platform = options.platform ?? process.platform;
+  const effectiveEnv = sessionEnv(options);
+  const effectiveScope = resolveEffectiveAccountScope({ accountScope: options.accountScope, env: effectiveEnv });
   if (!SUPPORTED_PLATFORMS.has(platform)) {
     return {
       present: false,
       usable: false,
+      ...(effectiveScope ? { requestedAccountScope: effectiveScope } : {}),
       code: "UNSUPPORTED_PLATFORM",
       hint: descriptorErrorHint("UNSUPPORTED_PLATFORM"),
     };
   }
   const home = options.home ?? homedir();
-  const effectiveEnv = sessionEnv(options);
   const path = grokBotGatewayDescriptorPath(home, platform, effectiveEnv);
   if (!existsSync(path)) {
+    if (effectiveScope) {
+      return {
+        present: false,
+        usable: false,
+        path,
+        requestedAccountScope: effectiveScope,
+        code: "ACCOUNT_SCOPE_NOT_FOUND",
+        error: `No Grok Bot gateway descriptor found for account scope "${effectiveScope}".`,
+        hint: descriptorErrorHint("ACCOUNT_SCOPE_NOT_FOUND"),
+      };
+    }
     return {
       present: false,
       usable: false,
@@ -685,14 +799,56 @@ export function inspectGrokBotGatewaySession(options = {}) {
       hint: descriptorErrorHint("MISSING_DESCRIPTOR"),
     };
   }
-  const meta = readDescriptorMetadata(path);
+  const meta = readDescriptorMetadata(path, { home, platform, env: effectiveEnv });
   try {
     const detailed = loadGrokBotGatewaySessionDetailed(options);
-    return { present: true, usable: true, path, ...meta, ...(detailed?.meta ?? {}) };
+    const {
+      activeEntryKey,
+      matchedActiveAccountKey: _matchedActiveAccountKey,
+      ...publicDetailedMeta
+    } = detailed?.meta ?? {};
+    const entries =
+      Array.isArray(meta.entries) && typeof activeEntryKey === "string"
+        ? meta.entries.map((entry) => ({ ...entry, active: entry.scope === activeEntryKey }))
+        : meta.entries;
+    return {
+      present: true,
+      usable: true,
+      path,
+      ...meta,
+      ...(entries !== undefined ? { entries } : {}),
+      ...publicDetailedMeta,
+    };
   } catch (error) {
     const isSessionError = error instanceof GrokBotGatewaySessionError;
     const code = isSessionError ? error.code : "UNUSABLE_SESSION";
     const extra = {};
+    if (effectiveScope) {
+      extra.requestedAccountScope = effectiveScope;
+    }
+    let resolvedEntries = meta.entries;
+    if (
+      code === "ACCOUNT_SCOPE_NOT_FOUND" &&
+      Array.isArray(meta.entries) &&
+      meta.entries.length > 1 &&
+      meta.entries.every((entry) => !entry.active)
+    ) {
+      try {
+        const decrypt = createSecretDecryptor({
+          platform,
+          home,
+          env: effectiveEnv,
+          getKeychainPassword: options.getKeychainPassword ?? readKeychainPassword,
+          unprotectData: options.unprotectData ?? unprotectWithDpapi,
+        });
+        const refreshedMeta = readDescriptorMetadata(path, { home, platform, env: effectiveEnv, decrypt });
+        if (Array.isArray(refreshedMeta.entries)) {
+          resolvedEntries = refreshedMeta.entries;
+        }
+      } catch {
+        // Keep non-decrypted summary if keychain/keyring is unavailable.
+      }
+    }
     if (isSessionError) {
       if (error.stale === true) extra.stale = true;
       if (typeof error.savedAtMs === "number") {
@@ -710,6 +866,7 @@ export function inspectGrokBotGatewaySession(options = {}) {
       usable: false,
       path,
       ...meta,
+      ...(resolvedEntries !== undefined ? { entries: resolvedEntries } : {}),
       ...extra,
       code,
       error: error instanceof Error ? error.message : String(error),

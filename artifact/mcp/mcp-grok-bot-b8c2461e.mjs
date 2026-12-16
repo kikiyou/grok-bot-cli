@@ -6497,7 +6497,9 @@ var __webpack_modules__ = {
         var _core_commands_js__rspack_import_0 = __webpack_require__("./src/core/commands.js");
         var _core_store_js__rspack_import_1 = __webpack_require__("./src/core/store.js");
         var _gbot_js__rspack_import_2 = __webpack_require__("./src/gbot.ts");
+        const accountScopeSchema = zod__rspack_import_3.YjP().trim().min(1).max(256).optional().describe("Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed)");
         const backendFlagsSchema = zod__rspack_import_3.Ikc({
+            accountScope: accountScopeSchema,
             dir: zod__rspack_import_3.YjP().min(1).optional().describe('Agents directory for --files mode'),
             files: zod__rspack_import_3.zMY().optional().describe('Force the on-disk agents store'),
             gateway: zod__rspack_import_3.zMY().optional().describe('Force the live gateway')
@@ -6519,6 +6521,7 @@ var __webpack_modules__ = {
                 }
             });
         const openBackendFromInput = async (input, options = {})=>withRedactedErrors(async ()=>redactBackendErrors(await openBackend({
+                    accountScope: input.accountScope,
                     files: Boolean(input.files),
                     gateway: Boolean(input.gateway),
                     requiresGateway: Boolean(options.requiresGateway),
@@ -10754,6 +10757,7 @@ var __webpack_modules__ = {
         var _gateway_js__rspack_import_1 = __webpack_require__("./src/core/gateway.js");
         var _store_js__rspack_import_2 = __webpack_require__("./src/core/store.js");
         const doctorResultSchema = zod__rspack_import_3.Ikc({
+            accountScope: zod__rspack_import_3.YjP().optional(),
             appVersion: zod__rspack_import_3.YjP().nullable(),
             authSources: zod__rspack_import_3.Ikc({
                 active: zod__rspack_import_3.k5n([
@@ -10794,14 +10798,20 @@ var __webpack_modules__ = {
                 if (!(err instanceof _store_js__rspack_import_2.AD)) throw err;
             }
             const note = 'Live roster is on the box. A missing cached route can reconnect through the active Grok Bot account.';
-            const gatewayAuthPresent = (0, _gateway_js__rspack_import_1.nF)();
-            const grokBotAppSession = (0, _app_session_js__rspack_import_0.hd)();
+            const effectiveAccountScope = (0, _app_session_js__rspack_import_0.t8)({
+                accountScope: options.accountScope
+            });
+            const appSessionOptions = effectiveAccountScope ? {
+                accountScope: effectiveAccountScope
+            } : undefined;
+            const grokBotAppSession = (0, _app_session_js__rspack_import_0.hd)(appSessionOptions);
             const grokBotAppCredentials = (0, _app_session_js__rspack_import_0.kA)();
             const appVersion = (0, _app_session_js__rspack_import_0.AO)();
             const gatewayOverride = Boolean((process.env.GROK_BOT_GATEWAY_URL || '').trim() && (process.env.GROK_BOT_GATEWAY_TOKEN || '').trim());
             const cursorAccessToken = Boolean((process.env.CURSOR_ACCESS_TOKEN || '').trim());
             const sessionRecoverable = !grokBotAppSession.present || grokBotAppSession.code === 'EMPTY_ENTRIES' || grokBotAppSession.code === 'EXPIRED_DESCRIPTOR';
-            const active = gatewayOverride ? 'gateway-override' : grokBotAppSession.usable ? 'app-session' : cursorAccessToken ? 'cursor-access-token' : sessionRecoverable && grokBotAppCredentials.usable ? 'app-credentials' : 'none';
+            const active = effectiveAccountScope ? grokBotAppSession.usable ? 'app-session' : 'none' : gatewayOverride ? 'gateway-override' : grokBotAppSession.usable ? 'app-session' : cursorAccessToken ? 'cursor-access-token' : sessionRecoverable && grokBotAppCredentials.usable ? 'app-credentials' : 'none';
+            const gatewayAuthPresent = effectiveAccountScope ? Boolean(grokBotAppSession.usable) : (0, _gateway_js__rspack_import_1.nF)();
             const authSources = {
                 active,
                 gatewayOverride,
@@ -10811,9 +10821,14 @@ var __webpack_modules__ = {
             };
             const sessionJson = stripUndefined(grokBotAppSession);
             const credentialsJson = stripUndefined(grokBotAppCredentials);
-            const probeRaw = options.probe ? await (0, _gateway_js__rspack_import_1.B6)() : undefined;
+            const probeRaw = options.probe ? await (0, _gateway_js__rspack_import_1.B6)(appSessionOptions ? {
+                appSessionOptions
+            } : {}) : undefined;
             const probeJson = probeRaw ? stripUndefined(probeRaw) : undefined;
             return {
+                ...effectiveAccountScope ? {
+                    accountScope: effectiveAccountScope
+                } : {},
                 resolved,
                 found,
                 candidates,
@@ -10852,6 +10867,21 @@ var __webpack_modules__ = {
             } else {
                 sessionLines.push(`Grok Bot app session: not found${sessionCode}`);
                 if (sessionHint) sessionLines.push(`  hint: ${sessionHint}`);
+            }
+            const rawEntries = Array.isArray(sessionJson.entries) ? sessionJson.entries : [];
+            if (rawEntries.length > 0) {
+                const formattedEntries = [];
+                for (const entry of rawEntries){
+                    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) continue;
+                    const scope = typeof entry.scope === 'string' ? entry.scope : '(unknown)';
+                    const parts = [];
+                    if (entry.active === true) parts.push('active');
+                    if (typeof entry.savedAt === 'string') parts.push(`saved ${entry.savedAt}`);
+                    formattedEntries.push(parts.length ? `${scope} (${parts.join(', ')})` : scope);
+                }
+                if (formattedEntries.length > 0) {
+                    sessionLines.push(`  entries: ${formattedEntries.join('; ')}`);
+                }
             }
             const credCode = typeof credentialsJson.code === 'string' ? ` [${credentialsJson.code}]` : '';
             const credHint = typeof credentialsJson.hint === 'string' ? credentialsJson.hint : '';
@@ -10898,6 +10928,9 @@ var __webpack_modules__ = {
             }
             return [
                 `resolved: ${value.resolved ?? '(none)'}`,
+                ...value.accountScope ? [
+                    `account scope: ${value.accountScope} (strict)`
+                ] : [],
                 `gateway auth: ${value.gatewayAuthPresent ? `present (active: ${value.authSources.active})` : 'no'}`,
                 ...sessionLines,
                 ...credLines,
@@ -10924,15 +10957,26 @@ var __webpack_modules__ = {
         var _gateway_js__rspack_import_0 = __webpack_require__("./src/core/gateway.js");
         var _grok_approvals_js__rspack_import_1 = __webpack_require__("./src/core/grok-approvals.js");
         var _gbot_js__rspack_import_2 = __webpack_require__("./src/gbot.ts");
+        const accountScopeField = zod__rspack_import_3.YjP().trim().min(1).max(256).optional();
         const listSchema = zod__rspack_import_3.rej({
+            accountScope: accountScopeField,
             target: zod__rspack_import_3.YjP().min(1).max(1024)
         });
-        const respondSchema = _grok_approvals_js__rspack_import_1.T5;
+        const respondSchema = _grok_approvals_js__rspack_import_1.T5.extend({
+            accountScope: accountScopeField
+        }).strict();
         const resultSchema = zod__rspack_import_3.g1P(zod__rspack_import_3.YjP(), zod__rspack_import_3.Pq9());
-        const listOperation = (input)=>(0, _gbot_js__rspack_import_2.yF)(async ()=>(0, _gateway_js__rspack_import_0.MI)(await (0, _gateway_js__rspack_import_0.Vq)(), listSchema.parse(input).target));
+        const listOperation = (input)=>(0, _gbot_js__rspack_import_2.yF)(async ()=>{
+                const { accountScope, target } = listSchema.parse(input);
+                return (0, _gateway_js__rspack_import_0.MI)(await (0, _gateway_js__rspack_import_0.Vq)(accountScope ? {
+                    accountScope
+                } : undefined), target);
+            });
         const respondOperation = (input)=>(0, _gbot_js__rspack_import_2.yF)(async ()=>{
-                const { target, ...response } = respondSchema.parse(input);
-                return (0, _gateway_js__rspack_import_0.OR)(await (0, _gateway_js__rspack_import_0.Vq)(), target, response);
+                const { accountScope, target, ...response } = respondSchema.parse(input);
+                return (0, _gateway_js__rspack_import_0.OR)(await (0, _gateway_js__rspack_import_0.Vq)(accountScope ? {
+                    accountScope
+                } : undefined), target, response);
             });
         __webpack_require__.d(__webpack_exports__, {}, {
             FD: resultSchema,
@@ -10957,6 +11001,7 @@ var __webpack_modules__ = {
             requestId: id.optional()
         };
         const grokSendSchema = zod__rspack_import_4.Ikc({
+            accountScope: zod__rspack_import_4.YjP().trim().min(1).max(256).optional(),
             target: zod__rspack_import_4.YjP().min(1),
             message: zod__rspack_import_4.YjP().min(1),
             replyMode: zod__rspack_import_4.k5n([
@@ -11010,8 +11055,14 @@ var __webpack_modules__ = {
         function nativeCodexThread(context) {
             return context.host.state === "available" && (0, _agent_bundle_runtime__rspack_import_5.bg)(context.host.value.name) === "codex" && context.lineage.state === "available" && context.lineage.source === "native" && context.lineage.value.resolution === "native" ? context.lineage.value.conversation : undefined;
         }
-        function options(context) {
+        function options(context, accountScope) {
             return {
+                ...accountScope ? {
+                    env: {
+                        ...process.env,
+                        GROK_BOT_ACCOUNT_SCOPE: accountScope
+                    }
+                } : {},
                 pluginRoot: context?.plugin.state === "available" ? context.plugin.value.root : undefined,
                 signal: context?.signal
             };
@@ -11043,7 +11094,7 @@ var __webpack_modules__ = {
                         ...input.requestId ? {
                             requestId: input.requestId
                         } : {}
-                    }, options(context)));
+                    }, options(context, input.accountScope)));
             }
             if (input.replyMode === "auto") throw Error("Automatic reply delivery requires a native Codex source, codexThreadId or bindingId");
             const stamped = input.hop !== undefined || input.correlationId !== undefined ? (0, _codex_bridge_js__rspack_import_2.Mr)(input.message, (0, _codex_bridge_js__rspack_import_2.nq)(input)) : input.message;
@@ -11051,7 +11102,9 @@ var __webpack_modules__ = {
                 threadId: route.codexThreadId,
                 cwd: route.expectedCwd
             });
-            const sent = await (0, _gbot_js__rspack_import_1.yF)(async ()=>(0, _gbot_js__rspack_import_1.LV)(await (0, _gbot_js__rspack_import_1.Vq)(), input.target, message, {
+            const sent = await (0, _gbot_js__rspack_import_1.yF)(async ()=>(0, _gbot_js__rspack_import_1.LV)(await (0, _gbot_js__rspack_import_1.Vq)(input.accountScope ? {
+                    accountScope: input.accountScope
+                } : undefined), input.target, message, {
                     ...input.clientNonce ? {
                         clientNonce: input.clientNonce
                     } : {},
@@ -11142,6 +11195,7 @@ var __webpack_modules__ = {
         var _gbot_js__rspack_import_0 = __webpack_require__("./src/gbot.ts");
         var _cli_shared_js__rspack_import_1 = __webpack_require__("./src/cli/_shared.ts");
         const waitBaseFields = {
+            accountScope: zod__rspack_import_2.YjP().trim().min(1).max(256).optional(),
             after: zod__rspack_import_2.YjP().min(1).max(1024).optional(),
             clientNonce: zod__rspack_import_2.YjP().trim().min(1).max(128).optional(),
             intervalMs: zod__rspack_import_2.aig().int().min(50).max(30000).default(1500),
@@ -11230,7 +11284,10 @@ var __webpack_modules__ = {
         }
         async function waitOperation(input, signal) {
             const raw = await (0, _gbot_js__rspack_import_0.yF)(async ()=>(0, _gbot_js__rspack_import_0.Lb)(await (0, _gbot_js__rspack_import_0.Vq)({
-                    signal
+                    signal,
+                    ...input.accountScope ? {
+                        accountScope: input.accountScope
+                    } : {}
                 }), input.target, {
                     after: input.after,
                     clientNonce: input.clientNonce,
@@ -12322,6 +12379,7 @@ var __webpack_modules__ = {
         var _core_format_js__rspack_import_5 = __webpack_require__("./src/core/format.js");
         var _gbot_js__rspack_import_3 = __webpack_require__("./src/gbot.ts");
         const inputSchema = zod__rspack_import_4.Ikc({
+            accountScope: zod__rspack_import_4.YjP().trim().min(1).max(256).optional(),
             kind: zod__rspack_import_4.k5n([
                 'all',
                 'bot',
@@ -12348,6 +12406,10 @@ var __webpack_modules__ = {
             inputJsonSchema: {
                 additionalProperties: false,
                 properties: {
+                    accountScope: {
+                        description: "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                        type: 'string'
+                    },
                     kind: {
                         default: 'all',
                         description: 'Filter by record kind: all (default), bot, or group.',
@@ -12361,8 +12423,10 @@ var __webpack_modules__ = {
                 },
                 type: 'object'
             }
-        }, async ({ kind })=>{
-            const all = await (0, _gbot_js__rspack_import_3.yF)(async ()=>(0, _gbot_js__rspack_import_3.vc)(await (0, _gbot_js__rspack_import_3.Vq)(), {
+        }, async ({ accountScope, kind })=>{
+            const all = await (0, _gbot_js__rspack_import_3.yF)(async ()=>(0, _gbot_js__rspack_import_3.vc)(await (0, _gbot_js__rspack_import_3.Vq)(accountScope ? {
+                    accountScope
+                } : undefined), {
                     fallbackToBackend: true
                 }));
             const rows = kind === 'all' ? all : all.filter((rec)=>kind === 'group' ? Boolean(rec.isGroup) : !rec.isGroup);
@@ -12614,6 +12678,7 @@ var __webpack_modules__ = {
         var _core_doctor_routes_js__rspack_import_2 = __webpack_require__("./src/core/doctor-routes.ts");
         var _gbot_js__rspack_import_3 = __webpack_require__("./src/gbot.ts");
         const inputSchema = zod__rspack_import_4.Ikc({
+            accountScope: zod__rspack_import_4.YjP().trim().min(1).max(256).optional(),
             probe: zod__rspack_import_4.zMY().default(false)
         }).strict();
         const __rspack_default_export = (0, agent_bundle_routes__rspack_import_1.uO)({
@@ -12632,6 +12697,10 @@ var __webpack_modules__ = {
             inputJsonSchema: {
                 additionalProperties: false,
                 properties: {
+                    accountScope: {
+                        description: "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                        type: 'string'
+                    },
                     probe: {
                         default: false,
                         description: 'Run a read-only live gateway /health and listAgents probe.',
@@ -12640,8 +12709,9 @@ var __webpack_modules__ = {
                 },
                 type: 'object'
             }
-        }, async ({ probe })=>{
+        }, async ({ accountScope, probe })=>{
             const value = await (0, _gbot_js__rspack_import_3.yF)(()=>(0, _core_doctor_routes_js__rspack_import_2.Y7)({
+                    accountScope,
                     probe
                 }));
             return (0, react_jsx_runtime__rspack_import_0.jsx)(_agent_bundle_runtime__rspack_import_5.g.Result, {
@@ -12678,6 +12748,10 @@ var __webpack_modules__ = {
             inputJsonSchema: {
                 type: 'object',
                 properties: {
+                    accountScope: {
+                        description: "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                        type: 'string'
+                    },
                     target: {
                         type: 'string'
                     }
@@ -12724,6 +12798,10 @@ var __webpack_modules__ = {
             inputJsonSchema: {
                 type: 'object',
                 properties: {
+                    accountScope: {
+                        description: "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                        type: 'string'
+                    },
                     target: {
                         type: 'string'
                     },
@@ -12787,6 +12865,10 @@ var __webpack_modules__ = {
             inputJsonSchema: {
                 type: 'object',
                 properties: {
+                    accountScope: {
+                        type: 'string',
+                        description: "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed)."
+                    },
                     hop: {
                         type: 'number',
                         description: 'Explicit chain hop count, refused at the configured bound.'
@@ -12861,6 +12943,7 @@ var __webpack_modules__ = {
         var zod__rspack_import_3 = __webpack_require__("./node_modules/zod/v4/classic/schemas.js");
         var _gbot_js__rspack_import_2 = __webpack_require__("./src/gbot.ts");
         const inputSchema = zod__rspack_import_3.Ikc({
+            accountScope: zod__rspack_import_3.YjP().trim().min(1).max(256).optional(),
             after: zod__rspack_import_3.YjP().min(1).max(1024).optional(),
             beforeSeq: zod__rspack_import_3.aig().int().min(0).optional(),
             cursor: zod__rspack_import_3.YjP().min(1).max(1024).optional(),
@@ -12882,6 +12965,10 @@ var __webpack_modules__ = {
             inputJsonSchema: {
                 additionalProperties: false,
                 properties: {
+                    accountScope: {
+                        description: "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                        type: 'string'
+                    },
                     after: {
                         description: 'Opaque cursor from the previous call. Returns entries strictly after it; an unknown cursor resets with a bounded snapshot.',
                         type: 'string'
@@ -12928,10 +13015,13 @@ var __webpack_modules__ = {
                 summary: zod__rspack_import_3.YjP().max(256)
             }),
             title: 'Read a Grok Bot thread'
-        }, async ({ after, beforeSeq, cursor, limit, target, full, root })=>{
+        }, async ({ accountScope, after, beforeSeq, cursor, limit, target, full, root })=>{
             const effectiveAfter = after ?? cursor;
+            const connectOpts = accountScope ? {
+                accountScope
+            } : undefined;
             if (root !== undefined) {
-                const rooted = await (0, _gbot_js__rspack_import_2.yF)(async ()=>(0, _gbot_js__rspack_import_2.fG)(await (0, _gbot_js__rspack_import_2.Vq)(), target, root));
+                const rooted = await (0, _gbot_js__rspack_import_2.yF)(async ()=>(0, _gbot_js__rspack_import_2.fG)(await (0, _gbot_js__rspack_import_2.Vq)(connectOpts), target, root));
                 const delta = (0, _gbot_js__rspack_import_2.N3)(rooted.thread, {
                     limit
                 });
@@ -12963,7 +13053,7 @@ var __webpack_modules__ = {
                     })
                 });
             }
-            const tail = await (0, _gbot_js__rspack_import_2.yF)(async ()=>(0, _gbot_js__rspack_import_2.bA)(await (0, _gbot_js__rspack_import_2.Vq)(), target, limit, beforeSeq !== undefined ? {
+            const tail = await (0, _gbot_js__rspack_import_2.yF)(async ()=>(0, _gbot_js__rspack_import_2.bA)(await (0, _gbot_js__rspack_import_2.Vq)(connectOpts), target, limit, beforeSeq !== undefined ? {
                     beforeSeq
                 } : undefined));
             const delta = (0, _gbot_js__rspack_import_2.N3)(tail.transcript, {
@@ -13034,6 +13124,10 @@ var __webpack_modules__ = {
             inputJsonSchema: {
                 additionalProperties: false,
                 properties: {
+                    accountScope: {
+                        description: "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                        type: 'string'
+                    },
                     after: {
                         description: 'Wait for a reply strictly after this entry id / cursor.',
                         type: 'string'
@@ -62092,6 +62186,10 @@ var __webpack_modules__ = {
                     "inputJsonSchema": {
                         "additionalProperties": false,
                         "properties": {
+                            "accountScope": {
+                                "description": "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                                "type": "string"
+                            },
                             "kind": {
                                 "default": "all",
                                 "description": "Filter by record kind: all (default), bot, or group.",
@@ -62278,6 +62376,10 @@ var __webpack_modules__ = {
                     "inputJsonSchema": {
                         "additionalProperties": false,
                         "properties": {
+                            "accountScope": {
+                                "description": "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                                "type": "string"
+                            },
                             "probe": {
                                 "default": false,
                                 "description": "Run a read-only live gateway /health and listAgents probe.",
@@ -62307,6 +62409,10 @@ var __webpack_modules__ = {
                     "inputJsonSchema": {
                         "additionalProperties": false,
                         "properties": {
+                            "accountScope": {
+                                "description": "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                                "type": "string"
+                            },
                             "target": {
                                 "type": "string"
                             }
@@ -62337,6 +62443,10 @@ var __webpack_modules__ = {
                     "inputJsonSchema": {
                         "additionalProperties": false,
                         "properties": {
+                            "accountScope": {
+                                "description": "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                                "type": "string"
+                            },
                             "decision": {
                                 "enum": [
                                     "accept",
@@ -62383,6 +62493,10 @@ var __webpack_modules__ = {
                     "inputJsonSchema": {
                         "additionalProperties": false,
                         "properties": {
+                            "accountScope": {
+                                "description": "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                                "type": "string"
+                            },
                             "bindingId": {
                                 "type": "string"
                             },
@@ -62455,6 +62569,10 @@ var __webpack_modules__ = {
                     "inputJsonSchema": {
                         "additionalProperties": false,
                         "properties": {
+                            "accountScope": {
+                                "description": "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                                "type": "string"
+                            },
                             "after": {
                                 "description": "Opaque cursor from the previous call. Returns entries strictly after it; an unknown cursor resets with a bounded snapshot.",
                                 "type": "string"
@@ -62512,6 +62630,10 @@ var __webpack_modules__ = {
                     "inputJsonSchema": {
                         "additionalProperties": false,
                         "properties": {
+                            "accountScope": {
+                                "description": "Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).",
+                                "type": "string"
+                            },
                             "after": {
                                 "description": "Wait for a reply strictly after this entry id / cursor.",
                                 "type": "string"
@@ -62673,6 +62795,7 @@ var __webpack_modules__ = {
             if (scopedKeys.length === 0) return null;
             const encryptedTeam = selected.account?.["cursor-selected-team-id"];
             if (typeof encryptedTeam === "string" && encryptedTeam) {
+                if (!decrypt) return null;
                 let teamId;
                 try {
                     teamId = decrypt(encryptedTeam).trim();
@@ -62705,6 +62828,12 @@ var __webpack_modules__ = {
             }
             return null;
         }
+        function resolveEffectiveAccountScope1({ accountScope, env = process.env } = {}) {
+            const explicit = typeof accountScope === "string" ? accountScope.trim() : "";
+            if (explicit) return explicit;
+            const fromEnv = typeof env?.GROK_BOT_ACCOUNT_SCOPE === "string" ? env.GROK_BOT_ACCOUNT_SCOPE.trim() : "";
+            return fromEnv || undefined;
+        }
         function selectDescriptorEntry(wrapped, { accountScope, home, platform, env, decrypt } = {}) {
             if (!isPlainObject(wrapped)) {
                 throw new GrokBotGatewaySessionError("MISSING_ENCRYPTED_PAYLOAD", "Grok Bot gateway descriptor is missing an encrypted payload.");
@@ -62717,22 +62846,24 @@ var __webpack_modules__ = {
             ].includes(wrapped.version)) {
                 throw new GrokBotGatewaySessionError("UNSUPPORTED_VERSION", `Unsupported Grok Bot gateway descriptor version ${wrapped.version}.`);
             }
+            const explicitScope = typeof accountScope === "string" ? accountScope.trim() : "";
             let entry;
             let entryKey;
             let savedAtMs;
             if (wrapped.version === 2 || wrapped.version === 3 || wrapped.version === 4) {
                 const entriesMap = isPlainObject(wrapped.entries) ? wrapped.entries : {};
                 const keys = Object.keys(entriesMap);
-                if (keys.length === 0) {
-                    throw new GrokBotGatewaySessionError("EMPTY_ENTRIES", "Grok Bot gateway descriptor has no saved gateway entries.");
-                }
-                if (typeof accountScope === "string" && accountScope) {
-                    if (Object.hasOwn(entriesMap, accountScope)) {
-                        entryKey = accountScope;
-                        entry = entriesMap[accountScope];
+                if (explicitScope) {
+                    if (Object.hasOwn(entriesMap, explicitScope)) {
+                        entryKey = explicitScope;
+                        entry = entriesMap[explicitScope];
                     } else {
-                        throw new GrokBotGatewaySessionError("AMBIGUOUS_ENTRIES", "Grok Bot gateway descriptor has no entry matching the requested account scope.");
+                        throw new GrokBotGatewaySessionError("ACCOUNT_SCOPE_NOT_FOUND", keys.length === 0 ? `Grok Bot gateway descriptor has no entry matching account scope "${explicitScope}" (descriptor has no saved gateway entries).` : `Grok Bot gateway descriptor has no entry matching account scope "${explicitScope}".`, {
+                            accountScope: explicitScope
+                        });
                     }
+                } else if (keys.length === 0) {
+                    throw new GrokBotGatewaySessionError("EMPTY_ENTRIES", "Grok Bot gateway descriptor has no saved gateway entries.");
                 } else if (keys.length === 1) {
                     entryKey = keys[0];
                     entry = entriesMap[entryKey];
@@ -62758,6 +62889,11 @@ var __webpack_modules__ = {
                     savedAtMs = finiteNumber(entry?.savedAtMs);
                 }
             } else {
+                if (explicitScope) {
+                    throw new GrokBotGatewaySessionError("ACCOUNT_SCOPE_NOT_FOUND", `Grok Bot gateway descriptor has no scoped entry matching account scope "${explicitScope}".`, {
+                        accountScope: explicitScope
+                    });
+                }
                 entry = wrapped;
                 savedAtMs = finiteNumber(entry?.savedAtMs);
             }
@@ -63000,13 +63136,31 @@ var __webpack_modules__ = {
             };
         }
         function loadGrokBotGatewaySessionDetailed({ platform = process.platform, home = (0, node_os__rspack_import_3.homedir)(), env = process.env, appData, accountScope, nowMs, now = Date.now, maxAgeMs = GATEWAY_DESCRIPTOR_TTL_MS, getKeychainPassword = readKeychainPassword, unprotectData = unprotectWithDpapi } = {}) {
-            if (!SUPPORTED_PLATFORMS.has(platform)) return null;
             const effectiveEnv = sessionEnv({
                 env,
                 appData
             });
+            const effectiveScope = resolveEffectiveAccountScope1({
+                accountScope,
+                env: effectiveEnv
+            });
+            if (!SUPPORTED_PLATFORMS.has(platform)) {
+                if (effectiveScope) {
+                    throw new GrokBotGatewaySessionError("UNSUPPORTED_PLATFORM", "Grok Bot desktop app sessions are supported on macOS, Linux, and Windows only.", {
+                        accountScope: effectiveScope
+                    });
+                }
+                return null;
+            }
             const path = grokBotGatewayDescriptorPath(home, platform, effectiveEnv);
-            if (!(0, node_fs__rspack_import_2.existsSync)(path)) return null;
+            if (!(0, node_fs__rspack_import_2.existsSync)(path)) {
+                if (effectiveScope) {
+                    throw new GrokBotGatewaySessionError("ACCOUNT_SCOPE_NOT_FOUND", `No Grok Bot gateway descriptor found for account scope "${effectiveScope}".`, {
+                        accountScope: effectiveScope
+                    });
+                }
+                return null;
+            }
             const wrapped = JSON.parse((0, node_fs__rspack_import_2.readFileSync)(path, "utf8"));
             const decrypt = createSecretDecryptor({
                 platform,
@@ -63015,8 +63169,8 @@ var __webpack_modules__ = {
                 getKeychainPassword,
                 unprotectData
             });
-            const { encrypted, savedAtMs } = selectDescriptorEntry(wrapped, {
-                accountScope,
+            const { entryKey, encrypted, savedAtMs } = selectDescriptorEntry(wrapped, {
+                accountScope: effectiveScope,
                 home,
                 platform,
                 env: effectiveEnv,
@@ -63056,6 +63210,36 @@ var __webpack_modules__ = {
                     });
                 }
             }
+            let activeEntryKey = null;
+            let matchedActiveAccountKey = null;
+            if (isPlainObject(wrapped.entries)) {
+                try {
+                    activeEntryKey = resolveActiveEntryKeyForSummary(wrapped.entries, {
+                        home,
+                        platform,
+                        env: effectiveEnv,
+                        decrypt
+                    });
+                    if (effectiveScope && activeEntryKey === entryKey) {
+                        const active = activeAppAccount({
+                            home,
+                            platform,
+                            env: effectiveEnv
+                        });
+                        if (active?.key) {
+                            const scopeMatch = resolveAccountScopeKey(wrapped.entries, {
+                                home,
+                                platform,
+                                env: effectiveEnv,
+                                decrypt
+                            });
+                            if (scopeMatch === entryKey) {
+                                matchedActiveAccountKey = active.key;
+                            }
+                        }
+                    }
+                } catch  {}
+            }
             return {
                 session: {
                     gatewayUrl: descriptor.baseUrl.trim().replace(/\/$/, ""),
@@ -63063,6 +63247,18 @@ var __webpack_modules__ = {
                     headers: descriptor.headers ?? {}
                 },
                 meta: {
+                    ...entryKey !== undefined ? {
+                        accountScope: entryKey
+                    } : {},
+                    ...effectiveScope !== undefined ? {
+                        requestedAccountScope: effectiveScope
+                    } : {},
+                    ...activeEntryKey !== null ? {
+                        activeEntryKey
+                    } : {},
+                    ...effectiveScope !== undefined ? {
+                        matchedActiveAccountKey
+                    } : {},
                     ...savedAtMs !== undefined ? {
                         savedAtMs,
                         savedAt: new Date(savedAtMs).toISOString()
@@ -63090,7 +63286,9 @@ var __webpack_modules__ = {
                 case "EXPIRED_DESCRIPTOR":
                     return "The cached gateway descriptor is stale/expired. Open Grok Bot desktop to refresh gateway-descriptor.json, rely on active sand-secrets.json credentials for automatic reconnect, or set CURSOR_ACCESS_TOKEN.";
                 case "AMBIGUOUS_ENTRIES":
-                    return "Multiple cached gateway entries exist without a matching active account scope. Sign in to the active account in Grok Bot desktop, or set CURSOR_ACCESS_TOKEN / GROK_BOT_GATEWAY_URL + GROK_BOT_GATEWAY_TOKEN.";
+                    return "Multiple cached gateway entries exist without a matching active account scope. Pass --account-scope <scope> (or set GROK_BOT_ACCOUNT_SCOPE), sign in to the active account in Grok Bot desktop, or set CURSOR_ACCESS_TOKEN / GROK_BOT_GATEWAY_URL + GROK_BOT_GATEWAY_TOKEN.";
+                case "ACCOUNT_SCOPE_NOT_FOUND":
+                    return "No cached gateway entry matched the requested account scope (strict mode forbids fallback to env tokens or the active desktop account). Run `gbot doctor --json` to list available entry scopes, or open Grok Bot desktop under that account.";
                 case "KEYCHAIN_TIMEOUT":
                     return "Timed out waiting for the OS keychain/keyring/DPAPI. Unlock your keyring (or avoid a blocked headless Secret Service), or set CURSOR_ACCESS_TOKEN.";
                 case "INVALID_ENTRY":
@@ -63105,7 +63303,34 @@ var __webpack_modules__ = {
                     return "Failed to read or decrypt gateway-descriptor.json (keychain/keyring mismatch or corrupted file). Re-open Grok Bot desktop, or set CURSOR_ACCESS_TOKEN.";
             }
         }
-        function readDescriptorMetadata(path) {
+        function resolveActiveEntryKeyForSummary(entriesMap, { home, platform, env, decrypt } = {}) {
+            const keys = Object.keys(entriesMap);
+            if (keys.length === 0) return null;
+            const matched = resolveAccountScopeKey(entriesMap, {
+                home,
+                platform,
+                env,
+                decrypt
+            });
+            if (matched) return matched;
+            if (keys.length === 1) return keys[0];
+            return null;
+        }
+        function summarizeDescriptorEntries(entriesMap, activeKey) {
+            return Object.keys(entriesMap).map((scope)=>{
+                const raw = entriesMap[scope];
+                const entrySavedAtMs = finiteNumber(raw?.savedAtMs);
+                return {
+                    scope,
+                    ...entrySavedAtMs !== undefined ? {
+                        savedAtMs: entrySavedAtMs,
+                        savedAt: new Date(entrySavedAtMs).toISOString()
+                    } : {},
+                    active: scope === activeKey
+                };
+            });
+        }
+        function readDescriptorMetadata(path, { home, platform, env, decrypt } = {}) {
             let wrapped;
             try {
                 wrapped = JSON.parse((0, node_fs__rspack_import_2.readFileSync)(path, "utf8"));
@@ -63119,10 +63344,17 @@ var __webpack_modules__ = {
             }
             let savedAtMs;
             if (wrapped.entries && typeof wrapped.entries === "object" && !Array.isArray(wrapped.entries)) {
-                const entries = Object.values(wrapped.entries);
-                meta.entryCount = entries.length;
-                if (entries.length === 1 && typeof entries[0]?.savedAtMs === "number" && Number.isFinite(entries[0].savedAtMs)) {
-                    savedAtMs = entries[0].savedAtMs;
+                const keys = Object.keys(wrapped.entries);
+                meta.entryCount = keys.length;
+                const activeKey = resolveActiveEntryKeyForSummary(wrapped.entries, {
+                    home,
+                    platform,
+                    env,
+                    decrypt
+                });
+                meta.entries = summarizeDescriptorEntries(wrapped.entries, activeKey);
+                if (keys.length === 1 && typeof wrapped.entries[keys[0]]?.savedAtMs === "number" && Number.isFinite(wrapped.entries[keys[0]].savedAtMs)) {
+                    savedAtMs = wrapped.entries[keys[0]].savedAtMs;
                 }
             } else if (typeof wrapped.savedAtMs === "number" && Number.isFinite(wrapped.savedAtMs)) {
                 savedAtMs = wrapped.savedAtMs;
@@ -63222,18 +63454,36 @@ var __webpack_modules__ = {
         }
         function inspectGrokBotGatewaySession(options = {}) {
             const platform = options.platform ?? process.platform;
+            const effectiveEnv = sessionEnv(options);
+            const effectiveScope = resolveEffectiveAccountScope1({
+                accountScope: options.accountScope,
+                env: effectiveEnv
+            });
             if (!SUPPORTED_PLATFORMS.has(platform)) {
                 return {
                     present: false,
                     usable: false,
+                    ...effectiveScope ? {
+                        requestedAccountScope: effectiveScope
+                    } : {},
                     code: "UNSUPPORTED_PLATFORM",
                     hint: descriptorErrorHint("UNSUPPORTED_PLATFORM")
                 };
             }
             const home = options.home ?? (0, node_os__rspack_import_3.homedir)();
-            const effectiveEnv = sessionEnv(options);
             const path = grokBotGatewayDescriptorPath(home, platform, effectiveEnv);
             if (!(0, node_fs__rspack_import_2.existsSync)(path)) {
+                if (effectiveScope) {
+                    return {
+                        present: false,
+                        usable: false,
+                        path,
+                        requestedAccountScope: effectiveScope,
+                        code: "ACCOUNT_SCOPE_NOT_FOUND",
+                        error: `No Grok Bot gateway descriptor found for account scope "${effectiveScope}".`,
+                        hint: descriptorErrorHint("ACCOUNT_SCOPE_NOT_FOUND")
+                    };
+                }
                 return {
                     present: false,
                     usable: false,
@@ -63242,20 +63492,56 @@ var __webpack_modules__ = {
                     hint: descriptorErrorHint("MISSING_DESCRIPTOR")
                 };
             }
-            const meta = readDescriptorMetadata(path);
+            const meta = readDescriptorMetadata(path, {
+                home,
+                platform,
+                env: effectiveEnv
+            });
             try {
                 const detailed = loadGrokBotGatewaySessionDetailed(options);
+                const { activeEntryKey, matchedActiveAccountKey: _matchedActiveAccountKey, ...publicDetailedMeta } = detailed?.meta ?? {};
+                const entries = Array.isArray(meta.entries) && typeof activeEntryKey === "string" ? meta.entries.map((entry)=>({
+                        ...entry,
+                        active: entry.scope === activeEntryKey
+                    })) : meta.entries;
                 return {
                     present: true,
                     usable: true,
                     path,
                     ...meta,
-                    ...detailed?.meta ?? {}
+                    ...entries !== undefined ? {
+                        entries
+                    } : {},
+                    ...publicDetailedMeta
                 };
             } catch (error) {
                 const isSessionError = error instanceof GrokBotGatewaySessionError;
                 const code = isSessionError ? error.code : "UNUSABLE_SESSION";
                 const extra = {};
+                if (effectiveScope) {
+                    extra.requestedAccountScope = effectiveScope;
+                }
+                let resolvedEntries = meta.entries;
+                if (code === "ACCOUNT_SCOPE_NOT_FOUND" && Array.isArray(meta.entries) && meta.entries.length > 1 && meta.entries.every((entry)=>!entry.active)) {
+                    try {
+                        const decrypt = createSecretDecryptor({
+                            platform,
+                            home,
+                            env: effectiveEnv,
+                            getKeychainPassword: options.getKeychainPassword ?? readKeychainPassword,
+                            unprotectData: options.unprotectData ?? unprotectWithDpapi
+                        });
+                        const refreshedMeta = readDescriptorMetadata(path, {
+                            home,
+                            platform,
+                            env: effectiveEnv,
+                            decrypt
+                        });
+                        if (Array.isArray(refreshedMeta.entries)) {
+                            resolvedEntries = refreshedMeta.entries;
+                        }
+                    } catch  {}
+                }
                 if (isSessionError) {
                     if (error.stale === true) extra.stale = true;
                     if (typeof error.savedAtMs === "number") {
@@ -63273,6 +63559,9 @@ var __webpack_modules__ = {
                     usable: false,
                     path,
                     ...meta,
+                    ...resolvedEntries !== undefined ? {
+                        entries: resolvedEntries
+                    } : {},
                     ...extra,
                     code,
                     error: error instanceof Error ? error.message : String(error),
@@ -63283,14 +63572,15 @@ var __webpack_modules__ = {
         __webpack_require__.d(__webpack_exports__, {
             AO: ()=>grokBotAppVersion,
             B3: ()=>grokBotActiveAccountKey,
+            N4: ()=>loadGrokBotGatewaySessionDetailed,
             R1: ()=>descriptorErrorHint,
-            Z2: ()=>loadGrokBotGatewaySession,
             ZN: ()=>hasGrokBotGatewaySession,
             _T: ()=>hasGrokBotAppCredentials,
             dQ: ()=>grokBotGatewayDescriptorPath,
             gF: ()=>loadGrokBotAppCredentials,
             hd: ()=>inspectGrokBotGatewaySession,
-            kA: ()=>inspectGrokBotAppCredentials
+            kA: ()=>inspectGrokBotAppCredentials,
+            t8: ()=>resolveEffectiveAccountScope1
         });
     },
     "./src/core/claude-channel.js" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
@@ -65995,13 +66285,21 @@ var __webpack_modules__ = {
         });
     },
     "./src/core/commands.js" (__unused_rspack___webpack_module__, __unused_rspack___webpack_exports__, __webpack_require__) {
-        var _store_js__rspack_import_0 = __webpack_require__("./src/core/store.js");
-        var _gateway_js__rspack_import_1 = __webpack_require__("./src/core/gateway.js");
+        var _app_session_js__rspack_import_0 = __webpack_require__("./src/core/app-session.js");
+        var _store_js__rspack_import_1 = __webpack_require__("./src/core/store.js");
+        var _gateway_js__rspack_import_2 = __webpack_require__("./src/core/gateway.js");
         function chooseBackend(opts) {
             const forceFiles = Boolean(opts.root) || opts.files;
             const forceGw = Boolean(opts.gateway);
+            const explicitAccountScope = typeof opts.accountScope === "string" && opts.accountScope.trim().length > 0;
+            const effectiveAccountScope = resolveEffectiveAccountScope({
+                accountScope: opts.accountScope
+            });
             if (forceGw && forceFiles) {
                 throw new files.StoreError("Use --dir/--files or --gateway, not both.");
+            }
+            if (explicitAccountScope && forceFiles) {
+                throw new files.StoreError("Use --dir/--files or --account-scope, not both.");
             }
             if (forceGw) return "gateway";
             if (forceFiles) {
@@ -66010,13 +66308,15 @@ var __webpack_modules__ = {
                 }
                 return "files";
             }
-            if (opts.requiresGateway || gw.hasGatewayAuth()) return "gateway";
+            if (effectiveAccountScope || opts.requiresGateway || gw.hasGatewayAuth()) return "gateway";
             return "files";
         }
         async function openBackend1(opts) {
             const kind = chooseBackend(opts);
             if (kind === "gateway") {
-                const session = await gw.connectGateway();
+                const session = await gw.connectGateway(opts.accountScope !== undefined ? {
+                    accountScope: opts.accountScope
+                } : undefined);
                 return {
                     kind,
                     session,
@@ -66904,7 +67204,7 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
         ]);
         function classifySessionError(error) {
             const code = error && typeof error === "object" && typeof error.code === "string" ? error.code : "UNUSABLE_SESSION";
-            const reason = code === "UNSUPPORTED_VERSION" ? "descriptor-unsupported-version" : code === "EXPIRED_DESCRIPTOR" ? "descriptor-expired" : code === "KEYCHAIN_TIMEOUT" ? "keychain-timeout" : "descriptor-unusable";
+            const reason = code === "ACCOUNT_SCOPE_NOT_FOUND" ? "account-scope-not-found" : code === "UNSUPPORTED_VERSION" ? "descriptor-unsupported-version" : code === "EXPIRED_DESCRIPTOR" ? "descriptor-expired" : code === "KEYCHAIN_TIMEOUT" ? "keychain-timeout" : "descriptor-unusable";
             const versionMatch = error instanceof Error ? /version\s+(\d+)/i.exec(error.message) : null;
             const hint = (0, _app_session_js__rspack_import_2.R1)(code, versionMatch ? Number(versionMatch[1]) : undefined);
             return {
@@ -66966,14 +67266,24 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             }
             return null;
         }
+        function mergeAppSessionOptions(appSessionOptions, accountScope) {
+            if (accountScope === undefined) return appSessionOptions;
+            return {
+                ...appSessionOptions ?? {},
+                accountScope
+            };
+        }
         function sessionFromApp(options) {
-            let loaded;
+            const effectiveScope = (0, _app_session_js__rspack_import_2.t8)(options);
+            let detailed;
             try {
-                loaded = (0, _app_session_js__rspack_import_2.Z2)(options);
+                detailed = (0, _app_session_js__rspack_import_2.N4)(options);
             } catch (error) {
-                if (accessTokenFromEnv()) return null;
-                if (error && typeof error === "object" && typeof error.code === "string" && RECOVERABLE_DESCRIPTOR_CODES.has(error.code) && (0, _app_session_js__rspack_import_2._T)(options)) {
-                    return null;
+                if (!effectiveScope) {
+                    if (accessTokenFromEnv()) return null;
+                    if (error && typeof error === "object" && typeof error.code === "string" && RECOVERABLE_DESCRIPTOR_CODES.has(error.code) && (0, _app_session_js__rspack_import_2._T)(options)) {
+                        return null;
+                    }
                 }
                 if (error instanceof Error) {
                     const classified = classifySessionError(error);
@@ -66981,17 +67291,26 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                 }
                 throw error;
             }
+            const loaded = detailed?.session ?? null;
             if (!loaded) return null;
             return {
-                gatewayUrl: (0, _url_policy_js__rspack_import_4.Re)(loaded.gatewayUrl, {
-                    kind: "gateway"
-                }),
-                gatewayToken: loaded.gatewayToken,
-                gatewayHeaders: (0, _headers_js__rspack_import_1.bQ)((0, _headers_js__rspack_import_1.dk)(loaded.headers), (0, _headers_js__rspack_import_1.gx)())
+                session: {
+                    gatewayUrl: (0, _url_policy_js__rspack_import_4.Re)(loaded.gatewayUrl, {
+                        kind: "gateway"
+                    }),
+                    gatewayToken: loaded.gatewayToken,
+                    gatewayHeaders: (0, _headers_js__rspack_import_1.bQ)((0, _headers_js__rspack_import_1.dk)(loaded.headers), (0, _headers_js__rspack_import_1.gx)())
+                },
+                meta: detailed?.meta ?? {}
             };
         }
-        function hasGatewayAuth() {
-            return Boolean(gatewayOverride() || accessTokenFromEnv() || (0, _app_session_js__rspack_import_2.ZN)() || (0, _app_session_js__rspack_import_2._T)());
+        function hasGatewayAuth({ accountScope, appSessionOptions } = {}) {
+            const merged = mergeAppSessionOptions(appSessionOptions, accountScope);
+            const effectiveScope = (0, _app_session_js__rspack_import_2.t8)(merged);
+            if (effectiveScope) {
+                return (0, _app_session_js__rspack_import_2.ZN)(merged);
+            }
+            return Boolean(gatewayOverride() || accessTokenFromEnv() || (0, _app_session_js__rspack_import_2.ZN)(merged) || (0, _app_session_js__rspack_import_2._T)(merged));
         }
         async function readTextCapped(res, maxBytes) {
             if (!res.body || typeof res.body.getReader !== "function") {
@@ -67089,8 +67408,31 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                 gatewayHeaders: (0, _headers_js__rspack_import_1.bQ)((0, _headers_js__rspack_import_1.Ew)(body), (0, _headers_js__rspack_import_1.gx)())
             };
         }
-        async function connectGateway({ signal, appSessionOptions } = {}) {
+        async function connectGateway({ signal, accountScope, appSessionOptions } = {}) {
             assertGatewayActive(signal);
+            const mergedAppSessionOptions = mergeAppSessionOptions(appSessionOptions, accountScope);
+            const effectiveScope = (0, _app_session_js__rspack_import_2.t8)(mergedAppSessionOptions);
+            if (effectiveScope) {
+                const fromApp = sessionFromApp(mergedAppSessionOptions);
+                if (!fromApp) {
+                    const hint = (0, _app_session_js__rspack_import_2.R1)("ACCOUNT_SCOPE_NOT_FOUND");
+                    throw new GatewayError(`No Grok Bot gateway descriptor found for account scope "${effectiveScope}". — ${hint}`, {
+                        code: "ACCOUNT_SCOPE_NOT_FOUND",
+                        reason: "account-scope-not-found",
+                        hint
+                    });
+                }
+                reconnectStates.set(fromApp.session, {
+                    accountKey: fromApp.meta?.matchedActiveAccountKey ?? null,
+                    accountScope: effectiveScope,
+                    strictScope: true,
+                    appSessionOptions: mergedAppSessionOptions,
+                    fromApp: true,
+                    generation: 0,
+                    pending: null
+                });
+                return fromApp.session;
+            }
             const override = gatewayOverride();
             if (override) {
                 reconnectStates.set(override, {
@@ -67100,36 +67442,36 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                 });
                 return override;
             }
-            const fromApp = sessionFromApp(appSessionOptions);
+            const fromApp = sessionFromApp(mergedAppSessionOptions);
             if (fromApp) {
                 let accountKey = null;
                 try {
-                    accountKey = (0, _app_session_js__rspack_import_2.B3)(appSessionOptions);
+                    accountKey = (0, _app_session_js__rspack_import_2.B3)(mergedAppSessionOptions);
                 } catch  {}
-                reconnectStates.set(fromApp, {
+                reconnectStates.set(fromApp.session, {
                     accountKey,
-                    appSessionOptions,
+                    appSessionOptions: mergedAppSessionOptions,
                     fromApp: true,
                     generation: 0,
                     pending: null
                 });
-                return fromApp;
+                return fromApp.session;
             }
             const token = accessTokenFromEnv();
             if (!token) {
-                const credentials = (0, _app_session_js__rspack_import_2.gF)(appSessionOptions);
+                const credentials = (0, _app_session_js__rspack_import_2.gF)(mergedAppSessionOptions);
                 if (credentials) {
                     const session = await ensureSandbox(credentials.accessToken, {
                         signal,
                         teamId: credentials.teamId
                     });
-                    if ((0, _app_session_js__rspack_import_2.B3)(appSessionOptions) !== credentials.accountKey) {
+                    if ((0, _app_session_js__rspack_import_2.B3)(mergedAppSessionOptions) !== credentials.accountKey) {
                         throw new GatewayError("Grok Bot active account changed during reconnect; refreshed route discarded.");
                     }
                     assertGatewayActive(signal);
                     reconnectStates.set(session, {
                         accountKey: credentials.accountKey,
-                        appSessionOptions,
+                        appSessionOptions: mergedAppSessionOptions,
                         generation: 0,
                         pending: null
                     });
@@ -68168,10 +68510,31 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
         }
         function resolveBackendCredentials(session, { appSessionOptions } = {}) {
             const state = reconnectStates.get(session);
+            const effectiveAppOptions = appSessionOptions ?? state?.appSessionOptions;
+            const strictScope = Boolean(state?.strictScope || (0, _app_session_js__rspack_import_2.t8)(effectiveAppOptions));
+            if (strictScope) {
+                if (state?.accountKey) {
+                    try {
+                        const creds = (0, _app_session_js__rspack_import_2.gF)({
+                            ...effectiveAppOptions,
+                            expectedAccountKey: state.accountKey
+                        });
+                        if (creds?.accessToken) {
+                            return {
+                                ...creds,
+                                appSessionOptions: effectiveAppOptions
+                            };
+                        }
+                    } catch (error) {
+                        if (error && typeof error === "object" && error.code === "ACCOUNT_CHANGED") throw error;
+                        return null;
+                    }
+                }
+                return null;
+            }
             if (state?.override || hasGatewayOverrideEnv()) {
                 return null;
             }
-            const effectiveAppOptions = appSessionOptions ?? state?.appSessionOptions;
             const envToken = accessTokenFromEnv();
             if (envToken) {
                 return {
@@ -69384,13 +69747,14 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
                 timeout
             ]) : timeout;
         }
-        async function probeGateway({ signal, appSessionOptions, timeoutMs = PROBE_TIMEOUT_MS } = {}) {
+        async function probeGateway({ signal, accountScope, appSessionOptions, timeoutMs = PROBE_TIMEOUT_MS } = {}) {
+            const mergedAppSessionOptions = mergeAppSessionOptions(appSessionOptions, accountScope);
             const connectStart = Date.now();
             let session;
             try {
                 session = await connectGateway({
                     signal,
-                    appSessionOptions
+                    appSessionOptions: mergedAppSessionOptions
                 });
             } catch (error) {
                 return {
@@ -69481,7 +69845,7 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
             try {
                 const agents = await listAgents(session, {
                     signal: probeDeadline(signal, timeoutMs),
-                    appSessionOptions
+                    appSessionOptions: mergedAppSessionOptions
                 });
                 const latencyMs = Date.now() - listStart;
                 const bots = agents.filter((a)=>!a.isGroup);
@@ -69871,6 +70235,7 @@ ts() { date -u +%Y-%m-%dT%H:%M:%SZ; }
         const digest = (value)=>(0, node_crypto__rspack_import_0.createHash)("sha256").update(value).digest("hex");
         function relayProfile(env = process.env) {
             const keys = [
+                "GROK_BOT_ACCOUNT_SCOPE",
                 "GROK_BOT_GATEWAY_URL",
                 "SAND_HOST_GATEWAY_URL",
                 "SAND_HOST_PORT",

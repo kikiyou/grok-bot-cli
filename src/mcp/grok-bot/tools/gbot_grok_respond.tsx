@@ -8,6 +8,10 @@ export default defineTool({
   annotations: { readOnlyHint: false }, inputSchema, resultSchema,
   inputJsonSchema: {
     type: 'object', properties: {
+      accountScope: {
+        description: 'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed).',
+        type: 'string',
+      },
       target: { type: 'string' }, entryId: { type: 'string' }, requestId: { type: 'string' },
       decision: { type: 'string', enum: ['accept', 'decline'] },
     }, required: ['target', 'entryId', 'requestId', 'decision'], additionalProperties: false,

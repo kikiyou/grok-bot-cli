@@ -24,6 +24,7 @@ export const config = {
   inputJsonSchema: {
     additionalProperties: false,
     properties: {
+      accountScope: { description: 'Explicit account scope entry in gateway-descriptor.json (overrides GROK_BOT_ACCOUNT_SCOPE; strict fail-closed)', type: 'string' },
       replyMode: { type: 'string', enum: ['auto', 'manual'] },
       codexThreadId: { type: 'string' },
       bindingId: { type: 'string' },
@@ -190,6 +191,7 @@ export default async function send({
         throw Error('Automatic routes require the gateway backend');
       const out = await grokSendOperation(
         {
+          accountScope: input.accountScope,
           target: input.target,
           message: input.message.join(' ').trim(),
           replyMode: input.replyMode ?? 'auto',

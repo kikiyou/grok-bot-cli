@@ -35,6 +35,7 @@ function readDescriptorMtimeMs() {
 function readAuthFingerprint(descriptorMtimeMs, env = process.env) {
   return JSON.stringify([
     descriptorMtimeMs(),
+    env.GROK_BOT_ACCOUNT_SCOPE ?? "",
     env.GROK_BOT_GATEWAY_URL ?? "",
     env.GROK_BOT_GATEWAY_TOKEN ?? "",
     env.GROK_BOT_GATEWAY_HEADERS ?? "",

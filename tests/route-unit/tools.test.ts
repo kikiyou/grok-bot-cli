@@ -1,5 +1,9 @@
+import crypto from 'node:crypto';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { createServer, type IncomingMessage, type Server } from 'node:http';
 import type { AddressInfo } from 'node:net';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from '@rstest/core';
 import { invokeMcpTool, listMcpSurface } from 'agent-bundle/test';
@@ -657,5 +661,229 @@ describe('grok-bot MCP server', () => {
       cursor: 't3',
     });
     expect(calls.some((c) => c.method === 'sendPrompt')).toBe(false);
+  });
+
+  it('MCP tools honor strict accountScope without falling back to env overrides or active desktop account', async () => {
+    if (process.platform !== 'linux') return;
+
+    const encryptLinuxV10 = (clear: string) => {
+      const key = crypto.pbkdf2Sync('peanuts', 'saltysalt', 1, 16, 'sha1');
+      const cipher = crypto.createCipheriv('aes-128-cbc', key, Buffer.alloc(16, 32));
+      return Buffer.concat([Buffer.from('v10', 'latin1'), cipher.update(clear, 'utf8'), cipher.final()]).toString('base64');
+    };
+
+    const makeBox = async (label: string, botId: string, botName: string) => {
+      const boxCalls: GatewayCall[] = [];
+      const srv = createServer(async (req, res) => {
+        const rawUrl = req.url ?? '';
+        const method = rawUrl === '/health' ? 'health' : rawUrl.replace(/^\/api\//u, '');
+        const rawBody = await readBody(req);
+        const body = rawBody ? (JSON.parse(rawBody) as Record<string, unknown>) : {};
+        boxCalls.push({ authorization: req.headers.authorization, body, method });
+        res.setHeader('content-type', 'application/json');
+        if (method === 'health') {
+          res.end(JSON.stringify({ ok: true }));
+          return;
+        }
+        if (method === 'listAgents') {
+          res.end(JSON.stringify({ agents: [{ id: botId, isGroup: false, name: botName, harness: 'box' }] }));
+          return;
+        }
+        if (method === 'getAgentTranscriptTail') {
+          res.end(JSON.stringify({
+            entries: [
+              {
+                id: `${label}-1`,
+                kind: 'send-message',
+                role: 'assistant',
+                message: {
+                  type: 'auto-review-approval',
+                  approval: { status: 'pending', requestId: `req-${label}`, summary: 'Check' },
+                },
+              },
+              { id: `${label}-2`, kind: 'send-message', role: 'assistant', message: { type: 'text', content: `hi-${label}` } },
+            ],
+            nextBeforeSeq: 0,
+          }));
+          return;
+        }
+        if (method === 'sendPrompt') {
+          res.end(JSON.stringify({ messageId: `msg-${label}` }));
+          return;
+        }
+        if (method === 'resolveAutoReviewApproval') {
+          res.end(JSON.stringify({ ok: true }));
+          return;
+        }
+        res.writeHead(404);
+        res.end(JSON.stringify({ error: `unexpected ${method}` }));
+      });
+      await new Promise<void>((resolve) => srv.listen(0, '127.0.0.1', resolve));
+      const { port } = srv.address() as AddressInfo;
+      return { calls: boxCalls, server: srv, url: `http://127.0.0.1:${port}` };
+    };
+
+    const boxA = await makeBox('a', 'bot-a', 'BotA');
+    const boxB = await makeBox('b', 'bot-b', 'BotB');
+    const fixtureHome = mkdtempSync(join(tmpdir(), 'gbot-mcp-scope-'));
+    const xdgConfig = join(fixtureHome, '.config');
+    const appDir = join(xdgConfig, 'Grok Bot');
+    mkdirSync(appDir, { recursive: true });
+    const nowMs = Date.now();
+    writeFileSync(
+      join(appDir, 'gateway-descriptor.json'),
+      JSON.stringify({
+        version: 4,
+        entries: {
+          'acct-a': {
+            encrypted: encryptLinuxV10(JSON.stringify({ baseUrl: boxA.url, token: 'mcp-secret-a' })),
+            savedAtMs: nowMs - 60_000,
+          },
+          'acct-b': {
+            encrypted: encryptLinuxV10(JSON.stringify({ baseUrl: boxB.url, token: 'mcp-secret-b' })),
+            savedAtMs: nowMs - 10_000,
+          },
+        },
+      }),
+    );
+    writeFileSync(
+      join(appDir, 'sand-secrets.json'),
+      JSON.stringify({
+        version: 1,
+        'cursor-accounts': JSON.stringify({
+          active: 'acct-b',
+          accounts: {
+            'acct-a': { 'cursor-access-token': encryptLinuxV10('tok-a') },
+            'acct-b': { 'cursor-access-token': encryptLinuxV10('tok-b') },
+          },
+        }),
+      }),
+    );
+
+    const backup: Record<string, string | undefined> = {
+      HOME: process.env.HOME,
+      XDG_CONFIG_HOME: process.env.XDG_CONFIG_HOME,
+      CURSOR_ACCESS_TOKEN: process.env.CURSOR_ACCESS_TOKEN,
+      GROK_BOT_ACCOUNT_SCOPE: process.env.GROK_BOT_ACCOUNT_SCOPE,
+    };
+    process.env.HOME = fixtureHome;
+    process.env.XDG_CONFIG_HOME = xdgConfig;
+    process.env.CURSOR_ACCESS_TOKEN = 'env-cursor-token-should-not-be-used';
+    delete process.env.GROK_BOT_ACCOUNT_SCOPE;
+
+    try {
+      // Explicit accountScope overrides GROK_BOT_GATEWAY_URL/TOKEN, CURSOR_ACCESS_TOKEN, and active acct-b.
+      const doctor = await invokeMcpTool('gbot_doctor', {
+        input: { accountScope: 'acct-a', probe: true },
+        server: 'grok-bot',
+      });
+      expect(doctor.isError).toBe(false);
+      expect(doctor.structuredContent).toMatchObject({
+        accountScope: 'acct-a',
+        authSources: { active: 'app-session', appSession: true },
+        grokBotAppSession: {
+          accountScope: 'acct-a',
+          usable: true,
+        },
+        probe: { ok: true, connected: true, listAgents: { ok: true, bots: 1 } },
+      });
+      const doctorJson = JSON.stringify(doctor.structuredContent);
+      expect(doctorJson.includes('mcp-secret-a')).toBe(false);
+      expect(doctorJson.includes('mcp-secret-b')).toBe(false);
+      expect(doctorJson.includes(boxA.url)).toBe(false);
+
+      const botsA = await invokeMcpTool('gbot_bots_list', {
+        input: { accountScope: 'acct-a' },
+        server: 'grok-bot',
+      });
+      expect(botsA.isError).toBe(false);
+      expect(botsA.structuredContent).toMatchObject({
+        count: 1,
+        items: [{ id: 'bot-a', name: 'BotA' }],
+      });
+
+      const botsB = await invokeMcpTool('gbot_bots_list', {
+        input: { accountScope: 'acct-b' },
+        server: 'grok-bot',
+      });
+      expect(botsB.isError).toBe(false);
+      expect(botsB.structuredContent).toMatchObject({
+        count: 1,
+        items: [{ id: 'bot-b', name: 'BotB' }],
+      });
+
+      const threadA = await invokeMcpTool('gbot_thread', {
+        input: { target: 'BotA', accountScope: 'acct-a', full: true },
+        server: 'grok-bot',
+      });
+      expect(threadA.isError).toBe(false);
+      expect(threadA.structuredContent).toMatchObject({ cursor: 'a-2', entryCount: 2 });
+
+      const sendA = await invokeMcpTool('gbot_send', {
+        input: { target: 'BotA', message: 'hello-mcp-a', replyMode: 'manual', accountScope: 'acct-a' },
+        server: 'grok-bot',
+      });
+      expect(sendA.isError).toBe(false);
+      expect(sendA.structuredContent).toMatchObject({ delivery: 'accepted', messageId: 'msg-a', target: { id: 'bot-a' } });
+
+      const waitA = await invokeMcpTool('gbot_wait', {
+        input: { target: 'BotA', after: 'a-1', timeoutMs: 1500, intervalMs: 50, accountScope: 'acct-a' },
+        server: 'grok-bot',
+      });
+      expect(waitA.isError).toBe(false);
+      expect(waitA.structuredContent).toMatchObject({ status: 'replied', target: { id: 'bot-a' } });
+
+      const approvalsA = await invokeMcpTool('gbot_grok_approvals', {
+        input: { target: 'BotA', accountScope: 'acct-a' },
+        server: 'grok-bot',
+      });
+      expect(approvalsA.isError).toBe(false);
+      expect(approvalsA.structuredContent).toMatchObject({ approvals: [{ requestId: 'req-a' }] });
+
+      const respondA = await invokeMcpTool('gbot_grok_respond', {
+        input: { target: 'BotA', entryId: 'a-1', requestId: 'req-a', decision: 'accept', accountScope: 'acct-a' },
+        server: 'grok-bot',
+      });
+      expect(respondA.isError).toBe(false);
+
+      // Default env override server (outer `calls`) must not have been touched by any scoped call!
+      expect(calls).toHaveLength(0);
+
+      // Missing scope fails closed across MCP tools with zero fallback.
+      const boxABefore = boxA.calls.length;
+      const boxBBefore = boxB.calls.length;
+      const missingBots = await invokeMcpTool('gbot_bots_list', {
+        input: { accountScope: 'no-such-scope' },
+        server: 'grok-bot',
+      });
+      expect(missingBots.isError).toBe(true);
+      expect(contentText(missingBots.content)).toMatch(/no entry matching account scope "no-such-scope"/i);
+
+      const missingDoctor = await invokeMcpTool('gbot_doctor', {
+        input: { accountScope: 'no-such-scope' },
+        server: 'grok-bot',
+      });
+      expect(missingDoctor.isError).toBe(false);
+      expect(missingDoctor.structuredContent).toMatchObject({
+        accountScope: 'no-such-scope',
+        gatewayAuthPresent: false,
+        authSources: { active: 'none', appSession: false },
+        grokBotAppSession: { code: 'ACCOUNT_SCOPE_NOT_FOUND', usable: false },
+      });
+
+      expect(calls).toHaveLength(0);
+      expect(boxA.calls.length).toBe(boxABefore);
+      expect(boxB.calls.length).toBe(boxBBefore);
+    } finally {
+      for (const [k, v] of Object.entries(backup)) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
+      await Promise.all([
+        new Promise<void>((resolve) => boxA.server.close(() => resolve())),
+        new Promise<void>((resolve) => boxB.server.close(() => resolve())),
+      ]);
+      rmSync(fixtureHome, { recursive: true, force: true });
+    }
   });
 });
