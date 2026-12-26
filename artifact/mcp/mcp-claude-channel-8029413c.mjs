@@ -1081,7 +1081,7 @@ var __webpack_modules__ = {
     },
     "./src/mcp/claude-channel.ts" (__unused_rspack_module, __webpack_exports__, __webpack_require__) {
         __webpack_require__.r(__webpack_exports__);
-        var _modelcontextprotocol_server__rspack_import_1 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/mcp-CmoAeoeF.mjs");
+        var _modelcontextprotocol_server__rspack_import_1 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/mcp-BsZdsxbD.mjs");
         var zod__rspack_import_2 = __webpack_require__("./node_modules/zod/v4/classic/schemas.js");
         var _core_claude_channel_js__rspack_import_0 = __webpack_require__("./src/core/claude-channel.js");
         function createClaudeChannel({ name = process.env.GROK_BOT_CLAUDE_CHANNEL, directory } = {}) {
@@ -2655,10 +2655,10 @@ var __webpack_modules__ = {
             zol: ()=>_auth_CUe6YdwF_mjs__rspack_import_0.N
         });
     },
-    "./node_modules/@modelcontextprotocol/server/dist/ajvProvider-_BPY-P_q.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
-        var _chunk_vYduTEsO_mjs__rspack_import_0 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/chunk-vYduTEsO.mjs");
-        var _dialects_CDpMbily_mjs__rspack_import_1 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/dialects-CDpMbily.mjs");
-        var require_code$1 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+    "./node_modules/@modelcontextprotocol/server/dist/ajvProvider-Dx1yqVkG.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
+        var _chunk_DW13PfO2_mjs__rspack_import_0 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/chunk-DW13PfO2.mjs");
+        var _dialects_DUu5i6nd_mjs__rspack_import_1 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/dialects-DUu5i6nd.mjs");
+        var require_code$1 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -2802,7 +2802,7 @@ var __webpack_modules__ = {
             }
             exports.regexpCode = regexpCode;
         });
-        var require_scope = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_scope = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -2939,7 +2939,7 @@ var __webpack_modules__ = {
             };
             exports.ValueScope = ValueScope;
         });
-        var require_codegen = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_codegen = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -3621,7 +3621,7 @@ var __webpack_modules__ = {
                 return x instanceof code_1.Name ? x : (0, code_1._)`(${x})`;
             }
         });
-        var require_util = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_util = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -3762,7 +3762,7 @@ var __webpack_modules__ = {
             }
             exports.checkStrictMode = checkStrictMode;
         });
-        var require_names = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_names = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -3787,7 +3787,7 @@ var __webpack_modules__ = {
             };
             exports.default = names;
         });
-        var require_errors = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_errors = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -3916,7 +3916,7 @@ var __webpack_modules__ = {
                 ]);
             }
         });
-        var require_boolSchema = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_boolSchema = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -3960,7 +3960,7 @@ var __webpack_modules__ = {
                 (0, errors_1.reportError)(cxt, boolError, void 0, overrideAllErrors);
             }
         });
-        var require_rules = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_rules = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -4022,7 +4022,7 @@ var __webpack_modules__ = {
             }
             exports.getRules = getRules;
         });
-        var require_applicability = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_applicability = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -4042,7 +4042,7 @@ var __webpack_modules__ = {
             }
             exports.shouldUseRule = shouldUseRule;
         });
-        var require_dataType = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_dataType = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -4211,7 +4211,7 @@ var __webpack_modules__ = {
                 };
             }
         });
-        var require_defaults = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_defaults = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -4237,7 +4237,7 @@ var __webpack_modules__ = {
                 gen.if(condition, (0, codegen_1._)`${childData} = ${(0, codegen_1.stringify)(defaultValue)}`);
             }
         });
-        var require_code = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_code = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -4379,7 +4379,7 @@ var __webpack_modules__ = {
             }
             exports.validateUnion = validateUnion;
         });
-        var require_keyword = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_keyword = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -4486,7 +4486,7 @@ var __webpack_modules__ = {
             }
             exports.validateKeywordUsage = validateKeywordUsage;
         });
-        var require_subschema = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_subschema = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -4559,7 +4559,7 @@ var __webpack_modules__ = {
             }
             exports.extendSubschemaMode = extendSubschemaMode;
         });
-        var require_fast_deep_equal = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_fast_deep_equal = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = function equal(a, b) {
                 if (a === b) return true;
                 if (a && b && typeof a == "object" && typeof b == "object") {
@@ -4587,7 +4587,7 @@ var __webpack_modules__ = {
                 return a !== a && b !== b;
             };
         });
-        var require_json_schema_traverse = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_json_schema_traverse = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             var traverse = module.exports = function(schema, opts, cb) {
                 if (typeof opts == "function") {
                     cb = opts;
@@ -4660,7 +4660,7 @@ var __webpack_modules__ = {
                 return str.replace(/~/g, "~0").replace(/\//g, "~1");
             }
         });
-        var require_resolve = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_resolve = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -4791,7 +4791,7 @@ var __webpack_modules__ = {
             }
             exports.getSchemaRefs = getSchemaRefs;
         });
-        var require_validate = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_validate = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -5215,7 +5215,7 @@ var __webpack_modules__ = {
             }
             exports.getData = getData;
         });
-        var require_validation_error = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_validation_error = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -5228,7 +5228,7 @@ var __webpack_modules__ = {
             };
             exports.default = ValidationError;
         });
-        var require_ref_error = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_ref_error = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -5242,7 +5242,7 @@ var __webpack_modules__ = {
             };
             exports.default = MissingRefError;
         });
-        var require_compile = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_compile = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -5464,7 +5464,7 @@ var __webpack_modules__ = {
                 if (env.schema !== env.root.schema) return env;
             }
         });
-        var require_data = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_data = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$id": "https://raw.githubusercontent.com/ajv-validator/ajv/master/lib/refs/data.json#",
                 "description": "Meta-schema for $data reference (JSON AnySchema extension proposal)",
@@ -5488,7 +5488,7 @@ var __webpack_modules__ = {
                 "additionalProperties": false
             };
         });
-        var require_utils = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_utils = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             const isUUID = RegExp.prototype.test.bind(/^[\da-f]{8}-[\da-f]{4}-[\da-f]{4}-[\da-f]{4}-[\da-f]{12}$/iu);
             const isIPv4 = RegExp.prototype.test.bind(/^(?:(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)\.){3}(?:25[0-5]|2[0-4]\d|1\d{2}|[1-9]\d|\d)$/u);
             const isPort = RegExp.prototype.test.bind(/^\d*$/u);
@@ -5959,7 +5959,7 @@ var __webpack_modules__ = {
                 stringArrayToHexStripped
             };
         });
-        var require_schemes = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_schemes = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             const { isUUID } = require_utils();
             const URN_REG = /^([\da-z][\d\-a-z]{0,31}):((?:[\w!$'()*+,\-./:;=@]|%[\da-f]{2})+)$/iu;
             const supportedSchemeNames = [
@@ -6107,7 +6107,7 @@ var __webpack_modules__ = {
                 getSchemeHandler
             };
         });
-        var require_fast_uri = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_fast_uri = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             const { normalizeIPv6, removeDotSegments, removeDotSegmentsRelative, recomposeAuthority, normalizePercentEncoding, normalizePathEncoding, serializePathEncoding, normalizeQueryFragmentEncoding, encodeQuery, encodeFragment, reescapeHostDelimiters, isIPv4, nonSimpleDomain } = require_utils();
             const { SCHEMES, getSchemeHandler } = require_schemes();
             const VALID_SCHEME = /^[A-Za-z][A-Za-z0-9+.-]*$/u;
@@ -6438,7 +6438,7 @@ var __webpack_modules__ = {
             module.exports.default = fastUri;
             module.exports.fastUri = fastUri;
         });
-        var require_uri = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_uri = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -6446,7 +6446,7 @@ var __webpack_modules__ = {
             uri.code = "require(\"ajv/dist/runtime/uri\").default";
             exports.default = uri;
         });
-        var require_core$3 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_core$3 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7030,7 +7030,7 @@ var __webpack_modules__ = {
                 };
             }
         });
-        var require_id = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_id = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7042,7 +7042,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_ref = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_ref = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7153,7 +7153,7 @@ var __webpack_modules__ = {
             exports.callRef = callRef;
             exports.default = def;
         });
-        var require_core$2 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_core$2 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7173,7 +7173,7 @@ var __webpack_modules__ = {
             ];
             exports.default = core1;
         });
-        var require_limitNumber = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_limitNumber = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7217,7 +7217,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_multipleOf = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_multipleOf = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7241,7 +7241,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_ucs2length = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_ucs2length = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7263,7 +7263,7 @@ var __webpack_modules__ = {
             exports.default = ucs2length;
             ucs2length.code = "require(\"ajv/dist/runtime/ucs2length\").default";
         });
-        var require_limitLength = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_limitLength = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7294,7 +7294,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_pattern = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_pattern = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7327,7 +7327,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_limitProperties = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_limitProperties = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7355,7 +7355,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_required = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_required = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7426,7 +7426,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_limitItems = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_limitItems = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7454,7 +7454,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_equal = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_equal = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7462,7 +7462,7 @@ var __webpack_modules__ = {
             equal.code = "require(\"ajv/dist/runtime/equal\").default";
             exports.default = equal;
         });
-        var require_uniqueItems = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_uniqueItems = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7526,7 +7526,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_const = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_const = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7548,7 +7548,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_enum = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_enum = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7591,7 +7591,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_validation$2 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_validation$2 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7630,7 +7630,7 @@ var __webpack_modules__ = {
             ];
             exports.default = validation;
         });
-        var require_additionalItems = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_additionalItems = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7687,7 +7687,7 @@ var __webpack_modules__ = {
             exports.validateAdditionalItems = validateAdditionalItems;
             exports.default = def;
         });
-        var require_items = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_items = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7740,7 +7740,7 @@ var __webpack_modules__ = {
             exports.validateTuple = validateTuple;
             exports.default = def;
         });
-        var require_prefixItems = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_prefixItems = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7756,7 +7756,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_items2020 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_items2020 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7787,7 +7787,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_contains = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_contains = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7875,7 +7875,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_dependencies = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_dependencies = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -7959,7 +7959,7 @@ var __webpack_modules__ = {
             exports.validateSchemaDeps = validateSchemaDeps;
             exports.default = def;
         });
-        var require_propertyNames = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_propertyNames = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8003,7 +8003,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_additionalProperties = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_additionalProperties = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8099,7 +8099,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_properties = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_properties = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8145,7 +8145,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_patternProperties = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_patternProperties = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8201,7 +8201,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_not = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_not = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8234,7 +8234,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_anyOf = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_anyOf = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8249,7 +8249,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_oneOf = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_oneOf = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8297,7 +8297,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_allOf = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_allOf = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8322,7 +8322,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_if = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_if = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8388,7 +8388,7 @@ var __webpack_modules__ = {
             }
             exports.default = def;
         });
-        var require_thenElse = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_thenElse = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8408,7 +8408,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_applicator$2 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_applicator$2 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8449,7 +8449,7 @@ var __webpack_modules__ = {
             }
             exports.default = getApplicator;
         });
-        var require_format$2 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_format$2 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8541,7 +8541,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_format$1 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_format$1 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8550,7 +8550,7 @@ var __webpack_modules__ = {
             ];
             exports.default = format;
         });
-        var require_metadata = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_metadata = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8570,7 +8570,7 @@ var __webpack_modules__ = {
                 "contentSchema"
             ];
         });
-        var require_draft7 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_draft7 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8589,7 +8589,7 @@ var __webpack_modules__ = {
             ];
             exports.default = draft7Vocabularies;
         });
-        var require_types = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_types = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8600,7 +8600,7 @@ var __webpack_modules__ = {
                 DiscrError["Mapping"] = "mapping";
             })(DiscrError || (exports.DiscrError = DiscrError = {}));
         });
-        var require_discriminator = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_discriminator = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -8694,7 +8694,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_json_schema_draft_07 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_json_schema_draft_07 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "http://json-schema.org/draft-07/schema#",
                 "$id": "http://json-schema.org/draft-07/schema#",
@@ -8937,7 +8937,7 @@ var __webpack_modules__ = {
                 "default": true
             };
         });
-        var require_ajv = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_ajv = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9033,7 +9033,7 @@ var __webpack_modules__ = {
                 }
             });
         });
-        var require_dynamicAnchor = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_dynamicAnchor = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9072,7 +9072,7 @@ var __webpack_modules__ = {
             }
             exports.default = def;
         });
-        var require_dynamicRef = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_dynamicRef = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9111,7 +9111,7 @@ var __webpack_modules__ = {
             exports.dynamicRef = dynamicRef;
             exports.default = def;
         });
-        var require_recursiveAnchor = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_recursiveAnchor = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9127,7 +9127,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_recursiveRef = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_recursiveRef = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9139,7 +9139,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_dynamic = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_dynamic = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9155,7 +9155,7 @@ var __webpack_modules__ = {
             ];
             exports.default = dynamic;
         });
-        var require_dependentRequired = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_dependentRequired = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9169,7 +9169,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_dependentSchemas = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_dependentSchemas = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9182,7 +9182,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_limitContains = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_limitContains = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9200,7 +9200,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_next = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_next = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9214,7 +9214,7 @@ var __webpack_modules__ = {
             ];
             exports.default = next;
         });
-        var require_unevaluatedProperties = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_unevaluatedProperties = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9272,7 +9272,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_unevaluatedItems = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_unevaluatedItems = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9319,7 +9319,7 @@ var __webpack_modules__ = {
             };
             exports.default = def;
         });
-        var require_unevaluated$1 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_unevaluated$1 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9331,7 +9331,7 @@ var __webpack_modules__ = {
             ];
             exports.default = unevaluated;
         });
-        var require_schema$1 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_schema$1 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2019-09/schema",
                 "$id": "https://json-schema.org/draft/2019-09/schema",
@@ -9395,7 +9395,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_applicator$1 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_applicator$1 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2019-09/schema",
                 "$id": "https://json-schema.org/draft/2019-09/meta/applicator",
@@ -9493,7 +9493,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_content$1 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_content$1 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2019-09/schema",
                 "$id": "https://json-schema.org/draft/2019-09/meta/content",
@@ -9519,7 +9519,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_core$1 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_core$1 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2019-09/schema",
                 "$id": "https://json-schema.org/draft/2019-09/meta/core",
@@ -9582,7 +9582,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_format = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_format = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2019-09/schema",
                 "$id": "https://json-schema.org/draft/2019-09/meta/format",
@@ -9602,7 +9602,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_meta_data$1 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_meta_data$1 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2019-09/schema",
                 "$id": "https://json-schema.org/draft/2019-09/meta/meta-data",
@@ -9642,7 +9642,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_validation$1 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_validation$1 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2019-09/schema",
                 "$id": "https://json-schema.org/draft/2019-09/meta/validation",
@@ -9766,7 +9766,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_json_schema_2019_09 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_json_schema_2019_09 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9797,7 +9797,7 @@ var __webpack_modules__ = {
             }
             exports.default = addMetaSchema2019;
         });
-        var require__2019 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require__2019 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9904,7 +9904,7 @@ var __webpack_modules__ = {
                 }
             });
         });
-        var require_draft2020 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_draft2020 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -9929,7 +9929,7 @@ var __webpack_modules__ = {
             ];
             exports.default = draft2020Vocabularies;
         });
-        var require_schema = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_schema = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "$id": "https://json-schema.org/draft/2020-12/schema",
@@ -10011,7 +10011,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_applicator = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_applicator = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "$id": "https://json-schema.org/draft/2020-12/meta/applicator",
@@ -10097,7 +10097,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_unevaluated = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_unevaluated = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "$id": "https://json-schema.org/draft/2020-12/meta/unevaluated",
@@ -10120,7 +10120,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_content = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_content = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "$id": "https://json-schema.org/draft/2020-12/meta/content",
@@ -10146,7 +10146,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_core = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_core = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "$id": "https://json-schema.org/draft/2020-12/meta/core",
@@ -10215,7 +10215,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_format_annotation = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_format_annotation = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "$id": "https://json-schema.org/draft/2020-12/meta/format-annotation",
@@ -10235,7 +10235,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_meta_data = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_meta_data = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "$id": "https://json-schema.org/draft/2020-12/meta/meta-data",
@@ -10275,7 +10275,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_validation = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_validation = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             module.exports = {
                 "$schema": "https://json-schema.org/draft/2020-12/schema",
                 "$id": "https://json-schema.org/draft/2020-12/meta/validation",
@@ -10399,7 +10399,7 @@ var __webpack_modules__ = {
                 }
             };
         });
-        var require_json_schema_2020_12 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_json_schema_2020_12 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -10432,7 +10432,7 @@ var __webpack_modules__ = {
             }
             exports.default = addMetaSchema2020;
         });
-        var require__2020 = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require__2020 = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -10533,7 +10533,7 @@ var __webpack_modules__ = {
                 }
             });
         });
-        var require_formats = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_formats = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -10721,7 +10721,7 @@ var __webpack_modules__ = {
                 }
             }
         });
-        var require_limit = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports)=>{
+        var require_limit = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -10802,7 +10802,7 @@ var __webpack_modules__ = {
             };
             exports.default = formatLimitPlugin;
         });
-        var require_dist = (0, _chunk_vYduTEsO_mjs__rspack_import_0.t)((exports, module)=>{
+        var require_dist = (0, _chunk_DW13PfO2_mjs__rspack_import_0.t)((exports, module)=>{
             Object.defineProperty(exports, "__esModule", {
                 value: true
             });
@@ -10849,7 +10849,7 @@ var __webpack_modules__ = {
         var import_ajv = require_ajv();
         var import__2019 = require__2019();
         var import__2020 = require__2020();
-        var import_dist = (0, _chunk_vYduTEsO_mjs__rspack_import_0.r)(require_dist(), 1);
+        var import_dist = (0, _chunk_DW13PfO2_mjs__rspack_import_0.r)(require_dist(), 1);
         const addFormats = import_dist.default;
         function createDefaultAjvInstance(engineClass) {
             const ajv = new engineClass({
@@ -10875,7 +10875,7 @@ var __webpack_modules__ = {
             }
             _engineFor(schema) {
                 if (this._userAjv) return this.ajv;
-                const dialect = (0, _dialects_CDpMbily_mjs__rspack_import_1.t)(schema, "pass a pre-configured Ajv instance to AjvJsonSchemaValidator(ajv) to validate other dialects.");
+                const dialect = (0, _dialects_DUu5i6nd_mjs__rspack_import_1.t)(schema, "pass a pre-configured Ajv instance to AjvJsonSchemaValidator(ajv) to validate other dialects.");
                 if (dialect === "2020-12") return this.ajv;
                 if (dialect === "2019-09") return this._ajv2019 ??= createDefaultAjvInstance(import__2019.Ajv2019);
                 return this._ajvDraft7 ??= createDefaultAjvInstance(import_ajv.Ajv);
@@ -10901,7 +10901,7 @@ var __webpack_modules__ = {
             n: ()=>AjvJsonSchemaValidator
         });
     },
-    "./node_modules/@modelcontextprotocol/server/dist/chunk-vYduTEsO.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
+    "./node_modules/@modelcontextprotocol/server/dist/chunk-DW13PfO2.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
         var __create = Object.create;
         var __defProp = Object.defineProperty;
         var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
@@ -10949,7 +10949,7 @@ var __webpack_modules__ = {
             t: ()=>__commonJSMin
         });
     },
-    "./node_modules/@modelcontextprotocol/server/dist/dialects-CDpMbily.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
+    "./node_modules/@modelcontextprotocol/server/dist/dialects-DUu5i6nd.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
         const DRAFT_2020_12_URIS = new Set([
             "https://json-schema.org/draft/2020-12/schema",
             "http://json-schema.org/draft/2020-12/schema"
@@ -10982,10 +10982,11 @@ var __webpack_modules__ = {
             t: ()=>declaredDialect
         });
     },
-    "./node_modules/@modelcontextprotocol/server/dist/mcp-CmoAeoeF.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
-        var _src_DVkcFPAa_mjs__rspack_import_0 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/src-DVkcFPAa.mjs");
-        var _src_DVkcFPAa_mjs__rspack_import_2 = __webpack_require__("./node_modules/@modelcontextprotocol/server/node_modules/@modelcontextprotocol/core/dist/schemas-DscsoNZN.mjs");
-        var _modelcontextprotocol_server_shims__rspack_import_1 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/ajvProvider-_BPY-P_q.mjs");
+    "./node_modules/@modelcontextprotocol/server/dist/mcp-BsZdsxbD.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
+        var _src_Bhyim4Xz_mjs__rspack_import_0 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/src-Bhyim4Xz.mjs");
+        var _src_Bhyim4Xz_mjs__rspack_import_3 = __webpack_require__("./node_modules/@modelcontextprotocol/server/node_modules/@modelcontextprotocol/core/dist/schemas-BYQFHtSy.mjs");
+        var _modernOnlyExtensions_Cyp7Rv2W_mjs__rspack_import_2 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/modernOnlyExtensions-Cyp7Rv2W.mjs");
+        var _modelcontextprotocol_server_shims__rspack_import_1 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/ajvProvider-Dx1yqVkG.mjs");
         const COMPLETABLE_SYMBOL = Symbol.for("mcp.completable");
         function completable(schema, complete) {
             Object.defineProperty(schema, COMPLETABLE_SYMBOL, {
@@ -11004,237 +11005,25 @@ var __webpack_modules__ = {
         function getCompleter(schema) {
             return schema[COMPLETABLE_SYMBOL]?.complete;
         }
-        const DEFAULT_SSE_KEEP_ALIVE_MS = 15e3;
-        const MAX_TIMER_DELAY_MS = 2 ** 31 - 1;
-        function armSseKeepAlive(intervalMs, onTick) {
-            if (!Number.isFinite(intervalMs) || intervalMs < 1) return;
-            const timer = setInterval(onTick, Math.min(intervalMs, MAX_TIMER_DELAY_MS));
-            timer.unref?.();
-            return timer;
-        }
-        let readClassification;
-        var PerRequestHTTPServerTransport = class {
-            static{
-                readClassification = (transport)=>transport._classification;
-            }
-            onclose;
-            onerror;
-            onmessage;
-            _classification;
-            _responseMode;
-            _started = false;
-            _used = false;
-            _closed = false;
-            _terminalDelivered = false;
-            _dispatchWindowOpen = false;
-            _requestId;
-            _deferredResponse;
-            _sse;
-            _abortCleanup;
-            _keepAliveMs;
-            constructor(options){
-                this._classification = options.classification;
-                this._responseMode = options.responseMode ?? "auto";
-                this._keepAliveMs = options.keepAliveMs ?? DEFAULT_SSE_KEEP_ALIVE_MS;
-            }
-            async start() {
-                if (this._started) throw new Error("PerRequestHTTPServerTransport is already started");
-                this._started = true;
-            }
-            async handleMessage(message, extra) {
-                if (this._used) throw new Error("PerRequestHTTPServerTransport serves exactly one exchange; construct a new transport per request");
-                if (!this._started || this.onmessage === void 0) throw new Error("PerRequestHTTPServerTransport is not connected: connect a server to this transport before handling a message");
-                if (this._closed) throw new Error("PerRequestHTTPServerTransport is closed");
-                this._used = true;
-                const signal = extra?.request?.signal;
-                if (signal?.aborted) {
-                    await this.close();
-                    throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.ConnectionClosed, "The request was aborted before it could be handled");
-                }
-                const messageExtra = {
-                    classification: this._classification,
-                    ...extra?.request !== void 0 && {
-                        request: extra.request
-                    },
-                    ...extra?.authInfo !== void 0 && {
-                        authInfo: extra.authInfo
-                    }
-                };
-                if ((0, _src_DVkcFPAa_mjs__rspack_import_0.rt)(message)) {
-                    this._requestId = message.id;
-                    let resolve;
-                    let reject;
-                    const promise = new Promise((promiseResolve, promiseReject)=>{
-                        resolve = promiseResolve;
-                        reject = promiseReject;
-                    });
-                    this._deferredResponse = {
-                        promise,
-                        resolve,
-                        reject,
-                        settled: false
-                    };
-                    if (signal !== void 0) {
-                        const onAbort = ()=>void this.close();
-                        signal.addEventListener("abort", onAbort, {
-                            once: true
-                        });
-                        this._abortCleanup = ()=>signal.removeEventListener("abort", onAbort);
-                    }
-                    this._dispatchWindowOpen = true;
-                    try {
-                        this.onmessage(message, messageExtra);
-                    } finally{
-                        this._dispatchWindowOpen = false;
-                    }
-                    if (this._responseMode === "sse" && !this._closed && !this._deferredResponse.settled) this.upgradeToSse();
-                    return promise;
-                }
-                this.onmessage(message, messageExtra);
-                return new Response(null, {
-                    status: 202
-                });
-            }
-            async send(message, options) {
-                if (this._closed) return;
-                const isResponse = (0, _src_DVkcFPAa_mjs__rspack_import_0.at)(message) || (0, _src_DVkcFPAa_mjs__rspack_import_0.tt)(message);
-                const relatedId = isResponse ? message.id : options?.relatedRequestId;
-                if (this._requestId === void 0 || relatedId === void 0 || relatedId !== this._requestId) {
-                    if (isResponse) this.onerror?.(new Error(`Received a response for an unknown request id: ${String(message.id)}`));
-                    return;
-                }
-                if (isResponse) {
-                    if (this._terminalDelivered) return;
-                    this._terminalDelivered = true;
-                    const errorCode = (0, _src_DVkcFPAa_mjs__rspack_import_0.tt)(message) ? message.error.code : void 0;
-                    const ladderStatus = errorCode !== void 0 && (this._dispatchWindowOpen || errorCode === _src_DVkcFPAa_mjs__rspack_import_0.kt.MissingRequiredClientCapability || (0, _src_DVkcFPAa_mjs__rspack_import_0.x)(message)) ? _src_DVkcFPAa_mjs__rspack_import_0.V[errorCode] : void 0;
-                    if (ladderStatus !== void 0 && this._sse === void 0) {
-                        this.settleResponse(Response.json(message, {
-                            status: ladderStatus,
-                            headers: {
-                                "Content-Type": "application/json"
-                            }
-                        }));
-                        queueMicrotask(()=>void this.close());
-                        return;
-                    }
-                    if (this._sse !== void 0 || this._responseMode === "sse") {
-                        if (this._sse === void 0) this.upgradeToSse();
-                        this.writeMessageFrame(message);
-                        this.finalizeStream();
-                        return;
-                    }
-                    this.settleResponse(Response.json(message, {
-                        status: 200,
-                        headers: {
-                            "Content-Type": "application/json"
-                        }
-                    }));
-                    queueMicrotask(()=>void this.close());
-                    return;
-                }
-                if (this._responseMode === "json") return;
-                if (this._sse === void 0) this.upgradeToSse();
-                this.writeMessageFrame(message);
-            }
-            writeCommentFrame(comment) {
-                if (this._closed || this._sse === void 0 || this._sse.closed) return;
-                const frame = comment.split("\n").map((line)=>`: ${line}`).join("\n");
-                this.writeFrame(`${frame}\n\n`);
-            }
-            async close() {
-                if (this._closed) return;
-                this._closed = true;
-                this._abortCleanup?.();
-                this._abortCleanup = void 0;
-                if (this._sse?.keepAliveTimer !== void 0) clearInterval(this._sse.keepAliveTimer);
-                if (this._sse !== void 0 && !this._sse.closed) {
-                    this._sse.closed = true;
-                    try {
-                        this._sse.controller.close();
-                    } catch  {}
-                }
-                if (this._deferredResponse !== void 0 && !this._deferredResponse.settled) {
-                    this._deferredResponse.settled = true;
-                    this._deferredResponse.reject(new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.ConnectionClosed, "Connection closed before a response was produced"));
-                }
-                this.onclose?.();
-            }
-            settleResponse(response) {
-                if (this._deferredResponse === void 0 || this._deferredResponse.settled) return;
-                this._deferredResponse.settled = true;
-                this._deferredResponse.resolve(response);
-            }
-            upgradeToSse() {
-                let controller;
-                const readable = new ReadableStream({
-                    start: (streamController)=>{
-                        controller = streamController;
-                    },
-                    cancel: ()=>{
-                        this.close();
-                    }
-                });
-                this._sse = {
-                    controller,
-                    encoder: new TextEncoder(),
-                    closed: false
-                };
-                this._sse.keepAliveTimer = armSseKeepAlive(this._keepAliveMs, ()=>this.writeCommentFrame("keepalive"));
-                this.settleResponse(new Response(readable, {
-                    status: 200,
-                    headers: {
-                        "Content-Type": "text/event-stream",
-                        "Cache-Control": "no-cache, no-transform",
-                        Connection: "keep-alive",
-                        "X-Accel-Buffering": "no"
-                    }
-                }));
-            }
-            finalizeStream() {
-                if (this._sse?.keepAliveTimer !== void 0) clearInterval(this._sse.keepAliveTimer);
-                if (this._sse !== void 0 && !this._sse.closed) {
-                    this._sse.closed = true;
-                    try {
-                        this._sse.controller.close();
-                    } catch  {}
-                }
-                queueMicrotask(()=>void this.close());
-            }
-            writeMessageFrame(message) {
-                this.writeFrame(`event: message\ndata: ${JSON.stringify(message)}\n\n`);
-            }
-            writeFrame(frame) {
-                if (this._sse === void 0 || this._sse.closed) return;
-                try {
-                    this._sse.controller.enqueue(this._sse.encoder.encode(frame));
-                } catch (error) {
-                    this.onerror?.(new Error(`Failed to write to the response stream: ${error}`));
-                }
-            }
-        };
-        function perRequestClassificationOf(transport) {
-            return transport instanceof PerRequestHTTPServerTransport ? readClassification(transport) : void 0;
-        }
         function installServerExtensions(mcp, extensions) {
             const server = mcp.server;
-            (0, _src_DVkcFPAa_mjs__rspack_import_0.mt)(server, extensions, server.getCapabilities(), (capabilities)=>server.registerCapabilities(capabilities), (id, installed)=>contextFor(mcp, id, installed));
+            (0, _src_Bhyim4Xz_mjs__rspack_import_0.mt)(server, extensions, server.getCapabilities(), (capabilities)=>server.registerCapabilities(capabilities), (id, installed)=>contextFor(mcp, id, installed));
         }
         function contextFor(mcp, id, installed) {
             const server = mcp.server;
             return {
                 mcp,
                 capability (settings) {
-                    (0, _src_DVkcFPAa_mjs__rspack_import_0._t)(server, id, settings, (capabilities)=>server.registerCapabilities(capabilities));
+                    (0, _src_Bhyim4Xz_mjs__rspack_import_0._t)(server, id, settings, (capabilities)=>server.registerCapabilities(capabilities));
                 },
                 require (extensionId) {
-                    (0, _src_DVkcFPAa_mjs__rspack_import_0.ht)("server", installed, id, extensionId);
+                    (0, _src_Bhyim4Xz_mjs__rspack_import_0.ht)("server", installed, id, extensionId);
                 },
                 use (method, middleware) {
-                    (0, _src_DVkcFPAa_mjs__rspack_import_0.E)(server, method, middleware);
+                    (0, _src_Bhyim4Xz_mjs__rspack_import_0.E)(server, method, middleware);
                 },
                 setRequestHandler (name, schemas1, handler) {
-                    (0, _src_DVkcFPAa_mjs__rspack_import_0.gt)(server, id, name, schemas1, handler);
+                    (0, _src_Bhyim4Xz_mjs__rspack_import_0.gt)(server, id, name, schemas1, handler);
                 }
             };
         }
@@ -11274,19 +11063,26 @@ var __webpack_modules__ = {
             };
             return authInfo;
         }
+        function errorResponse(error, { status, headers }) {
+            const body = JSON.stringify(error.toResponseObject());
+            return new Response(body, {
+                status,
+                headers: new Headers({
+                    "Content-Type": "application/json",
+                    ...headers
+                })
+            });
+        }
         function bearerAuthChallengeResponse(error, options) {
             const { requiredScopes = [], resourceMetadataUrl } = options ?? {};
-            if (!(error instanceof OAuthError)) {
-                const serverError = new OAuthError(OAuthErrorCode.ServerError, "Internal Server Error");
-                return Response.json(serverError.toResponseObject(), {
-                    status: 500
-                });
-            }
+            if (!(error instanceof OAuthError)) return errorResponse(new OAuthError(OAuthErrorCode.ServerError, "Internal Server Error"), {
+                status: 500
+            });
             switch(error.code){
                 case OAuthErrorCode.InvalidToken:
                     {
                         const challenge = buildWwwAuthenticateHeader(error.code, error.message, requiredScopes, resourceMetadataUrl);
-                        return Response.json(error.toResponseObject(), {
+                        return errorResponse(error, {
                             status: 401,
                             headers: {
                                 "WWW-Authenticate": challenge
@@ -11296,7 +11092,7 @@ var __webpack_modules__ = {
                 case OAuthErrorCode.InsufficientScope:
                     {
                         const challenge = buildWwwAuthenticateHeader(error.code, error.message, requiredScopes, resourceMetadataUrl);
-                        return Response.json(error.toResponseObject(), {
+                        return errorResponse(error, {
                             status: 403,
                             headers: {
                                 "WWW-Authenticate": challenge
@@ -11304,11 +11100,11 @@ var __webpack_modules__ = {
                         });
                     }
                 case OAuthErrorCode.ServerError:
-                    return Response.json(error.toResponseObject(), {
+                    return errorResponse(error, {
                         status: 500
                     });
                 default:
-                    return Response.json(error.toResponseObject(), {
+                    return errorResponse(error, {
                         status: 400
                     });
             }
@@ -11467,10 +11263,10 @@ var __webpack_modules__ = {
             };
         }
         function coerceEmbeddedInputRequest(method, key, entry) {
-            if (entry === null || typeof entry !== "object" || typeof entry.method !== "string") throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an invalid input request '${key}': each inputRequests entry must be an embedded elicitation/create, sampling/createMessage, or roots/list request`);
+            if (entry === null || typeof entry !== "object" || typeof entry.method !== "string") throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an invalid input request '${key}': each inputRequests entry must be an embedded elicitation/create, sampling/createMessage, or roots/list request`);
             const embedded = entry;
-            const required = (0, _src_DVkcFPAa_mjs__rspack_import_0["in"])(embedded);
-            if (required === void 0) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input request '${key}' of kind '${embedded.method}', which is not an embedded request the 2026-07-28 revision defines`);
+            const required = (0, _src_Bhyim4Xz_mjs__rspack_import_0["in"])(embedded);
+            if (required === void 0) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input request '${key}' of kind '${embedded.method}', which is not an embedded request the 2026-07-28 revision defines`);
             return {
                 embedded,
                 required
@@ -11498,7 +11294,7 @@ var __webpack_modules__ = {
                 ],
                 isError: true
             };
-            throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError, message);
+            throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError, message);
         }
         var LegacyInputRequiredShim = class {
             constructor(_host){
@@ -11511,25 +11307,25 @@ var __webpack_modules__ = {
                 let round = 0;
                 while(true){
                     round += 1;
-                    if (round > maxRounds) return legacyShimFailure(method, (0, _src_DVkcFPAa_mjs__rspack_import_0.j)(method, maxRounds));
+                    if (round > maxRounds) return legacyShimFailure(method, (0, _src_Bhyim4Xz_mjs__rspack_import_0.j)(method, maxRounds));
                     const inputRequests = current.inputRequests;
                     const hasInputRequests = inputRequests != null && Object.keys(inputRequests).length > 0;
                     const requestState = typeof current.requestState === "string" ? current.requestState : void 0;
-                    if (!hasInputRequests && requestState === void 0) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input-required result with neither inputRequests nor requestState (every InputRequiredResult must include at least one of the two)`);
+                    if (!hasInputRequests && requestState === void 0) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input-required result with neither inputRequests nor requestState (every InputRequiredResult must include at least one of the two)`);
                     let responses;
                     if (hasInputRequests) {
                         const declared = this._host.resolvedClientCapabilities(ctx);
                         const coerced = [];
                         for (const [key, entry] of Object.entries(inputRequests)){
                             const { embedded, required } = coerceEmbeddedInputRequest(method, key, entry);
-                            if (embedded.method !== "roots/list" && embedded.params === void 0) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input request '${key}' of kind '${embedded.method}' without params`);
-                            if ((0, _src_DVkcFPAa_mjs__rspack_import_0.rn)(required, declared) !== void 0) return legacyShimFailure(method, `Cannot request input '${key}' (${embedded.method}): the client on this 2025-era connection did not declare the required capability${declared === void 0 ? " (no client capabilities are available on this connection — per-request legacy serving cannot receive server-to-client requests)" : ""}`);
+                            if (embedded.method !== "roots/list" && embedded.params === void 0) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input request '${key}' of kind '${embedded.method}' without params`);
+                            if ((0, _src_Bhyim4Xz_mjs__rspack_import_0.rn)(required, declared) !== void 0) return legacyShimFailure(method, `Cannot request input '${key}' (${embedded.method}): the client on this 2025-era connection did not declare the required capability${declared === void 0 ? " (no client capabilities are available on this connection — per-request legacy serving cannot receive server-to-client requests)" : ""}`);
                             coerced.push([
                                 key,
                                 embedded
                             ]);
                         }
-                        const roundAbort = (0, _src_DVkcFPAa_mjs__rspack_import_0.M)(outerSignal);
+                        const roundAbort = (0, _src_Bhyim4Xz_mjs__rspack_import_0.M)(outerSignal);
                         try {
                             const legOptions = {
                                 relatedRequestId: ctx.mcpReq.id,
@@ -11556,22 +11352,22 @@ var __webpack_modules__ = {
                         } finally{
                             roundAbort.dispose();
                         }
-                    } else await (0, _src_DVkcFPAa_mjs__rspack_import_0.N)(250, outerSignal);
+                    } else await (0, _src_Bhyim4Xz_mjs__rspack_import_0.N)(250, outerSignal);
                     let ctxNext = {
                         ...ctx,
                         mcpReq: {
                             ...ctx.mcpReq,
                             inputResponses: responses,
                             droppedInputResponseKeys: void 0,
-                            requestState: (0, _src_DVkcFPAa_mjs__rspack_import_0.C)(requestState)
+                            requestState: (0, _src_Bhyim4Xz_mjs__rspack_import_0.C)(requestState)
                         }
                     };
                     if (requestState !== void 0) {
                         const decoded = await this._host.verifyRequestState(requestState, ctxNext, method);
-                        if (decoded !== void 0) ctxNext = (0, _src_DVkcFPAa_mjs__rspack_import_0.D)(ctxNext, decoded);
+                        if (decoded !== void 0) ctxNext = (0, _src_Bhyim4Xz_mjs__rspack_import_0.D)(ctxNext, decoded);
                     }
                     const next = await handler(request, ctxNext);
-                    if (!(0, _src_DVkcFPAa_mjs__rspack_import_0.et)(next)) return next;
+                    if (!(0, _src_Bhyim4Xz_mjs__rspack_import_0.et)(next)) return next;
                     current = next;
                 }
             }
@@ -11595,7 +11391,7 @@ var __webpack_modules__ = {
         };
         let shared;
         function defaultInstrumentation() {
-            return shared ??= (0, _src_DVkcFPAa_mjs__rspack_import_0.f)("@modelcontextprotocol/server");
+            return shared ??= (0, _src_Bhyim4Xz_mjs__rspack_import_0.f)("@modelcontextprotocol/server");
         }
         const INPUT_REQUIRED_CAPABLE_METHODS = new Set([
             "tools/call",
@@ -11614,7 +11410,7 @@ var __webpack_modules__ = {
         function serverIdentityOf1(server) {
             return readServerIdentity(server);
         }
-        var Server = class extends _src_DVkcFPAa_mjs__rspack_import_0.b {
+        var Server = class extends _src_Bhyim4Xz_mjs__rspack_import_0.b {
             _clientCapabilities;
             _clientVersion;
             static{
@@ -11657,7 +11453,7 @@ var __webpack_modules__ = {
             constructor(_serverInfo, options){
                 super(options);
                 this._serverInfo = _serverInfo;
-                if (options?.openTelemetry === true) (0, _src_DVkcFPAa_mjs__rspack_import_0.T)(this, defaultInstrumentation());
+                if (options?.openTelemetry === true) (0, _src_Bhyim4Xz_mjs__rspack_import_0.T)(this, defaultInstrumentation());
                 this._capabilities = options?.capabilities ? {
                     ...options.capabilities
                 } : {};
@@ -11666,24 +11462,24 @@ var __webpack_modules__ = {
                 this._requestStateVerify = options?.requestState?.verify;
                 this._inputRequiredServing = resolveLegacyShimOptions(options?.inputRequired);
                 if (options?.cacheHints !== void 0) {
-                    for (const [operation, hint] of Object.entries(options.cacheHints))if (hint !== void 0) (0, _src_DVkcFPAa_mjs__rspack_import_0.At)(hint, `cacheHints['${operation}']`);
+                    for (const [operation, hint] of Object.entries(options.cacheHints))if (hint !== void 0) (0, _src_Bhyim4Xz_mjs__rspack_import_0.At)(hint, `cacheHints['${operation}']`);
                     this._cacheHints = options.cacheHints;
                 }
                 this.setRequestHandler("initialize", (request)=>this._oninitialize(request));
                 this.setNotificationHandler("notifications/initialized", ()=>this.oninitialized?.());
-                if ((0, _src_DVkcFPAa_mjs__rspack_import_0.Lt)(this._supportedProtocolVersions).length > 0) this.setRequestHandler("server/discover", ()=>this._ondiscover());
+                if ((0, _src_Bhyim4Xz_mjs__rspack_import_0.Lt)(this._supportedProtocolVersions).length > 0) this.setRequestHandler("server/discover", ()=>this._ondiscover());
                 if (this._capabilities.logging) this._registerLoggingHandler();
             }
             async connect(transport) {
-                const extensionsReady = (0, _src_DVkcFPAa_mjs__rspack_import_0.ft)(this)?.ready;
+                const extensionsReady = (0, _src_Bhyim4Xz_mjs__rspack_import_0.ft)(this)?.ready;
                 if (extensionsReady !== void 0) await extensionsReady;
-                if (this.transport !== void 0) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.AlreadyConnected, "Use a separate Server instance per connection: this instance is already connected to a transport. To connect it to a new transport, call close() first.");
+                if (this.transport !== void 0) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.AlreadyConnected, "Use a separate Server instance per connection: this instance is already connected to a transport. To connect it to a new transport, call close() first.");
                 if (this._boundFromTransport) {
                     this._boundFromTransport = false;
                     this._negotiatedProtocolVersion = void 0;
                 }
-                const revision = perRequestClassificationOf(transport)?.revision;
-                if (revision !== void 0 && !this._servedModernEra() && _src_DVkcFPAa_mjs__rspack_import_0.Pt.includes(revision) && (0, _src_DVkcFPAa_mjs__rspack_import_0.Lt)(this._supportedProtocolVersions).includes(revision)) {
+                const revision = (0, _modernOnlyExtensions_Cyp7Rv2W_mjs__rspack_import_2.i)(transport)?.revision;
+                if (revision !== void 0 && !this._servedModernEra() && _src_Bhyim4Xz_mjs__rspack_import_0.Pt.includes(revision) && (0, _src_Bhyim4Xz_mjs__rspack_import_0.Lt)(this._supportedProtocolVersions).includes(revision)) {
                     this._negotiatedProtocolVersion = revision;
                     this._boundFromTransport = true;
                 }
@@ -11693,7 +11489,7 @@ var __webpack_modules__ = {
                 this.setRequestHandler("logging/setLevel", async (request, ctx)=>{
                     const transportSessionId = ctx.sessionId || ctx.http?.req?.headers.get("mcp-session-id") || void 0;
                     const { level } = request.params;
-                    const parseResult = (0, _src_DVkcFPAa_mjs__rspack_import_0.B)(_src_DVkcFPAa_mjs__rspack_import_2.Et, level);
+                    const parseResult = (0, _src_Bhyim4Xz_mjs__rspack_import_0.B)(_src_Bhyim4Xz_mjs__rspack_import_3.Et, level);
                     if (parseResult.success) this._loggingLevels.set(transportSessionId, parseResult.data);
                     return {};
                 });
@@ -11708,7 +11504,7 @@ var __webpack_modules__ = {
                             if (!this._capabilities.logging) return Promise.resolve();
                             let threshold;
                             if (this._servedModernEra()) {
-                                threshold = ctx.mcpReq.envelope?.[_src_DVkcFPAa_mjs__rspack_import_2.mr];
+                                threshold = ctx.mcpReq.envelope?.[_src_Bhyim4Xz_mjs__rspack_import_3.mr];
                                 if (threshold === void 0) return Promise.resolve();
                             } else threshold = this._loggingLevels.get(ctx.sessionId) ?? this._loggingLevels.get(void 0);
                             if (threshold !== void 0 && this.LOG_LEVEL_SEVERITY.get(level) < this.LOG_LEVEL_SEVERITY.get(threshold)) return Promise.resolve();
@@ -11733,7 +11529,7 @@ var __webpack_modules__ = {
                 };
             }
             _loggingLevels = new Map();
-            LOG_LEVEL_SEVERITY = new Map(_src_DVkcFPAa_mjs__rspack_import_2.Et.options.map((level, index)=>[
+            LOG_LEVEL_SEVERITY = new Map(_src_Bhyim4Xz_mjs__rspack_import_3.Et.options.map((level, index)=>[
                     level,
                     index
                 ]));
@@ -11742,10 +11538,10 @@ var __webpack_modules__ = {
                 return currentLevel ? this.LOG_LEVEL_SEVERITY.get(level) < this.LOG_LEVEL_SEVERITY.get(currentLevel) : false;
             };
             registerCapabilities(capabilities) {
-                if (this.transport) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.AlreadyConnected, "Cannot register capabilities after connecting to transport");
-                (0, _src_DVkcFPAa_mjs__rspack_import_0.ut)(this, capabilities);
+                if (this.transport) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.AlreadyConnected, "Cannot register capabilities after connecting to transport");
+                (0, _src_Bhyim4Xz_mjs__rspack_import_0.ut)(this, capabilities);
                 const hadLogging = !!this._capabilities.logging;
-                this._capabilities = (0, _src_DVkcFPAa_mjs__rspack_import_0.S)(this._capabilities, capabilities);
+                this._capabilities = (0, _src_Bhyim4Xz_mjs__rspack_import_0.S)(this._capabilities, capabilities);
                 if (!hadLogging && this._capabilities.logging) this._registerLoggingHandler();
             }
             _wrapHandler(method, handler) {
@@ -11754,69 +11550,69 @@ var __webpack_modules__ = {
                     const isInputRequiredCapable = INPUT_REQUIRED_CAPABLE_METHODS.has(method);
                     if (cacheHint === void 0 && !isInputRequiredCapable) return async (request, ctx)=>{
                         const result = await handler(request, ctx);
-                        if ((0, _src_DVkcFPAa_mjs__rspack_import_0.et)(result)) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input-required result, but only tools/call, prompts/get and resources/read support input_required (protocol revision 2026-07-28)`);
+                        if ((0, _src_Bhyim4Xz_mjs__rspack_import_0.et)(result)) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input-required result, but only tools/call, prompts/get and resources/read support input_required (protocol revision 2026-07-28)`);
                         return result;
                     };
                     return async (request, ctx)=>{
                         const result = isInputRequiredCapable ? await this._invokeInputRequiredCapableHandler(method, handler, request, ctx) : await handler(request, ctx);
-                        if ((0, _src_DVkcFPAa_mjs__rspack_import_0.et)(result)) {
-                            if (!isInputRequiredCapable) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input-required result, but only tools/call, prompts/get and resources/read support input_required (protocol revision 2026-07-28)`);
+                        if ((0, _src_Bhyim4Xz_mjs__rspack_import_0.et)(result)) {
+                            if (!isInputRequiredCapable) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input-required result, but only tools/call, prompts/get and resources/read support input_required (protocol revision 2026-07-28)`);
                             return result;
                         }
-                        return cacheHint === void 0 ? result : (0, _src_DVkcFPAa_mjs__rspack_import_0.jt)(result, cacheHint);
+                        return cacheHint === void 0 ? result : (0, _src_Bhyim4Xz_mjs__rspack_import_0.jt)(result, cacheHint);
                     };
                 }
                 return async (request, ctx)=>{
-                    const codec = (0, _src_DVkcFPAa_mjs__rspack_import_0.Ct)(this._negotiatedProtocolVersion);
+                    const codec = (0, _src_Bhyim4Xz_mjs__rspack_import_0.Ct)(this._negotiatedProtocolVersion);
                     const validatedRequest = codec.validateRequest("tools/call", request);
-                    if (!validatedRequest.ok) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(validatedRequest.reason === "not-in-era" ? _src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError : _src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, validatedRequest.reason === "not-in-era" ? "No wire schema for tools/call in the resolved era" : `Invalid tools/call request: ${validatedRequest.message}`);
+                    if (!validatedRequest.ok) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(validatedRequest.reason === "not-in-era" ? _src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError : _src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, validatedRequest.reason === "not-in-era" ? "No wire schema for tools/call in the resolved era" : `Invalid tools/call request: ${validatedRequest.message}`);
                     const result = await this._invokeInputRequiredCapableHandler("tools/call", handler, request, ctx);
-                    if ((0, _src_DVkcFPAa_mjs__rspack_import_0.et)(result)) return result;
-                    const normalizedResult = (0, _src_DVkcFPAa_mjs__rspack_import_0.Nt)(result);
+                    if ((0, _src_Bhyim4Xz_mjs__rspack_import_0.et)(result)) return result;
+                    const normalizedResult = (0, _src_Bhyim4Xz_mjs__rspack_import_0.Nt)(result);
                     const validationResult = codec.validateResult("tools/call", normalizedResult);
-                    if (!validationResult.ok) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(validationResult.reason === "not-in-era" ? _src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError : _src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, validationResult.reason === "not-in-era" ? "No wire schema for tools/call in the resolved era" : `Invalid tools/call result: ${validationResult.message}`);
+                    if (!validationResult.ok) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(validationResult.reason === "not-in-era" ? _src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError : _src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, validationResult.reason === "not-in-era" ? "No wire schema for tools/call in the resolved era" : `Invalid tools/call result: ${validationResult.message}`);
                     return validationResult.value;
                 };
             }
             _servedModernEra() {
-                return this._negotiatedProtocolVersion !== void 0 && (0, _src_DVkcFPAa_mjs__rspack_import_0.Ft)(this._negotiatedProtocolVersion);
+                return this._negotiatedProtocolVersion !== void 0 && (0, _src_Bhyim4Xz_mjs__rspack_import_0.Ft)(this._negotiatedProtocolVersion);
             }
             async _invokeInputRequiredCapableHandler(method, handler, request, ctx) {
                 const servedModern = this._servedModernEra();
                 const rawRequestState = ctx.mcpReq.requestState();
-                if (rawRequestState !== void 0 && typeof rawRequestState !== "string") throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, "Invalid or expired requestState", {
+                if (servedModern && rawRequestState !== void 0 && typeof rawRequestState !== "string") throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, "Invalid or expired requestState", {
                     reason: "invalid_request_state"
                 });
                 let ctxForHandler = ctx;
                 if (typeof rawRequestState === "string") {
                     const decoded = await this._verifyRequestState(rawRequestState, ctx, method);
-                    if (decoded !== void 0) ctxForHandler = (0, _src_DVkcFPAa_mjs__rspack_import_0.D)(ctx, decoded);
-                }
+                    if (decoded !== void 0) ctxForHandler = (0, _src_Bhyim4Xz_mjs__rspack_import_0.D)(ctx, decoded);
+                } else if (rawRequestState !== void 0) ctxForHandler = (0, _src_Bhyim4Xz_mjs__rspack_import_0.D)(ctx, void 0);
                 let result;
                 try {
                     result = await handler(request, ctxForHandler);
                 } catch (error) {
-                    if (error instanceof _src_DVkcFPAa_mjs__rspack_import_0.Tt && error.code === _src_DVkcFPAa_mjs__rspack_import_0.kt.UrlElicitationRequired) {
+                    if (error instanceof _src_Bhyim4Xz_mjs__rspack_import_0.Tt && error.code === _src_Bhyim4Xz_mjs__rspack_import_0.kt.UrlElicitationRequired) {
                         if (!servedModern) throw error;
-                        throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError, `URL elicitation cannot be signalled by throwing UrlElicitationRequiredError on protocol revision ${this._negotiatedProtocolVersion}: return inputRequired({ inputRequests: { …: inputRequired.elicitUrl(...) } }) from the handler instead. The urlElicitationRequired error (-32042) of earlier revisions is not available on this revision.`);
+                        throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError, `URL elicitation cannot be signalled by throwing UrlElicitationRequiredError on protocol revision ${this._negotiatedProtocolVersion}: return inputRequired({ inputRequests: { …: inputRequired.elicitUrl(...) } }) from the handler instead. The urlElicitationRequired error (-32042) of earlier revisions is not available on this revision.`);
                     }
                     throw error;
                 }
-                if (!(0, _src_DVkcFPAa_mjs__rspack_import_0.et)(result)) return result;
+                if (!(0, _src_Bhyim4Xz_mjs__rspack_import_0.et)(result)) return result;
                 if (!servedModern) {
-                    if (!this._inputRequiredServing.legacyShim) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input-required result, but this request is served on protocol revision ${this._negotiatedProtocolVersion ?? _src_DVkcFPAa_mjs__rspack_import_2.pr}, which has no input_required vocabulary`);
+                    if (!this._inputRequiredServing.legacyShim) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input-required result, but this request is served on protocol revision ${this._negotiatedProtocolVersion ?? _src_Bhyim4Xz_mjs__rspack_import_3.pr}, which has no input_required vocabulary`);
                     return await this._legacyInputRequiredShim().fulfill(method, handler, request, ctxForHandler, result);
                 }
                 const inputRequests = result.inputRequests;
                 const hasInputRequests = inputRequests != null && Object.keys(inputRequests).length > 0;
                 const hasRequestState = typeof result.requestState === "string";
-                if (!hasInputRequests && !hasRequestState) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input-required result with neither inputRequests nor requestState (every InputRequiredResult must include at least one of the two)`);
+                if (!hasInputRequests && !hasRequestState) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError, `Handler for ${method} returned an input-required result with neither inputRequests nor requestState (every InputRequiredResult must include at least one of the two)`);
                 if (hasInputRequests) {
                     const declared = this._inputRequestCapabilityView(ctx);
                     for (const [key, entry] of Object.entries(inputRequests)){
                         const { embedded, required } = coerceEmbeddedInputRequest(method, key, entry);
-                        const missing = (0, _src_DVkcFPAa_mjs__rspack_import_0.rn)(required, declared);
-                        if (missing !== void 0) throw new _src_DVkcFPAa_mjs__rspack_import_0.wt({
+                        const missing = (0, _src_Bhyim4Xz_mjs__rspack_import_0.rn)(required, declared);
+                        if (missing !== void 0) throw new _src_Bhyim4Xz_mjs__rspack_import_0.wt({
                             requiredCapabilities: missing
                         }, `Cannot request input '${key}' (${embedded.method}): the request's client capabilities do not declare the required capability`);
                     }
@@ -11829,16 +11625,16 @@ var __webpack_modules__ = {
                     return await this._requestStateVerify(state, ctx);
                 } catch (error) {
                     this.onerror?.(new Error(`requestState verification rejected ${method}: ${error instanceof Error ? error.message : String(error)}`));
-                    throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, "Invalid or expired requestState", {
+                    throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, "Invalid or expired requestState", {
                         reason: "invalid_request_state"
                     });
                 }
             }
             _inputRequestCapabilityView(ctx) {
-                return this._servedModernEra() ? ctx.mcpReq.envelope?.[_src_DVkcFPAa_mjs__rspack_import_2.or] : this._clientCapabilities;
+                return this._servedModernEra() ? ctx.mcpReq.envelope?.[_src_Bhyim4Xz_mjs__rspack_import_3.or] : this._clientCapabilities;
             }
             _assertPushApiInServedEra(method) {
-                if (this._servedModernEra()) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.MethodNotSupportedByProtocolVersion, `Server-to-client requests are not available on protocol revision ${this._negotiatedProtocolVersion}: '${method}' cannot be sent while serving a request on that revision. Return inputRequired({ ... }) from the handler instead — the client fulfils the embedded requests and retries the original request (multi round-trip requests).`, {
+                if (this._servedModernEra()) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.MethodNotSupportedByProtocolVersion, `Server-to-client requests are not available on protocol revision ${this._negotiatedProtocolVersion}: '${method}' cannot be sent while serving a request on that revision. Return inputRequired({ ... }) from the handler instead — the client fulfils the embedded requests and retries the original request (multi round-trip requests).`, {
                     method,
                     era: "2026-07-28"
                 });
@@ -11846,13 +11642,13 @@ var __webpack_modules__ = {
             assertCapabilityForMethod(method) {
                 switch(method){
                     case "sampling/createMessage":
-                        if (!this._clientCapabilities?.sampling) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Client does not support sampling (required for ${method})`);
+                        if (!this._clientCapabilities?.sampling) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Client does not support sampling (required for ${method})`);
                         break;
                     case "elicitation/create":
-                        if (!this._clientCapabilities?.elicitation) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Client does not support elicitation (required for ${method})`);
+                        if (!this._clientCapabilities?.elicitation) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Client does not support elicitation (required for ${method})`);
                         break;
                     case "roots/list":
-                        if (!this._clientCapabilities?.roots) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Client does not support listing roots (required for ${method})`);
+                        if (!this._clientCapabilities?.roots) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Client does not support listing roots (required for ${method})`);
                         break;
                     case "ping":
                         break;
@@ -11861,20 +11657,20 @@ var __webpack_modules__ = {
             assertNotificationCapability(method) {
                 switch(method){
                     case "notifications/message":
-                        if (!this._capabilities.logging) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support logging (required for ${method})`);
+                        if (!this._capabilities.logging) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support logging (required for ${method})`);
                         break;
                     case "notifications/resources/updated":
                     case "notifications/resources/list_changed":
-                        if (!this._capabilities.resources) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support notifying about resources (required for ${method})`);
+                        if (!this._capabilities.resources) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support notifying about resources (required for ${method})`);
                         break;
                     case "notifications/tools/list_changed":
-                        if (!this._capabilities.tools) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support notifying of tool list changes (required for ${method})`);
+                        if (!this._capabilities.tools) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support notifying of tool list changes (required for ${method})`);
                         break;
                     case "notifications/prompts/list_changed":
-                        if (!this._capabilities.prompts) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support notifying of prompt list changes (required for ${method})`);
+                        if (!this._capabilities.prompts) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support notifying of prompt list changes (required for ${method})`);
                         break;
                     case "notifications/elicitation/complete":
-                        if (!this._clientCapabilities?.elicitation?.url) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Client does not support URL elicitation (required for ${method})`);
+                        if (!this._clientCapabilities?.elicitation?.url) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Client does not support URL elicitation (required for ${method})`);
                         break;
                     case "notifications/cancelled":
                         break;
@@ -11883,28 +11679,28 @@ var __webpack_modules__ = {
                 }
             }
             assertMiddlewareMethod(method) {
-                (0, _src_DVkcFPAa_mjs__rspack_import_0.dt)("server", method);
+                (0, _src_Bhyim4Xz_mjs__rspack_import_0.dt)("server", method);
             }
             assertRequestHandlerCapability(method) {
                 switch(method){
                     case "completion/complete":
-                        if (!this._capabilities.completions) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support completions (required for ${method})`);
+                        if (!this._capabilities.completions) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support completions (required for ${method})`);
                         break;
                     case "logging/setLevel":
-                        if (!this._capabilities.logging) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support logging (required for ${method})`);
+                        if (!this._capabilities.logging) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support logging (required for ${method})`);
                         break;
                     case "prompts/get":
                     case "prompts/list":
-                        if (!this._capabilities.prompts) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support prompts (required for ${method})`);
+                        if (!this._capabilities.prompts) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support prompts (required for ${method})`);
                         break;
                     case "resources/list":
                     case "resources/templates/list":
                     case "resources/read":
-                        if (!this._capabilities.resources) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support resources (required for ${method})`);
+                        if (!this._capabilities.resources) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support resources (required for ${method})`);
                         break;
                     case "tools/call":
                     case "tools/list":
-                        if (!this._capabilities.tools) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support tools (required for ${method})`);
+                        if (!this._capabilities.tools) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, `Server does not support tools (required for ${method})`);
                         break;
                     case "ping":
                     case "initialize":
@@ -11915,13 +11711,13 @@ var __webpack_modules__ = {
                 const requestedVersion = request.params.protocolVersion;
                 this._clientCapabilities = request.params.capabilities;
                 this._clientVersion = request.params.clientInfo;
-                const legacyVersions = (0, _src_DVkcFPAa_mjs__rspack_import_0.It)(this._supportedProtocolVersions);
-                const protocolVersion = legacyVersions.includes(requestedVersion) ? requestedVersion : legacyVersions[0] ?? _src_DVkcFPAa_mjs__rspack_import_2.pr;
+                const legacyVersions = (0, _src_Bhyim4Xz_mjs__rspack_import_0.It)(this._supportedProtocolVersions);
+                const protocolVersion = legacyVersions.includes(requestedVersion) ? requestedVersion : legacyVersions[0] ?? _src_Bhyim4Xz_mjs__rspack_import_3.pr;
                 this._negotiatedProtocolVersion = protocolVersion;
                 this.transport?.setProtocolVersion?.(protocolVersion);
                 return {
                     protocolVersion,
-                    capabilities: this.getCapabilities(),
+                    capabilities: (0, _modernOnlyExtensions_Cyp7Rv2W_mjs__rspack_import_2.t)(this, this.getCapabilities()),
                     serverInfo: this._serverInfo,
                     ...this._instructions && {
                         instructions: this._instructions
@@ -11930,7 +11726,7 @@ var __webpack_modules__ = {
             }
             _ondiscover() {
                 return {
-                    supportedVersions: (0, _src_DVkcFPAa_mjs__rspack_import_0.Lt)(this._supportedProtocolVersions),
+                    supportedVersions: (0, _src_Bhyim4Xz_mjs__rspack_import_0.Lt)(this._supportedProtocolVersions),
                     capabilities: discoverAdvertisedCapabilities(this.getCapabilities()),
                     ...this._instructions && {
                         instructions: this._instructions
@@ -11963,7 +11759,7 @@ var __webpack_modules__ = {
             }
             async createMessage(params, options) {
                 this._assertPushApiInServedEra("sampling/createMessage");
-                if ((params.tools || params.toolChoice) && !this._clientCapabilities?.sampling?.tools) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, "Client does not support sampling tools capability.");
+                if ((params.tools || params.toolChoice) && !this._clientCapabilities?.sampling?.tools) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, "Client does not support sampling tools capability.");
                 if (params.messages.length > 0) {
                     const lastMessage = params.messages.at(-1);
                     const lastContent = Array.isArray(lastMessage.content) ? lastMessage.content : [
@@ -11976,15 +11772,15 @@ var __webpack_modules__ = {
                     ] : [];
                     const hasPreviousToolUse = previousContent.some((c)=>c.type === "tool_use");
                     if (hasToolResults) {
-                        if (lastContent.some((c)=>c.type !== "tool_result")) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, "The last message must contain only tool_result content if any is present");
-                        if (!hasPreviousToolUse) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, "tool_result blocks are not matching any tool_use from the previous message");
+                        if (lastContent.some((c)=>c.type !== "tool_result")) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, "The last message must contain only tool_result content if any is present");
+                        if (!hasPreviousToolUse) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, "tool_result blocks are not matching any tool_use from the previous message");
                     }
                     if (hasPreviousToolUse) {
                         const toolUseIds = new Set(previousContent.filter((c)=>c.type === "tool_use").map((c)=>c.id));
                         const toolResultIds = new Set(lastContent.filter((c)=>c.type === "tool_result").map((c)=>c.toolUseId));
                         if (toolUseIds.size !== toolResultIds.size || ![
                             ...toolUseIds
-                        ].every((id)=>toolResultIds.has(id))) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, "ids of tool_result blocks and tool_use blocks from previous message do not match");
+                        ].every((id)=>toolResultIds.has(id))) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, "ids of tool_result blocks and tool_use blocks from previous message do not match");
                     }
                 }
                 const hasTools = Boolean(params.tools || params.toolChoice);
@@ -11993,17 +11789,17 @@ var __webpack_modules__ = {
                     params
                 }, options);
                 const outcome = this._wireCodec().samplingResultVariant(hasTools, wide);
-                if (!outcome.ok) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.InvalidResult, `Invalid sampling/createMessage result: ${outcome.reason === "invalid" ? outcome.message : outcome.reason}`);
+                if (!outcome.ok) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.InvalidResult, `Invalid sampling/createMessage result: ${outcome.reason === "invalid" ? outcome.message : outcome.reason}`);
                 return outcome.value;
             }
             async elicitInput(params, options) {
                 this._assertPushApiInServedEra("elicitation/create");
                 switch(params.mode ?? "form"){
                     case "url":
-                        if (!this._clientCapabilities?.elicitation?.url) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, "Client does not support url elicitation.");
+                        if (!this._clientCapabilities?.elicitation?.url) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, "Client does not support url elicitation.");
                         break;
                     case "form":
-                        if (!this._clientCapabilities?.elicitation?.form) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, "Client does not support form elicitation.");
+                        if (!this._clientCapabilities?.elicitation?.form) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, "Client does not support form elicitation.");
                         break;
                 }
                 return this._sendElicitationLeg(params, options);
@@ -12032,17 +11828,17 @@ var __webpack_modules__ = {
                             }, options);
                             if (validateAcceptedContent && result.action === "accept" && result.content && formParams.requestedSchema) try {
                                 const validationResult = this._jsonSchemaValidator.getValidator(formParams.requestedSchema)(result.content);
-                                if (!validationResult.valid) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Elicitation response content does not match requested schema: ${validationResult.errorMessage}`);
+                                if (!validationResult.valid) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Elicitation response content does not match requested schema: ${validationResult.errorMessage}`);
                             } catch (error) {
-                                if (error instanceof _src_DVkcFPAa_mjs__rspack_import_0.Tt) throw error;
-                                throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InternalError, `Error validating elicitation response: ${error instanceof Error ? error.message : String(error)}`);
+                                if (error instanceof _src_Bhyim4Xz_mjs__rspack_import_0.Tt) throw error;
+                                throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InternalError, `Error validating elicitation response: ${error instanceof Error ? error.message : String(error)}`);
                             }
                             return result;
                         }
                 }
             }
             createElicitationCompletionNotifier(elicitationId, options) {
-                if (!this._clientCapabilities?.elicitation?.url) throw new _src_DVkcFPAa_mjs__rspack_import_0.cn(_src_DVkcFPAa_mjs__rspack_import_0.ln.CapabilityNotSupported, "Client does not support URL elicitation (required for notifications/elicitation/complete)");
+                if (!this._clientCapabilities?.elicitation?.url) throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.CapabilityNotSupported, "Client does not support URL elicitation (required for notifications/elicitation/complete)");
                 return ()=>this.notification({
                         method: "notifications/elicitation/complete",
                         params: {
@@ -12130,7 +11926,7 @@ var __webpack_modules__ = {
                 if (Object.hasOwn(this._toolInputSchemaJson, name)) return this._toolInputSchemaJson[name];
                 if (tool.inputSchema === void 0) return EMPTY_OBJECT_JSON_SCHEMA;
                 try {
-                    const json = (0, _src_DVkcFPAa_mjs__rspack_import_0.R)(tool.inputSchema, "input", (0, _src_DVkcFPAa_mjs__rspack_import_0._)(this));
+                    const json = (0, _src_Bhyim4Xz_mjs__rspack_import_0.R)(tool.inputSchema, "input", (0, _src_Bhyim4Xz_mjs__rspack_import_0._)(this));
                     this._toolInputSchemaJson[name] = json;
                     return json;
                 } catch  {
@@ -12138,7 +11934,7 @@ var __webpack_modules__ = {
                 }
             }
             constructor(serverInfo, options){
-                (0, _src_DVkcFPAa_mjs__rspack_import_0.v)(this, options?.logger);
+                (0, _src_Bhyim4Xz_mjs__rspack_import_0.v)(this, options?.logger);
                 this.server = new Server(serverInfo, options);
                 this._maxToolInputElements = resolveMaxToolInputElements(options?.maxToolInputElements);
                 if (options?.capabilities?.tools) this.setToolRequestHandlers();
@@ -12173,7 +11969,7 @@ var __webpack_modules__ = {
                             } catch  {
                                 return;
                             }
-                            const resource = this._registeredResources[uri.toString()];
+                            const resource = this.findStaticResource(uri);
                             if (resource !== void 0) return resource.enabled ? resource.scopeChallenge?.(context) : void 0;
                             for (const template of Object.values(this._registeredResourceTemplates))if (template.resourceTemplate.uriTemplate.match(uri.toString())) return template.enabled ? template.scopeChallenge?.(context) : void 0;
                             return;
@@ -12206,29 +12002,31 @@ var __webpack_modules__ = {
                                 name,
                                 title: tool.title,
                                 description: tool.description,
-                                inputSchema: tool.inputSchema ? convertListedInputSchema(name, tool.inputSchema, (0, _src_DVkcFPAa_mjs__rspack_import_0._)(this)) : EMPTY_OBJECT_JSON_SCHEMA,
+                                inputSchema: tool.inputSchema ? convertListedInputSchema(name, tool.inputSchema, (0, _src_Bhyim4Xz_mjs__rspack_import_0._)(this)) : EMPTY_OBJECT_JSON_SCHEMA,
                                 annotations: tool.annotations,
                                 icons: tool.icons,
                                 execution: tool.execution,
                                 _meta: tool._meta
                             };
-                            if (tool.outputSchema) toolDefinition.outputSchema = (0, _src_DVkcFPAa_mjs__rspack_import_0.R)(tool.outputSchema, "output", (0, _src_DVkcFPAa_mjs__rspack_import_0._)(this));
+                            if (tool.outputSchema) toolDefinition.outputSchema = (0, _src_Bhyim4Xz_mjs__rspack_import_0.R)(tool.outputSchema, "output", (0, _src_Bhyim4Xz_mjs__rspack_import_0._)(this));
                             return toolDefinition;
                         })
                     }));
                 this.server.setRequestHandler("tools/call", async (request, ctx)=>{
                     const tool = this._registeredTools[request.params.name];
-                    if (!tool) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Tool ${request.params.name} not found`);
-                    if (!tool.enabled) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Tool ${request.params.name} disabled`);
+                    if (!tool) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Tool ${request.params.name} not found`);
+                    if (!tool.enabled) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Tool ${request.params.name} disabled`);
                     try {
                         const args = await this.validateToolInput(tool, request.params.arguments, request.params.name);
                         const result = await this.executeToolHandler(tool, args, ctx);
                         await this.validateToolOutput(tool, result, request.params.name);
-                        if ((0, _src_DVkcFPAa_mjs__rspack_import_0.et)(result)) return result;
+                        if ((0, _src_Bhyim4Xz_mjs__rspack_import_0.et)(result)) return result;
                         const completed = withStructuredContentText(result);
                         return this.server.projectCallToolResult(completed, tool.outputSchemaJson);
                     } catch (error) {
-                        if (error instanceof _src_DVkcFPAa_mjs__rspack_import_0.Tt && error.code === _src_DVkcFPAa_mjs__rspack_import_0.kt.UrlElicitationRequired) throw error;
+                        if (error instanceof _src_Bhyim4Xz_mjs__rspack_import_0.Tt && error.code === _src_Bhyim4Xz_mjs__rspack_import_0.kt.UrlElicitationRequired) throw error;
+                        const version = this.server.getNegotiatedProtocolVersion();
+                        if (error instanceof _src_Bhyim4Xz_mjs__rspack_import_0.Tt && error.code === _src_Bhyim4Xz_mjs__rspack_import_0.kt.MissingRequiredClientCapability && version !== void 0 && (0, _src_Bhyim4Xz_mjs__rspack_import_0.Ft)(version)) throw error;
                         return this.createToolError(error instanceof Error ? error.message : String(error));
                     }
                 });
@@ -12246,19 +12044,21 @@ var __webpack_modules__ = {
                 };
             }
             async validateToolInput(tool, args, toolName) {
-                if (this._maxToolInputElements !== void 0 && toolInputElementCount(args, this._maxToolInputElements) > this._maxToolInputElements) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Invalid arguments for tool ${toolName}: arguments contain more than the maximum of ${this._maxToolInputElements} elements`);
+                if (this._maxToolInputElements !== void 0 && toolInputElementCount(args, this._maxToolInputElements) > this._maxToolInputElements) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Invalid arguments for tool ${toolName}: arguments contain more than the maximum of ${this._maxToolInputElements} elements`);
                 if (!tool.inputSchema) return;
-                const parseResult = await (0, _src_DVkcFPAa_mjs__rspack_import_0.z)(tool.inputSchema, args ?? {});
-                if (!parseResult.success) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Input validation error: Invalid arguments for tool ${toolName}: ${parseResult.error}`);
+                const parseResult = await (0, _src_Bhyim4Xz_mjs__rspack_import_0.z)(tool.inputSchema, args ?? {});
+                if (!parseResult.success) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Input validation error: Invalid arguments for tool ${toolName}: ${parseResult.error}`);
                 return parseResult.data;
             }
             async validateToolOutput(tool, result, toolName) {
                 if (!tool.outputSchema) return;
-                if ((0, _src_DVkcFPAa_mjs__rspack_import_0.et)(result)) return;
+                if ((0, _src_Bhyim4Xz_mjs__rspack_import_0.et)(result)) return;
+                const resultType = result.resultType;
+                if (resultType !== void 0 && resultType !== "complete") return;
                 if (result.isError) return;
-                if (result.structuredContent === void 0) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Output validation error: Tool ${toolName} has an output schema but no structured content was provided`);
-                const parseResult = await (0, _src_DVkcFPAa_mjs__rspack_import_0.z)(tool.outputSchema, result.structuredContent);
-                if (!parseResult.success) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Output validation error: Invalid structured content for tool ${toolName}: ${parseResult.error}`);
+                if (result.structuredContent === void 0) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Output validation error: Tool ${toolName} has an output schema but no structured content was provided`);
+                const parseResult = await (0, _src_Bhyim4Xz_mjs__rspack_import_0.z)(tool.outputSchema, result.structuredContent);
+                if (!parseResult.success) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Output validation error: Invalid structured content for tool ${toolName}: ${parseResult.error}`);
             }
             async executeToolHandler(tool, args, ctx) {
                 return tool.executor(args, ctx);
@@ -12273,21 +12073,21 @@ var __webpack_modules__ = {
                 this.server.setRequestHandler("completion/complete", async (request)=>{
                     switch(request.params.ref.type){
                         case "ref/prompt":
-                            (0, _src_DVkcFPAa_mjs__rspack_import_0.Y)(request);
+                            (0, _src_Bhyim4Xz_mjs__rspack_import_0.Y)(request);
                             return this.handlePromptCompletion(request, request.params.ref);
                         case "ref/resource":
-                            (0, _src_DVkcFPAa_mjs__rspack_import_0.X)(request);
+                            (0, _src_Bhyim4Xz_mjs__rspack_import_0.X)(request);
                             return this.handleResourceCompletion(request, request.params.ref);
                         default:
-                            throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Invalid completion reference: ${request.params.ref}`);
+                            throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Invalid completion reference: ${request.params.ref}`);
                     }
                 });
                 this._completionHandlerInitialized = true;
             }
             async handlePromptCompletion(request, ref) {
                 const prompt = this._registeredPrompts[ref.name];
-                if (!prompt) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Prompt ${ref.name} not found`);
-                if (!prompt.enabled) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Prompt ${ref.name} disabled`);
+                if (!prompt) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Prompt ${ref.name} not found`);
+                if (!prompt.enabled) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Prompt ${ref.name} disabled`);
                 if (!prompt.argsSchema) return EMPTY_COMPLETION_RESULT;
                 const field = unwrapOptionalSchema(getSchemaShape(prompt.argsSchema)?.[request.params.argument.name]);
                 if (!isCompletable(field)) return EMPTY_COMPLETION_RESULT;
@@ -12299,11 +12099,20 @@ var __webpack_modules__ = {
                 const template = Object.values(this._registeredResourceTemplates).find((t)=>t.resourceTemplate.uriTemplate.toString() === ref.uri);
                 if (!template) {
                     if (this._registeredResources[ref.uri]) return EMPTY_COMPLETION_RESULT;
-                    throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Resource template ${request.params.ref.uri} not found`);
+                    throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Resource template ${request.params.ref.uri} not found`);
                 }
                 const completer = template.resourceTemplate.completeCallback(request.params.argument.name);
                 if (!completer) return EMPTY_COMPLETION_RESULT;
                 return createCompletionResult(await completer(request.params.argument.value, request.params.context));
+            }
+            findStaticResource({ href }) {
+                return this._registeredResources[href] ?? Object.entries(this._registeredResources).find(([uri])=>{
+                    try {
+                        return new URL(uri).href === href;
+                    } catch  {
+                        return false;
+                    }
+                })?.[1];
             }
             _resourceHandlersInitialized = false;
             setResourceRequestHandlers() {
@@ -12352,24 +12161,24 @@ var __webpack_modules__ = {
                     try {
                         uri = new URL(request.params.uri);
                     } catch  {
-                        throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Resource URI ${request.params.uri} is invalid`, {
+                        throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Resource URI ${request.params.uri} is invalid`, {
                             uri: request.params.uri,
                             reason: "invalid_uri"
                         });
                     }
-                    const resource = this._registeredResources[uri.toString()];
+                    const resource = this.findStaticResource(uri);
                     if (resource) {
-                        if (!resource.enabled) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Resource ${uri} disabled`);
-                        return (0, _src_DVkcFPAa_mjs__rspack_import_0.jt)(await resource.readCallback(uri, ctx), resource.cacheHint);
+                        if (!resource.enabled) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Resource ${uri} disabled`);
+                        return (0, _src_Bhyim4Xz_mjs__rspack_import_0.jt)(await resource.readCallback(uri, ctx), resource.cacheHint);
                     }
                     for (const template of Object.values(this._registeredResourceTemplates)){
                         const variables = template.resourceTemplate.uriTemplate.match(uri.toString());
                         if (variables) {
-                            if (!template.enabled) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Resource template ${template.resourceTemplate.uriTemplate} disabled`);
-                            return (0, _src_DVkcFPAa_mjs__rspack_import_0.jt)(await template.readCallback(uri, variables, ctx), template.cacheHint);
+                            if (!template.enabled) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Resource template ${template.resourceTemplate.uriTemplate} disabled`);
+                            return (0, _src_Bhyim4Xz_mjs__rspack_import_0.jt)(await template.readCallback(uri, variables, ctx), template.cacheHint);
                         }
                     }
-                    throw new _src_DVkcFPAa_mjs__rspack_import_0.Et(request.params.uri);
+                    throw new _src_Bhyim4Xz_mjs__rspack_import_0.Et(request.params.uri);
                 });
                 this._resourceHandlersInitialized = true;
             }
@@ -12389,7 +12198,7 @@ var __webpack_modules__ = {
                                 name,
                                 title: prompt.title,
                                 description: prompt.description,
-                                arguments: prompt.argsSchema ? (0, _src_DVkcFPAa_mjs__rspack_import_0.L)(prompt.argsSchema, (0, _src_DVkcFPAa_mjs__rspack_import_0._)(this)) : void 0,
+                                arguments: prompt.argsSchema ? (0, _src_Bhyim4Xz_mjs__rspack_import_0.L)(prompt.argsSchema, (0, _src_Bhyim4Xz_mjs__rspack_import_0._)(this)) : void 0,
                                 icons: prompt.icons,
                                 _meta: prompt._meta
                             };
@@ -12397,8 +12206,8 @@ var __webpack_modules__ = {
                     }));
                 this.server.setRequestHandler("prompts/get", async (request, ctx)=>{
                     const prompt = this._registeredPrompts[request.params.name];
-                    if (!prompt) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Prompt ${request.params.name} not found`);
-                    if (!prompt.enabled) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Prompt ${request.params.name} disabled`);
+                    if (!prompt) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Prompt ${request.params.name} not found`);
+                    if (!prompt.enabled) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Prompt ${request.params.name} disabled`);
                     return prompt.handler(request.params.arguments, ctx);
                 });
                 this._promptHandlersInitialized = true;
@@ -12406,7 +12215,7 @@ var __webpack_modules__ = {
             registerResource(name, uriOrTemplate, config, readCallback) {
                 const { cacheHint, scopeChallenge, ...resourceMetadata } = config;
                 const metadata = resourceMetadata;
-                if (cacheHint !== void 0) (0, _src_DVkcFPAa_mjs__rspack_import_0.At)(cacheHint, `resource ${name}`);
+                if (cacheHint !== void 0) (0, _src_Bhyim4Xz_mjs__rspack_import_0.At)(cacheHint, `resource ${name}`);
                 if (typeof uriOrTemplate === "string") {
                     if (this._registeredResources[uriOrTemplate]) throw new Error(`Resource ${uriOrTemplate} is already registered`);
                     const registeredResource = this._createRegisteredResource(name, config.title, uriOrTemplate, metadata, scopeChallenge, readCallback);
@@ -12563,10 +12372,10 @@ var __webpack_modules__ = {
                 return registeredPrompt;
             }
             _createRegisteredTool(name, title, description, inputSchema, outputSchema, annotations, icons, execution, scopeChallenge, _meta, handler) {
-                (0, _src_DVkcFPAa_mjs__rspack_import_0.s)(name, (0, _src_DVkcFPAa_mjs__rspack_import_0._)(this));
+                (0, _src_Bhyim4Xz_mjs__rspack_import_0.s)(name, (0, _src_Bhyim4Xz_mjs__rspack_import_0._)(this));
                 let currentHandler = handler;
                 let outputSchemaJson;
-                const logger = (0, _src_DVkcFPAa_mjs__rspack_import_0._)(this);
+                const logger = (0, _src_Bhyim4Xz_mjs__rspack_import_0._)(this);
                 const registeredTool = {
                     title,
                     description,
@@ -12597,7 +12406,7 @@ var __webpack_modules__ = {
                         }),
                     update: (updates)=>{
                         if (updates.name !== void 0 && updates.name !== name) {
-                            if (typeof updates.name === "string") (0, _src_DVkcFPAa_mjs__rspack_import_0.s)(updates.name, (0, _src_DVkcFPAa_mjs__rspack_import_0._)(this));
+                            if (typeof updates.name === "string") (0, _src_Bhyim4Xz_mjs__rspack_import_0.s)(updates.name, (0, _src_Bhyim4Xz_mjs__rspack_import_0._)(this));
                             delete this._registeredTools[name];
                             delete this._toolInputSchemaJson[name];
                             if (updates.name) {
@@ -12622,7 +12431,7 @@ var __webpack_modules__ = {
                         if (needsExecutorRegen) registeredTool.executor = createToolExecutor(registeredTool.inputSchema, currentHandler);
                         if (updates.outputSchema !== void 0) {
                             registeredTool.outputSchema = updates.outputSchema;
-                            registeredTool.outputSchemaJson = convertOutputSchemaJson(updates.outputSchema, (0, _src_DVkcFPAa_mjs__rspack_import_0._)(this));
+                            registeredTool.outputSchemaJson = convertOutputSchemaJson(updates.outputSchema, (0, _src_Bhyim4Xz_mjs__rspack_import_0._)(this));
                         }
                         if (updates.annotations !== void 0) registeredTool.annotations = updates.annotations;
                         if (updates.icons !== void 0) registeredTool.icons = updates.icons;
@@ -12640,12 +12449,12 @@ var __webpack_modules__ = {
             registerTool(name, config, cb) {
                 if (this._registeredTools[name]) throw new Error(`Tool ${name} is already registered`);
                 const { title, description, inputSchema, outputSchema, annotations, icons, scopeChallenge, _meta } = config;
-                return this._createRegisteredTool(name, title, description, (0, _src_DVkcFPAa_mjs__rspack_import_0.r)(inputSchema), (0, _src_DVkcFPAa_mjs__rspack_import_0.r)(outputSchema), annotations, icons, void 0, scopeChallenge, _meta, cb);
+                return this._createRegisteredTool(name, title, description, (0, _src_Bhyim4Xz_mjs__rspack_import_0.r)(inputSchema), (0, _src_Bhyim4Xz_mjs__rspack_import_0.r)(outputSchema), annotations, icons, void 0, scopeChallenge, _meta, cb);
             }
             registerPrompt(name, config, cb) {
                 if (this._registeredPrompts[name]) throw new Error(`Prompt ${name} is already registered`);
                 const { title, description, argsSchema, icons, scopeChallenge, _meta } = config;
-                const registeredPrompt = this._createRegisteredPrompt(name, title, description, (0, _src_DVkcFPAa_mjs__rspack_import_0.r)(argsSchema), cb, icons, scopeChallenge, _meta);
+                const registeredPrompt = this._createRegisteredPrompt(name, title, description, (0, _src_Bhyim4Xz_mjs__rspack_import_0.r)(argsSchema), cb, icons, scopeChallenge, _meta);
                 this.setPromptRequestHandlers();
                 this.sendPromptListChanged();
                 return registeredPrompt;
@@ -12683,7 +12492,7 @@ var __webpack_modules__ = {
             }
         };
         function withStructuredContentText(result) {
-            if (result.content !== void 0 || result.structuredContent === void 0 || _src_DVkcFPAa_mjs__rspack_import_0.Mt.some((key)=>key in result)) return result;
+            if (result.content !== void 0 || result.structuredContent === void 0 || _src_Bhyim4Xz_mjs__rspack_import_0.Mt.some((key)=>key in result)) return result;
             return {
                 ...result,
                 content: [
@@ -12707,15 +12516,15 @@ var __webpack_modules__ = {
             properties: {}
         };
         function convertListedInputSchema(name, inputSchema, logger) {
-            const json = (0, _src_DVkcFPAa_mjs__rspack_import_0.R)(inputSchema, "input", logger);
-            const scan = (0, _src_DVkcFPAa_mjs__rspack_import_0.q)(json);
+            const json = (0, _src_Bhyim4Xz_mjs__rspack_import_0.R)(inputSchema, "input", logger);
+            const scan = (0, _src_Bhyim4Xz_mjs__rspack_import_0.q)(json);
             if (!scan.valid) logger.warn?.(`[mcp-sdk] tool '${name}' carries an invalid x-mcp-header declaration and will be excluded by conforming Streamable HTTP clients: ${scan.reason}`);
             return json;
         }
         function convertOutputSchemaJson(outputSchema, logger) {
             if (outputSchema === void 0) return void 0;
             try {
-                return (0, _src_DVkcFPAa_mjs__rspack_import_0.R)(outputSchema, "output", logger);
+                return (0, _src_Bhyim4Xz_mjs__rspack_import_0.R)(outputSchema, "output", logger);
             } catch  {
                 return;
             }
@@ -12724,8 +12533,8 @@ var __webpack_modules__ = {
             if (argsSchema) {
                 const typedCallback = callback;
                 return async (args, ctx)=>{
-                    const parseResult = await (0, _src_DVkcFPAa_mjs__rspack_import_0.z)(argsSchema, args ?? {});
-                    if (!parseResult.success) throw new _src_DVkcFPAa_mjs__rspack_import_0.Tt(_src_DVkcFPAa_mjs__rspack_import_0.kt.InvalidParams, `Invalid arguments for prompt ${name}: ${parseResult.error}`);
+                    const parseResult = await (0, _src_Bhyim4Xz_mjs__rspack_import_0.z)(argsSchema, args ?? {});
+                    if (!parseResult.success) throw new _src_Bhyim4Xz_mjs__rspack_import_0.Tt(_src_Bhyim4Xz_mjs__rspack_import_0.kt.InvalidParams, `Invalid arguments for prompt ${name}: ${parseResult.error}`);
                     return typedCallback(parseResult.data, ctx);
                 };
             } else {
@@ -12765,22 +12574,308 @@ var __webpack_modules__ = {
             t: ()=>McpServer1
         });
     },
-    "./node_modules/@modelcontextprotocol/server/dist/src-DVkcFPAa.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
-        var _chunk_vYduTEsO_mjs__rspack_import_6 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/chunk-vYduTEsO.mjs");
-        var _dialects_CDpMbily_mjs__rspack_import_2 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/dialects-CDpMbily.mjs");
-        var _modelcontextprotocol_core_internal__rspack_import_3 = __webpack_require__("./node_modules/@modelcontextprotocol/server/node_modules/@modelcontextprotocol/core/dist/schemas-DscsoNZN.mjs");
-        var zod_v4__rspack_import_0 = __webpack_require__("./node_modules/zod/v4/classic/schemas.js");
-        var zod_v4__rspack_import_1 = __webpack_require__("./node_modules/zod/v4/classic/iso.js");
-        var zod_v4__rspack_import_4 = __webpack_require__("./node_modules/zod/v4/classic/parse.js");
-        var zod_v4__rspack_import_5 = __webpack_require__("./node_modules/zod/v4/core/json-schema-processors.js");
-        var _opentelemetry_api__rspack_import_7 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/trace-api.js");
-        var _opentelemetry_api__rspack_import_8 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/metrics-api.js");
-        var _opentelemetry_api__rspack_import_9 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/propagation-api.js");
-        var _opentelemetry_api__rspack_import_10 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/trace/status.js");
-        var _opentelemetry_api__rspack_import_11 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/context-api.js");
-        var _opentelemetry_api__rspack_import_12 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/trace/span_kind.js");
-        var _opentelemetry_api__rspack_import_13 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/propagation/TextMapPropagator.js");
-        var _opentelemetry_api__rspack_import_14 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/trace/spancontext-utils.js");
+    "./node_modules/@modelcontextprotocol/server/dist/modernOnlyExtensions-Cyp7Rv2W.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
+        var _src_Bhyim4Xz_mjs__rspack_import_0 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/src-Bhyim4Xz.mjs");
+        const DEFAULT_SSE_KEEP_ALIVE_MS = 15e3;
+        const MAX_TIMER_DELAY_MS = 2 ** 31 - 1;
+        function armSseKeepAlive(intervalMs, onTick) {
+            if (!Number.isFinite(intervalMs) || intervalMs < 1) return;
+            const timer = setInterval(onTick, Math.min(intervalMs, MAX_TIMER_DELAY_MS));
+            timer.unref?.();
+            return timer;
+        }
+        let readClassification;
+        let readFlow;
+        var PerRequestHTTPServerTransport = class {
+            static{
+                readClassification = (transport)=>transport._classification;
+                readFlow = (transport)=>({
+                        backlog: ()=>transport.backlog(),
+                        drained: ()=>transport.drained(),
+                        abort: ()=>transport.abortStream()
+                    });
+            }
+            onclose;
+            onerror;
+            onmessage;
+            _classification;
+            _responseMode;
+            _started = false;
+            _used = false;
+            _closed = false;
+            _terminalDelivered = false;
+            _dispatchWindowOpen = false;
+            _requestId;
+            _deferredResponse;
+            _sse;
+            _abortCleanup;
+            _keepAliveMs;
+            _drained;
+            constructor(options){
+                this._classification = options.classification;
+                this._responseMode = options.responseMode ?? "auto";
+                this._keepAliveMs = options.keepAliveMs ?? DEFAULT_SSE_KEEP_ALIVE_MS;
+            }
+            async start() {
+                if (this._started) throw new Error("PerRequestHTTPServerTransport is already started");
+                this._started = true;
+            }
+            async handleMessage(message, extra) {
+                if (this._used) throw new Error("PerRequestHTTPServerTransport serves exactly one exchange; construct a new transport per request");
+                if (!this._started || this.onmessage === void 0) throw new Error("PerRequestHTTPServerTransport is not connected: connect a server to this transport before handling a message");
+                if (this._closed) throw new Error("PerRequestHTTPServerTransport is closed");
+                this._used = true;
+                const signal = extra?.request?.signal;
+                if (signal?.aborted) {
+                    await this.close();
+                    throw new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.ConnectionClosed, "The request was aborted before it could be handled");
+                }
+                const messageExtra = {
+                    classification: this._classification,
+                    ...extra?.request !== void 0 && {
+                        request: extra.request
+                    },
+                    ...extra?.authInfo !== void 0 && {
+                        authInfo: extra.authInfo
+                    }
+                };
+                if ((0, _src_Bhyim4Xz_mjs__rspack_import_0.rt)(message)) {
+                    this._requestId = message.id;
+                    let resolve;
+                    let reject;
+                    const promise = new Promise((promiseResolve, promiseReject)=>{
+                        resolve = promiseResolve;
+                        reject = promiseReject;
+                    });
+                    this._deferredResponse = {
+                        promise,
+                        resolve,
+                        reject,
+                        settled: false
+                    };
+                    if (signal !== void 0) {
+                        const onAbort = ()=>void this.close();
+                        signal.addEventListener("abort", onAbort, {
+                            once: true
+                        });
+                        this._abortCleanup = ()=>signal.removeEventListener("abort", onAbort);
+                    }
+                    this._dispatchWindowOpen = true;
+                    try {
+                        this.onmessage(message, messageExtra);
+                    } finally{
+                        this._dispatchWindowOpen = false;
+                    }
+                    if (this._responseMode === "sse" && !this._closed && !this._deferredResponse.settled) this.upgradeToSse();
+                    return promise;
+                }
+                this.onmessage(message, messageExtra);
+                return new Response(null, {
+                    status: 202
+                });
+            }
+            async send(message, options) {
+                if (this._closed) return;
+                const isResponse = (0, _src_Bhyim4Xz_mjs__rspack_import_0.at)(message) || (0, _src_Bhyim4Xz_mjs__rspack_import_0.tt)(message);
+                const relatedId = isResponse ? message.id : options?.relatedRequestId;
+                if (this._requestId === void 0 || relatedId === void 0 || relatedId !== this._requestId) {
+                    if (isResponse) this.onerror?.(new Error(`Received a response for an unknown request id: ${String(message.id)}`));
+                    return;
+                }
+                if (isResponse) {
+                    if (this._terminalDelivered) return;
+                    this._terminalDelivered = true;
+                    const errorCode = (0, _src_Bhyim4Xz_mjs__rspack_import_0.tt)(message) ? message.error.code : void 0;
+                    const ladderStatus = errorCode !== void 0 && (this._dispatchWindowOpen || errorCode === _src_Bhyim4Xz_mjs__rspack_import_0.kt.MissingRequiredClientCapability || (0, _src_Bhyim4Xz_mjs__rspack_import_0.x)(message)) ? _src_Bhyim4Xz_mjs__rspack_import_0.V[errorCode] : void 0;
+                    if (ladderStatus !== void 0 && this._sse === void 0) {
+                        this.settleResponse(Response.json(message, {
+                            status: ladderStatus,
+                            headers: {
+                                "Content-Type": "application/json"
+                            }
+                        }));
+                        queueMicrotask(()=>void this.close());
+                        return;
+                    }
+                    if (this._sse !== void 0 || this._responseMode === "sse") {
+                        if (this._sse === void 0) this.upgradeToSse();
+                        this.writeMessageFrame(message);
+                        this.finalizeStream();
+                        return;
+                    }
+                    this.settleResponse(Response.json(message, {
+                        status: 200,
+                        headers: {
+                            "Content-Type": "application/json"
+                        }
+                    }));
+                    queueMicrotask(()=>void this.close());
+                    return;
+                }
+                if (this._responseMode === "json") return;
+                if (this._sse === void 0) this.upgradeToSse();
+                this.writeMessageFrame(message);
+            }
+            writeCommentFrame(comment) {
+                if (this._closed || this._sse === void 0 || this._sse.closed) return;
+                const frame = comment.split("\n").map((line)=>`: ${line}`).join("\n");
+                this.writeFrame(`${frame}\n\n`);
+            }
+            async close() {
+                if (this._closed) return;
+                this._closed = true;
+                this._abortCleanup?.();
+                this._abortCleanup = void 0;
+                if (this._sse?.keepAliveTimer !== void 0) clearInterval(this._sse.keepAliveTimer);
+                if (this._sse !== void 0 && !this._sse.closed) {
+                    this._sse.closed = true;
+                    try {
+                        this._sse.controller.close();
+                    } catch  {}
+                }
+                this.releaseDrained();
+                if (this._deferredResponse !== void 0 && !this._deferredResponse.settled) {
+                    this._deferredResponse.settled = true;
+                    this._deferredResponse.reject(new _src_Bhyim4Xz_mjs__rspack_import_0.cn(_src_Bhyim4Xz_mjs__rspack_import_0.ln.ConnectionClosed, "Connection closed before a response was produced"));
+                }
+                this.onclose?.();
+            }
+            settleResponse(response) {
+                if (this._deferredResponse === void 0 || this._deferredResponse.settled) return;
+                this._deferredResponse.settled = true;
+                this._deferredResponse.resolve(response);
+            }
+            upgradeToSse() {
+                let controller;
+                const readable = new ReadableStream({
+                    start: (streamController)=>{
+                        controller = streamController;
+                    },
+                    pull: ()=>this.releaseDrained(),
+                    cancel: ()=>{
+                        this.close();
+                    }
+                }, {
+                    highWaterMark: 0,
+                    size: (chunk)=>chunk?.byteLength ?? 0
+                });
+                this._sse = {
+                    controller,
+                    encoder: new TextEncoder(),
+                    closed: false
+                };
+                this._sse.keepAliveTimer = armSseKeepAlive(this._keepAliveMs, ()=>this.writeCommentFrame("keepalive"));
+                this.settleResponse(new Response(readable, {
+                    status: 200,
+                    headers: {
+                        "Content-Type": "text/event-stream",
+                        "Cache-Control": "no-cache, no-transform",
+                        Connection: "keep-alive",
+                        "X-Accel-Buffering": "no"
+                    }
+                }));
+            }
+            finalizeStream() {
+                if (this._sse?.keepAliveTimer !== void 0) clearInterval(this._sse.keepAliveTimer);
+                if (this._sse !== void 0 && !this._sse.closed) {
+                    this._sse.closed = true;
+                    try {
+                        this._sse.controller.close();
+                    } catch  {}
+                }
+                this.releaseDrained();
+                queueMicrotask(()=>void this.close());
+            }
+            backlog() {
+                const sse = this._sse;
+                const desiredSize = sse === void 0 || sse.closed ? null : sse.controller.desiredSize;
+                return desiredSize === null ? 0 : Math.max(0, -desiredSize);
+            }
+            drained() {
+                if (this.backlog() === 0) return Promise.resolve();
+                if (this._drained === void 0) {
+                    let resolve;
+                    this._drained = {
+                        promise: new Promise((settle)=>resolve = settle),
+                        resolve
+                    };
+                }
+                return this._drained.promise;
+            }
+            releaseDrained() {
+                const drained = this._drained;
+                this._drained = void 0;
+                drained?.resolve();
+            }
+            abortStream() {
+                const sse = this._sse;
+                if (sse !== void 0 && !sse.closed) {
+                    sse.closed = true;
+                    if (sse.keepAliveTimer !== void 0) clearInterval(sse.keepAliveTimer);
+                    try {
+                        sse.controller.error(new Error("The client stopped reading the response stream"));
+                    } catch  {}
+                }
+                this.close();
+            }
+            writeMessageFrame(message) {
+                this.writeFrame(`event: message\ndata: ${JSON.stringify(message)}\n\n`);
+            }
+            writeFrame(frame) {
+                if (this._sse === void 0 || this._sse.closed) return;
+                try {
+                    this._sse.controller.enqueue(this._sse.encoder.encode(frame));
+                } catch (error) {
+                    this.onerror?.(new Error(`Failed to write to the response stream: ${error}`, {
+                        cause: error
+                    }));
+                }
+            }
+        };
+        function perRequestClassificationOf(transport) {
+            return transport instanceof PerRequestHTTPServerTransport ? readClassification(transport) : void 0;
+        }
+        function perRequestFlowOf(transport) {
+            return transport instanceof PerRequestHTTPServerTransport ? readFlow(transport) : void 0;
+        }
+        const modernOnly = new WeakMap();
+        function markModernOnlyExtension(server, id) {
+            const ids = modernOnly.get(server) ?? new Set();
+            ids.add(id);
+            modernOnly.set(server, ids);
+        }
+        function legacyAdvertisedCapabilities(server, capabilities) {
+            const ids = modernOnly.get(server);
+            if (ids === void 0 || capabilities.extensions === void 0) return capabilities;
+            const { extensions, ...rest } = capabilities;
+            const kept = Object.fromEntries(Object.entries(extensions).filter(([id])=>!ids.has(id)));
+            return Object.keys(kept).length === 0 ? rest : {
+                ...rest,
+                extensions: kept
+            };
+        }
+        __webpack_require__.d(__webpack_exports__, {
+            i: ()=>perRequestClassificationOf,
+            t: ()=>legacyAdvertisedCapabilities
+        });
+    },
+    "./node_modules/@modelcontextprotocol/server/dist/src-Bhyim4Xz.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
+        var _chunk_DW13PfO2_mjs__rspack_import_7 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/chunk-DW13PfO2.mjs");
+        var _dialects_DUu5i6nd_mjs__rspack_import_3 = __webpack_require__("./node_modules/@modelcontextprotocol/server/dist/dialects-DUu5i6nd.mjs");
+        var _modelcontextprotocol_core_internal__rspack_import_4 = __webpack_require__("./node_modules/@modelcontextprotocol/server/node_modules/@modelcontextprotocol/core/dist/schemas-BYQFHtSy.mjs");
+        var zod_v4__rspack_import_0 = __webpack_require__("./node_modules/zod/v4/core/util.js");
+        var zod_v4__rspack_import_1 = __webpack_require__("./node_modules/zod/v4/classic/schemas.js");
+        var zod_v4__rspack_import_2 = __webpack_require__("./node_modules/zod/v4/classic/iso.js");
+        var zod_v4__rspack_import_5 = __webpack_require__("./node_modules/zod/v4/classic/parse.js");
+        var zod_v4__rspack_import_6 = __webpack_require__("./node_modules/zod/v4/core/json-schema-processors.js");
+        var _opentelemetry_api__rspack_import_8 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/trace-api.js");
+        var _opentelemetry_api__rspack_import_9 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/metrics-api.js");
+        var _opentelemetry_api__rspack_import_10 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/propagation-api.js");
+        var _opentelemetry_api__rspack_import_11 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/trace/status.js");
+        var _opentelemetry_api__rspack_import_12 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/context-api.js");
+        var _opentelemetry_api__rspack_import_13 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/trace/span_kind.js");
+        var _opentelemetry_api__rspack_import_14 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/propagation/TextMapPropagator.js");
+        var _opentelemetry_api__rspack_import_15 = __webpack_require__("./node_modules/@opentelemetry/api/build/esm/trace/spancontext-utils.js");
         const BRANDS = Symbol.for("mcp.sdk.errorBrands");
         function stampErrorBrands(instance, ctor) {
             const brands = new Set();
@@ -13008,6 +13103,52 @@ var __webpack_modules__ = {
         function modernProtocolVersions(versions) {
             return versions.filter((version)=>isModernProtocolVersion(version));
         }
+        const MAX_ISSUES = 10;
+        function limitIssues(schema) {
+            let count = 0;
+            let limited;
+            function build$2() {
+                const def = schema._zod.def;
+                const item = def.type === "array" ? def.element : def.valueType;
+                const counted = zod_v4__rspack_import_0.o8(item);
+                counted._zod.run = (payload, ctx)=>{
+                    if (count >= MAX_ISSUES) return payload;
+                    const result = item._zod.run(payload, ctx);
+                    count += result.issues.length;
+                    return result;
+                };
+                return zod_v4__rspack_import_0.o8(schema, {
+                    ...def,
+                    [def.type === "array" ? "element" : "valueType"]: counted
+                });
+            }
+            schema._zod.run = (payload, ctx)=>{
+                const outer = count;
+                count = 0;
+                try {
+                    const result = (limited ??= build$2())._zod.run(payload, ctx);
+                    if (count >= MAX_ISSUES) {
+                        if (result.issues.length === 0) result.issues.push({
+                            code: "custom",
+                            input: payload.value
+                        });
+                        for (const issue of result.issues)Object.assign(issue, {
+                            continue: false
+                        });
+                    }
+                    return result;
+                } finally{
+                    count = outer;
+                }
+            };
+            return schema;
+        }
+        function arrayOf(item) {
+            return limitIssues(zod_v4__rspack_import_1.YOg(item));
+        }
+        function recordOf(value) {
+            return limitIssues(zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), value));
+        }
         const TOOL_RESULT_FOREIGN_FAMILY_KEYS = [
             "task",
             "inputRequests",
@@ -13021,184 +13162,191 @@ var __webpack_modules__ = {
             };
         }
         function build$1() {
-            const JSONValueSchema$1 = zod_v4__rspack_import_0.RZV(()=>zod_v4__rspack_import_0.KCZ([
-                    zod_v4__rspack_import_0.YjP(),
-                    zod_v4__rspack_import_0.aig(),
-                    zod_v4__rspack_import_0.zMY(),
-                    zod_v4__rspack_import_0.chJ(),
-                    zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONValueSchema$1),
-                    zod_v4__rspack_import_0.YOg(JSONValueSchema$1)
-                ]));
-            const JSONObjectSchema$1 = zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONValueSchema$1);
-            const ProgressTokenSchema$1 = zod_v4__rspack_import_0.KCZ([
-                zod_v4__rspack_import_0.YjP(),
-                zod_v4__rspack_import_0.aig().int()
+            const JSONNumberSchema = zod_v4__rspack_import_1.bzn().refine((value)=>typeof value === "number" && !Number.isNaN(value)).meta({
+                type: "number"
+            });
+            const JSONValueSchema$1 = zod_v4__rspack_import_1.RZV(()=>zod_v4__rspack_import_1.KCZ([
+                    zod_v4__rspack_import_1.YjP(),
+                    JSONNumberSchema,
+                    zod_v4__rspack_import_1.zMY(),
+                    zod_v4__rspack_import_1.chJ(),
+                    zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), JSONValueSchema$1),
+                    zod_v4__rspack_import_1.YOg(JSONValueSchema$1)
+                ]).check((ctx)=>{
+                    for (const issue of ctx.issues)Object.assign(issue, {
+                        continue: false
+                    });
+                }));
+            const JSONObjectSchema$1 = zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), JSONValueSchema$1);
+            const ProgressTokenSchema$1 = zod_v4__rspack_import_1.KCZ([
+                zod_v4__rspack_import_1.YjP(),
+                zod_v4__rspack_import_1.aig().int()
             ]);
-            const CursorSchema$1 = zod_v4__rspack_import_0.YjP();
-            const TaskMetadataSchema$1 = zod_v4__rspack_import_0.Ikc({
-                ttl: zod_v4__rspack_import_0.aig().optional()
+            const CursorSchema$1 = zod_v4__rspack_import_1.YjP();
+            const TaskMetadataSchema$1 = zod_v4__rspack_import_1.Ikc({
+                ttl: zod_v4__rspack_import_1.aig().optional()
             });
-            const RelatedTaskMetadataSchema$1 = zod_v4__rspack_import_0.Ikc({
-                taskId: zod_v4__rspack_import_0.YjP()
+            const RelatedTaskMetadataSchema$1 = zod_v4__rspack_import_1.Ikc({
+                taskId: zod_v4__rspack_import_1.YjP()
             });
-            const RequestMetaSchema$1 = zod_v4__rspack_import_0._H3({
+            const RequestMetaSchema$1 = zod_v4__rspack_import_1._H3({
                 progressToken: ProgressTokenSchema$1.optional(),
                 "io.modelcontextprotocol/related-task": RelatedTaskMetadataSchema$1.optional()
             });
-            const BaseRequestParamsSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const BaseRequestParamsSchema$1 = zod_v4__rspack_import_1.Ikc({
                 _meta: RequestMetaSchema$1.optional()
             });
             const TaskAugmentedRequestParamsSchema$1 = BaseRequestParamsSchema$1.extend({
                 task: TaskMetadataSchema$1.optional()
             });
-            const RequestSchema$1 = zod_v4__rspack_import_0.Ikc({
-                method: zod_v4__rspack_import_0.YjP(),
+            const RequestSchema$1 = zod_v4__rspack_import_1.Ikc({
+                method: zod_v4__rspack_import_1.YjP(),
                 params: BaseRequestParamsSchema$1.loose().optional()
             });
-            const NotificationsParamsSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const NotificationsParamsSchema$1 = zod_v4__rspack_import_1.Ikc({
                 _meta: RequestMetaSchema$1.optional()
             });
-            const NotificationSchema$1 = zod_v4__rspack_import_0.Ikc({
-                method: zod_v4__rspack_import_0.YjP(),
+            const NotificationSchema$1 = zod_v4__rspack_import_1.Ikc({
+                method: zod_v4__rspack_import_1.YjP(),
                 params: NotificationsParamsSchema$1.loose().optional()
             });
-            const ResultSchema$1 = zod_v4__rspack_import_0._H3({
+            const ResultSchema$1 = zod_v4__rspack_import_1._H3({
                 _meta: RequestMetaSchema$1.optional()
             });
-            const RequestIdSchema$1 = zod_v4__rspack_import_0.KCZ([
-                zod_v4__rspack_import_0.YjP(),
-                zod_v4__rspack_import_0.aig().int()
+            const RequestIdSchema$1 = zod_v4__rspack_import_1.KCZ([
+                zod_v4__rspack_import_1.YjP(),
+                zod_v4__rspack_import_1.aig().int()
             ]);
             const EmptyResultSchema$1 = ResultSchema$1.strict();
             const CancelledNotificationParamsSchema$1 = NotificationsParamsSchema$1.extend({
                 requestId: RequestIdSchema$1.optional(),
-                reason: zod_v4__rspack_import_0.YjP().optional()
+                reason: zod_v4__rspack_import_1.YjP().optional()
             });
             const CancelledNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/cancelled"),
+                method: zod_v4__rspack_import_1.euz("notifications/cancelled"),
                 params: CancelledNotificationParamsSchema$1
             });
-            const IconSchema$1 = zod_v4__rspack_import_0.Ikc({
-                src: zod_v4__rspack_import_0.YjP(),
-                mimeType: zod_v4__rspack_import_0.YjP().optional(),
-                sizes: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional(),
-                theme: zod_v4__rspack_import_0.k5n([
+            const IconSchema$1 = zod_v4__rspack_import_1.Ikc({
+                src: zod_v4__rspack_import_1.YjP(),
+                mimeType: zod_v4__rspack_import_1.YjP().optional(),
+                sizes: arrayOf(zod_v4__rspack_import_1.YjP()).optional(),
+                theme: zod_v4__rspack_import_1.k5n([
                     "light",
                     "dark"
                 ]).optional()
             });
-            const IconsSchema$1 = zod_v4__rspack_import_0.Ikc({
-                icons: zod_v4__rspack_import_0.YOg(IconSchema$1).optional()
+            const IconsSchema$1 = zod_v4__rspack_import_1.Ikc({
+                icons: arrayOf(IconSchema$1).optional()
             });
-            const BaseMetadataSchema$1 = zod_v4__rspack_import_0.Ikc({
-                name: zod_v4__rspack_import_0.YjP(),
-                title: zod_v4__rspack_import_0.YjP().optional()
+            const BaseMetadataSchema$1 = zod_v4__rspack_import_1.Ikc({
+                name: zod_v4__rspack_import_1.YjP(),
+                title: zod_v4__rspack_import_1.YjP().optional()
             });
             const ImplementationSchema$1 = BaseMetadataSchema$1.extend({
                 ...BaseMetadataSchema$1.shape,
                 ...IconsSchema$1.shape,
-                version: zod_v4__rspack_import_0.YjP(),
-                websiteUrl: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional()
+                version: zod_v4__rspack_import_1.YjP(),
+                websiteUrl: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional()
             });
-            const FormElicitationCapabilitySchema = zod_v4__rspack_import_0.E$q(zod_v4__rspack_import_0.Ikc({
-                applyDefaults: zod_v4__rspack_import_0.zMY().optional()
-            }), JSONObjectSchema$1);
-            const ElicitationCapabilitySchema = zod_v4__rspack_import_0.vkY((value)=>{
+            const FormElicitationCapabilitySchema = zod_v4__rspack_import_1.E$q(zod_v4__rspack_import_1.Ikc({
+                applyDefaults: zod_v4__rspack_import_1.zMY().optional()
+            }), JSONObjectSchema$1.overwrite(({ applyDefaults: _applyDefaults, ...rest })=>rest));
+            const ElicitationCapabilitySchema = zod_v4__rspack_import_1.vkY((value)=>{
                 if (value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 0) return {
                     form: {}
                 };
                 return value;
-            }, zod_v4__rspack_import_0.E$q(zod_v4__rspack_import_0.Ikc({
+            }, zod_v4__rspack_import_1.E$q(zod_v4__rspack_import_1.Ikc({
                 form: FormElicitationCapabilitySchema.optional(),
                 url: JSONObjectSchema$1.optional()
-            }), JSONObjectSchema$1.optional()));
-            const ClientTasksCapabilitySchema$1 = zod_v4__rspack_import_0._H3({
+            }), JSONObjectSchema$1.overwrite(({ form: _form, url: _url, ...rest })=>rest).optional()));
+            const ClientTasksCapabilitySchema$1 = zod_v4__rspack_import_1._H3({
                 list: JSONObjectSchema$1.optional(),
                 cancel: JSONObjectSchema$1.optional(),
-                requests: zod_v4__rspack_import_0._H3({
-                    sampling: zod_v4__rspack_import_0._H3({
+                requests: zod_v4__rspack_import_1._H3({
+                    sampling: zod_v4__rspack_import_1._H3({
                         createMessage: JSONObjectSchema$1.optional()
                     }).optional(),
-                    elicitation: zod_v4__rspack_import_0._H3({
+                    elicitation: zod_v4__rspack_import_1._H3({
                         create: JSONObjectSchema$1.optional()
                     }).optional()
                 }).optional()
             });
-            const ServerTasksCapabilitySchema$1 = zod_v4__rspack_import_0._H3({
+            const ServerTasksCapabilitySchema$1 = zod_v4__rspack_import_1._H3({
                 list: JSONObjectSchema$1.optional(),
                 cancel: JSONObjectSchema$1.optional(),
-                requests: zod_v4__rspack_import_0._H3({
-                    tools: zod_v4__rspack_import_0._H3({
+                requests: zod_v4__rspack_import_1._H3({
+                    tools: zod_v4__rspack_import_1._H3({
                         call: JSONObjectSchema$1.optional()
                     }).optional()
                 }).optional()
             });
-            const ClientCapabilitiesSchema$1 = zod_v4__rspack_import_0.Ikc({
-                experimental: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONObjectSchema$1).optional(),
-                sampling: zod_v4__rspack_import_0.Ikc({
+            const ClientCapabilitiesSchema$1 = zod_v4__rspack_import_1.Ikc({
+                experimental: recordOf(JSONObjectSchema$1).optional(),
+                sampling: zod_v4__rspack_import_1.Ikc({
                     context: JSONObjectSchema$1.optional(),
                     tools: JSONObjectSchema$1.optional()
                 }).optional(),
                 elicitation: ElicitationCapabilitySchema.optional(),
-                roots: zod_v4__rspack_import_0.Ikc({
-                    listChanged: zod_v4__rspack_import_0.zMY().optional()
+                roots: zod_v4__rspack_import_1.Ikc({
+                    listChanged: zod_v4__rspack_import_1.zMY().optional()
                 }).optional(),
                 tasks: ClientTasksCapabilitySchema$1.optional(),
-                extensions: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONObjectSchema$1).optional()
+                extensions: recordOf(JSONObjectSchema$1).optional()
             });
             const InitializeRequestParamsSchema$1 = BaseRequestParamsSchema$1.extend({
-                protocolVersion: zod_v4__rspack_import_0.YjP(),
+                protocolVersion: zod_v4__rspack_import_1.YjP(),
                 capabilities: ClientCapabilitiesSchema$1,
                 clientInfo: ImplementationSchema$1
             });
             const InitializeRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("initialize"),
+                method: zod_v4__rspack_import_1.euz("initialize"),
                 params: InitializeRequestParamsSchema$1
             });
-            const ServerCapabilitiesSchema$1 = zod_v4__rspack_import_0.Ikc({
-                experimental: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONObjectSchema$1).optional(),
+            const ServerCapabilitiesSchema$1 = zod_v4__rspack_import_1.Ikc({
+                experimental: recordOf(JSONObjectSchema$1).optional(),
                 logging: JSONObjectSchema$1.optional(),
                 completions: JSONObjectSchema$1.optional(),
-                prompts: zod_v4__rspack_import_0.Ikc({
-                    listChanged: zod_v4__rspack_import_0.zMY().optional()
+                prompts: zod_v4__rspack_import_1.Ikc({
+                    listChanged: zod_v4__rspack_import_1.zMY().optional()
                 }).optional(),
-                resources: zod_v4__rspack_import_0.Ikc({
-                    subscribe: zod_v4__rspack_import_0.zMY().optional(),
-                    listChanged: zod_v4__rspack_import_0.zMY().optional()
+                resources: zod_v4__rspack_import_1.Ikc({
+                    subscribe: zod_v4__rspack_import_1.zMY().optional(),
+                    listChanged: zod_v4__rspack_import_1.zMY().optional()
                 }).optional(),
-                tools: zod_v4__rspack_import_0.Ikc({
-                    listChanged: zod_v4__rspack_import_0.zMY().optional()
+                tools: zod_v4__rspack_import_1.Ikc({
+                    listChanged: zod_v4__rspack_import_1.zMY().optional()
                 }).optional(),
                 tasks: ServerTasksCapabilitySchema$1.optional(),
-                extensions: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONObjectSchema$1).optional()
+                extensions: recordOf(JSONObjectSchema$1).optional()
             });
             const InitializeResultSchema$1 = ResultSchema$1.extend({
-                protocolVersion: zod_v4__rspack_import_0.YjP(),
+                protocolVersion: zod_v4__rspack_import_1.YjP(),
                 capabilities: ServerCapabilitiesSchema$1,
                 serverInfo: ImplementationSchema$1,
-                instructions: zod_v4__rspack_import_0.YjP().optional()
+                instructions: zod_v4__rspack_import_1.YjP().optional()
             });
             const InitializedNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/initialized"),
+                method: zod_v4__rspack_import_1.euz("notifications/initialized"),
                 params: NotificationsParamsSchema$1.optional()
             });
             const PingRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("ping"),
+                method: zod_v4__rspack_import_1.euz("ping"),
                 params: BaseRequestParamsSchema$1.optional()
             });
-            const ProgressSchema$1 = zod_v4__rspack_import_0.Ikc({
-                progress: zod_v4__rspack_import_0.aig(),
-                total: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.aig()),
-                message: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP())
+            const ProgressSchema$1 = zod_v4__rspack_import_1.Ikc({
+                progress: zod_v4__rspack_import_1.aig(),
+                total: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.aig()),
+                message: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP())
             });
-            const ProgressNotificationParamsSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const ProgressNotificationParamsSchema$1 = zod_v4__rspack_import_1.Ikc({
                 ...NotificationsParamsSchema$1.shape,
                 ...ProgressSchema$1.shape,
                 progressToken: ProgressTokenSchema$1
             });
             const ProgressNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/progress"),
+                method: zod_v4__rspack_import_1.euz("notifications/progress"),
                 params: ProgressNotificationParamsSchema$1
             });
             const PaginatedRequestParamsSchema$1 = BaseRequestParamsSchema$1.extend({
@@ -13210,15 +13358,15 @@ var __webpack_modules__ = {
             const PaginatedResultSchema$1 = ResultSchema$1.extend({
                 nextCursor: CursorSchema$1.optional()
             });
-            const ResourceContentsSchema$1 = zod_v4__rspack_import_0.Ikc({
-                uri: zod_v4__rspack_import_0.YjP(),
-                mimeType: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            const ResourceContentsSchema$1 = zod_v4__rspack_import_1.Ikc({
+                uri: zod_v4__rspack_import_1.YjP(),
+                mimeType: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
             const TextResourceContentsSchema$1 = ResourceContentsSchema$1.extend({
-                text: zod_v4__rspack_import_0.YjP()
+                text: zod_v4__rspack_import_1.YjP()
             });
-            const Base64Schema = zod_v4__rspack_import_0.YjP().refine((val)=>{
+            const Base64Schema = zod_v4__rspack_import_1.YjP().refine((val)=>{
                 try {
                     atob(val);
                     return true;
@@ -13231,223 +13379,223 @@ var __webpack_modules__ = {
             const BlobResourceContentsSchema$1 = ResourceContentsSchema$1.extend({
                 blob: Base64Schema
             });
-            const RoleSchema$1 = zod_v4__rspack_import_0.k5n([
+            const RoleSchema$1 = zod_v4__rspack_import_1.k5n([
                 "user",
                 "assistant"
             ]);
-            const AnnotationsSchema$1 = zod_v4__rspack_import_0.Ikc({
-                audience: zod_v4__rspack_import_0.YOg(RoleSchema$1).optional(),
-                priority: zod_v4__rspack_import_0.aig().min(0).max(1).optional(),
-                lastModified: zod_v4__rspack_import_1.w$({
+            const AnnotationsSchema$1 = zod_v4__rspack_import_1.Ikc({
+                audience: arrayOf(RoleSchema$1).optional(),
+                priority: zod_v4__rspack_import_1.aig().min(0).max(1).optional(),
+                lastModified: zod_v4__rspack_import_2.w$({
                     offset: true
                 }).optional()
             });
-            const ResourceSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const ResourceSchema$1 = zod_v4__rspack_import_1.Ikc({
                 ...BaseMetadataSchema$1.shape,
                 ...IconsSchema$1.shape,
-                uri: zod_v4__rspack_import_0.YjP(),
-                description: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-                mimeType: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-                size: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.aig()),
+                uri: zod_v4__rspack_import_1.YjP(),
+                description: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+                mimeType: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+                size: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.aig()),
                 annotations: AnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0._H3({}))
+                _meta: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1._H3({}))
             });
-            const ResourceTemplateSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const ResourceTemplateSchema$1 = zod_v4__rspack_import_1.Ikc({
                 ...BaseMetadataSchema$1.shape,
                 ...IconsSchema$1.shape,
-                uriTemplate: zod_v4__rspack_import_0.YjP(),
-                description: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-                mimeType: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
+                uriTemplate: zod_v4__rspack_import_1.YjP(),
+                description: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+                mimeType: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
                 annotations: AnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0._H3({}))
+                _meta: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1._H3({}))
             });
             const ListResourcesRequestSchema$1 = PaginatedRequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("resources/list")
+                method: zod_v4__rspack_import_1.euz("resources/list")
             });
             const ListResourcesResultSchema$1 = PaginatedResultSchema$1.extend({
-                resources: zod_v4__rspack_import_0.YOg(ResourceSchema$1)
+                resources: arrayOf(ResourceSchema$1)
             });
             const ListResourceTemplatesRequestSchema$1 = PaginatedRequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("resources/templates/list")
+                method: zod_v4__rspack_import_1.euz("resources/templates/list")
             });
             const ListResourceTemplatesResultSchema$1 = PaginatedResultSchema$1.extend({
-                resourceTemplates: zod_v4__rspack_import_0.YOg(ResourceTemplateSchema$1)
+                resourceTemplates: arrayOf(ResourceTemplateSchema$1)
             });
             const ResourceRequestParamsSchema$1 = BaseRequestParamsSchema$1.extend({
-                uri: zod_v4__rspack_import_0.YjP()
+                uri: zod_v4__rspack_import_1.YjP()
             });
             const ReadResourceRequestParamsSchema$1 = ResourceRequestParamsSchema$1;
             const ReadResourceRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("resources/read"),
+                method: zod_v4__rspack_import_1.euz("resources/read"),
                 params: ReadResourceRequestParamsSchema$1
             });
             const ReadResourceResultSchema$1 = ResultSchema$1.extend({
-                contents: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.KCZ([
+                contents: arrayOf(zod_v4__rspack_import_1.KCZ([
                     TextResourceContentsSchema$1,
                     BlobResourceContentsSchema$1
                 ]))
             });
             const ResourceListChangedNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/resources/list_changed"),
+                method: zod_v4__rspack_import_1.euz("notifications/resources/list_changed"),
                 params: NotificationsParamsSchema$1.optional()
             });
             const SubscribeRequestParamsSchema$1 = ResourceRequestParamsSchema$1;
             const SubscribeRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("resources/subscribe"),
+                method: zod_v4__rspack_import_1.euz("resources/subscribe"),
                 params: SubscribeRequestParamsSchema$1
             });
             const UnsubscribeRequestParamsSchema$1 = ResourceRequestParamsSchema$1;
             const UnsubscribeRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("resources/unsubscribe"),
+                method: zod_v4__rspack_import_1.euz("resources/unsubscribe"),
                 params: UnsubscribeRequestParamsSchema$1
             });
             const ResourceUpdatedNotificationParamsSchema$1 = NotificationsParamsSchema$1.extend({
-                uri: zod_v4__rspack_import_0.YjP()
+                uri: zod_v4__rspack_import_1.YjP()
             });
             const ResourceUpdatedNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/resources/updated"),
+                method: zod_v4__rspack_import_1.euz("notifications/resources/updated"),
                 params: ResourceUpdatedNotificationParamsSchema$1
             });
-            const PromptArgumentSchema$1 = zod_v4__rspack_import_0.Ikc({
-                name: zod_v4__rspack_import_0.YjP(),
-                description: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-                required: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.zMY())
+            const PromptArgumentSchema$1 = zod_v4__rspack_import_1.Ikc({
+                name: zod_v4__rspack_import_1.YjP(),
+                description: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+                required: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.zMY())
             });
-            const PromptSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const PromptSchema$1 = zod_v4__rspack_import_1.Ikc({
                 ...BaseMetadataSchema$1.shape,
                 ...IconsSchema$1.shape,
-                description: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-                arguments: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YOg(PromptArgumentSchema$1)),
-                _meta: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0._H3({}))
+                description: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+                arguments: zod_v4__rspack_import_1.lqM(arrayOf(PromptArgumentSchema$1)),
+                _meta: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1._H3({}))
             });
             const ListPromptsRequestSchema$1 = PaginatedRequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("prompts/list")
+                method: zod_v4__rspack_import_1.euz("prompts/list")
             });
             const ListPromptsResultSchema$1 = PaginatedResultSchema$1.extend({
-                prompts: zod_v4__rspack_import_0.YOg(PromptSchema$1)
+                prompts: arrayOf(PromptSchema$1)
             });
             const GetPromptRequestParamsSchema$1 = BaseRequestParamsSchema$1.extend({
-                name: zod_v4__rspack_import_0.YjP(),
-                arguments: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.YjP()).optional()
+                name: zod_v4__rspack_import_1.YjP(),
+                arguments: recordOf(zod_v4__rspack_import_1.YjP()).optional()
             });
             const GetPromptRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("prompts/get"),
+                method: zod_v4__rspack_import_1.euz("prompts/get"),
                 params: GetPromptRequestParamsSchema$1
             });
-            const TextContentSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("text"),
-                text: zod_v4__rspack_import_0.YjP(),
+            const TextContentSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("text"),
+                text: zod_v4__rspack_import_1.YjP(),
                 annotations: AnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
-            const ImageContentSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("image"),
+            const ImageContentSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("image"),
                 data: Base64Schema,
-                mimeType: zod_v4__rspack_import_0.YjP(),
+                mimeType: zod_v4__rspack_import_1.YjP(),
                 annotations: AnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
-            const AudioContentSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("audio"),
+            const AudioContentSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("audio"),
                 data: Base64Schema,
-                mimeType: zod_v4__rspack_import_0.YjP(),
+                mimeType: zod_v4__rspack_import_1.YjP(),
                 annotations: AnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
-            const ToolUseContentSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("tool_use"),
-                name: zod_v4__rspack_import_0.YjP(),
-                id: zod_v4__rspack_import_0.YjP(),
-                input: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            const ToolUseContentSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("tool_use"),
+                name: zod_v4__rspack_import_1.YjP(),
+                id: zod_v4__rspack_import_1.YjP(),
+                input: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()),
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
-            const EmbeddedResourceSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("resource"),
-                resource: zod_v4__rspack_import_0.KCZ([
+            const EmbeddedResourceSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("resource"),
+                resource: zod_v4__rspack_import_1.KCZ([
                     TextResourceContentsSchema$1,
                     BlobResourceContentsSchema$1
                 ]),
                 annotations: AnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
             const ResourceLinkSchema$1 = ResourceSchema$1.extend({
-                type: zod_v4__rspack_import_0.euz("resource_link")
+                type: zod_v4__rspack_import_1.euz("resource_link")
             });
-            const ContentBlockSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const ContentBlockSchema$1 = zod_v4__rspack_import_1.KCZ([
                 TextContentSchema$1,
                 ImageContentSchema$1,
                 AudioContentSchema$1,
                 ResourceLinkSchema$1,
                 EmbeddedResourceSchema$1
             ]);
-            const PromptMessageSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const PromptMessageSchema$1 = zod_v4__rspack_import_1.Ikc({
                 role: RoleSchema$1,
                 content: ContentBlockSchema$1
             });
             const GetPromptResultSchema$1 = ResultSchema$1.extend({
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                messages: zod_v4__rspack_import_0.YOg(PromptMessageSchema$1)
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                messages: arrayOf(PromptMessageSchema$1)
             });
             const PromptListChangedNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/prompts/list_changed"),
+                method: zod_v4__rspack_import_1.euz("notifications/prompts/list_changed"),
                 params: NotificationsParamsSchema$1.optional()
             });
-            const ToolAnnotationsSchema$1 = zod_v4__rspack_import_0.Ikc({
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                readOnlyHint: zod_v4__rspack_import_0.zMY().optional(),
-                destructiveHint: zod_v4__rspack_import_0.zMY().optional(),
-                idempotentHint: zod_v4__rspack_import_0.zMY().optional(),
-                openWorldHint: zod_v4__rspack_import_0.zMY().optional()
+            const ToolAnnotationsSchema$1 = zod_v4__rspack_import_1.Ikc({
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                readOnlyHint: zod_v4__rspack_import_1.zMY().optional(),
+                destructiveHint: zod_v4__rspack_import_1.zMY().optional(),
+                idempotentHint: zod_v4__rspack_import_1.zMY().optional(),
+                openWorldHint: zod_v4__rspack_import_1.zMY().optional()
             });
-            const ToolExecutionSchema$1 = zod_v4__rspack_import_0.Ikc({
-                taskSupport: zod_v4__rspack_import_0.k5n([
+            const ToolExecutionSchema$1 = zod_v4__rspack_import_1.Ikc({
+                taskSupport: zod_v4__rspack_import_1.k5n([
                     "required",
                     "optional",
                     "forbidden"
                 ]).optional()
             });
-            const ToolSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const ToolSchema$1 = zod_v4__rspack_import_1.Ikc({
                 ...BaseMetadataSchema$1.shape,
                 ...IconsSchema$1.shape,
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                inputSchema: zod_v4__rspack_import_0.Ikc({
-                    type: zod_v4__rspack_import_0.euz("object"),
-                    properties: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONValueSchema$1).optional(),
-                    required: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
-                }).catchall(zod_v4__rspack_import_0.L5J()),
-                outputSchema: zod_v4__rspack_import_0.Ikc({
-                    type: zod_v4__rspack_import_0.euz("object"),
-                    properties: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONValueSchema$1).optional(),
-                    required: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
-                }).catchall(zod_v4__rspack_import_0.L5J()).optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                inputSchema: zod_v4__rspack_import_1.Ikc({
+                    type: zod_v4__rspack_import_1.euz("object"),
+                    properties: recordOf(JSONValueSchema$1).optional(),
+                    required: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
+                }).catchall(zod_v4__rspack_import_1.L5J()),
+                outputSchema: zod_v4__rspack_import_1.Ikc({
+                    type: zod_v4__rspack_import_1.euz("object"),
+                    properties: recordOf(JSONValueSchema$1).optional(),
+                    required: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
+                }).catchall(zod_v4__rspack_import_1.L5J()).optional(),
                 annotations: ToolAnnotationsSchema$1.optional(),
                 execution: ToolExecutionSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
             const ListToolsRequestSchema$1 = PaginatedRequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("tools/list")
+                method: zod_v4__rspack_import_1.euz("tools/list")
             });
             const ListToolsResultSchema$1 = PaginatedResultSchema$1.extend({
-                tools: zod_v4__rspack_import_0.YOg(ToolSchema$1)
+                tools: arrayOf(ToolSchema$1)
             });
             const CallToolResultSchema$1 = ResultSchema$1.extend({
-                content: zod_v4__rspack_import_0.YOg(ContentBlockSchema$1),
-                structuredContent: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional(),
-                isError: zod_v4__rspack_import_0.zMY().optional()
+                content: arrayOf(ContentBlockSchema$1),
+                structuredContent: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional(),
+                isError: zod_v4__rspack_import_1.zMY().optional()
             });
             const CallToolRequestParamsSchema$1 = TaskAugmentedRequestParamsSchema$1.extend({
-                name: zod_v4__rspack_import_0.YjP(),
-                arguments: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                name: zod_v4__rspack_import_1.YjP(),
+                arguments: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
             const CallToolRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("tools/call"),
+                method: zod_v4__rspack_import_1.euz("tools/call"),
                 params: CallToolRequestParamsSchema$1
             });
             const ToolListChangedNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/tools/list_changed"),
+                method: zod_v4__rspack_import_1.euz("notifications/tools/list_changed"),
                 params: NotificationsParamsSchema$1.optional()
             });
-            const LoggingLevelSchema$1 = zod_v4__rspack_import_0.k5n([
+            const LoggingLevelSchema$1 = zod_v4__rspack_import_1.k5n([
                 "debug",
                 "info",
                 "notice",
@@ -13461,353 +13609,353 @@ var __webpack_modules__ = {
                 level: LoggingLevelSchema$1
             });
             const SetLevelRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("logging/setLevel"),
+                method: zod_v4__rspack_import_1.euz("logging/setLevel"),
                 params: SetLevelRequestParamsSchema$1
             });
             const LoggingMessageNotificationParamsSchema$1 = NotificationsParamsSchema$1.extend({
                 level: LoggingLevelSchema$1,
-                logger: zod_v4__rspack_import_0.YjP().optional(),
-                data: zod_v4__rspack_import_0.L5J()
+                logger: zod_v4__rspack_import_1.YjP().optional(),
+                data: zod_v4__rspack_import_1.L5J()
             });
             const LoggingMessageNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/message"),
+                method: zod_v4__rspack_import_1.euz("notifications/message"),
                 params: LoggingMessageNotificationParamsSchema$1
             });
-            const ModelHintSchema$1 = zod_v4__rspack_import_0.Ikc({
-                name: zod_v4__rspack_import_0.YjP().optional()
+            const ModelHintSchema$1 = zod_v4__rspack_import_1.Ikc({
+                name: zod_v4__rspack_import_1.YjP().optional()
             });
-            const ModelPreferencesSchema$1 = zod_v4__rspack_import_0.Ikc({
-                hints: zod_v4__rspack_import_0.YOg(ModelHintSchema$1).optional(),
-                costPriority: zod_v4__rspack_import_0.aig().min(0).max(1).optional(),
-                speedPriority: zod_v4__rspack_import_0.aig().min(0).max(1).optional(),
-                intelligencePriority: zod_v4__rspack_import_0.aig().min(0).max(1).optional()
+            const ModelPreferencesSchema$1 = zod_v4__rspack_import_1.Ikc({
+                hints: arrayOf(ModelHintSchema$1).optional(),
+                costPriority: zod_v4__rspack_import_1.aig().min(0).max(1).optional(),
+                speedPriority: zod_v4__rspack_import_1.aig().min(0).max(1).optional(),
+                intelligencePriority: zod_v4__rspack_import_1.aig().min(0).max(1).optional()
             });
-            const ToolChoiceSchema$1 = zod_v4__rspack_import_0.Ikc({
-                mode: zod_v4__rspack_import_0.k5n([
+            const ToolChoiceSchema$1 = zod_v4__rspack_import_1.Ikc({
+                mode: zod_v4__rspack_import_1.k5n([
                     "auto",
                     "required",
                     "none"
                 ]).optional()
             });
-            const ToolResultContentSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("tool_result"),
-                toolUseId: zod_v4__rspack_import_0.YjP().describe("The unique identifier for the corresponding tool call."),
-                content: zod_v4__rspack_import_0.YOg(ContentBlockSchema$1),
-                structuredContent: zod_v4__rspack_import_0.Ikc({}).loose().optional(),
-                isError: zod_v4__rspack_import_0.zMY().optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            const ToolResultContentSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("tool_result"),
+                toolUseId: zod_v4__rspack_import_1.YjP().describe("The unique identifier for the corresponding tool call."),
+                content: arrayOf(ContentBlockSchema$1),
+                structuredContent: zod_v4__rspack_import_1.Ikc({}).loose().optional(),
+                isError: zod_v4__rspack_import_1.zMY().optional(),
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
-            const SamplingContentSchema$1 = zod_v4__rspack_import_0.gMt("type", [
+            const SamplingContentSchema$1 = zod_v4__rspack_import_1.gMt("type", [
                 TextContentSchema$1,
                 ImageContentSchema$1,
                 AudioContentSchema$1
             ]);
-            const SamplingMessageContentBlockSchema$1 = zod_v4__rspack_import_0.gMt("type", [
+            const SamplingMessageContentBlockSchema$1 = zod_v4__rspack_import_1.gMt("type", [
                 TextContentSchema$1,
                 ImageContentSchema$1,
                 AudioContentSchema$1,
                 ToolUseContentSchema$1,
                 ToolResultContentSchema$1
             ]);
-            const SamplingMessageSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const SamplingMessageSchema$1 = zod_v4__rspack_import_1.Ikc({
                 role: RoleSchema$1,
-                content: zod_v4__rspack_import_0.KCZ([
+                content: zod_v4__rspack_import_1.KCZ([
                     SamplingMessageContentBlockSchema$1,
-                    zod_v4__rspack_import_0.YOg(SamplingMessageContentBlockSchema$1)
+                    arrayOf(SamplingMessageContentBlockSchema$1)
                 ]),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
             const CreateMessageRequestParamsSchema$1 = TaskAugmentedRequestParamsSchema$1.extend({
-                messages: zod_v4__rspack_import_0.YOg(SamplingMessageSchema$1),
+                messages: arrayOf(SamplingMessageSchema$1),
                 modelPreferences: ModelPreferencesSchema$1.optional(),
-                systemPrompt: zod_v4__rspack_import_0.YjP().optional(),
-                includeContext: zod_v4__rspack_import_0.k5n([
+                systemPrompt: zod_v4__rspack_import_1.YjP().optional(),
+                includeContext: zod_v4__rspack_import_1.k5n([
                     "none",
                     "thisServer",
                     "allServers"
                 ]).optional(),
-                temperature: zod_v4__rspack_import_0.aig().optional(),
-                maxTokens: zod_v4__rspack_import_0.aig().int(),
-                stopSequences: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional(),
+                temperature: zod_v4__rspack_import_1.aig().optional(),
+                maxTokens: zod_v4__rspack_import_1.aig().int(),
+                stopSequences: arrayOf(zod_v4__rspack_import_1.YjP()).optional(),
                 metadata: JSONObjectSchema$1.optional(),
-                tools: zod_v4__rspack_import_0.YOg(ToolSchema$1).optional(),
+                tools: arrayOf(ToolSchema$1).optional(),
                 toolChoice: ToolChoiceSchema$1.optional()
             });
             const CreateMessageRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("sampling/createMessage"),
+                method: zod_v4__rspack_import_1.euz("sampling/createMessage"),
                 params: CreateMessageRequestParamsSchema$1
             });
             const CreateMessageResultSchema$1 = ResultSchema$1.extend({
-                model: zod_v4__rspack_import_0.YjP(),
-                stopReason: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.k5n([
+                model: zod_v4__rspack_import_1.YjP(),
+                stopReason: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.k5n([
                     "endTurn",
                     "stopSequence",
                     "maxTokens"
-                ]).or(zod_v4__rspack_import_0.YjP())),
+                ]).or(zod_v4__rspack_import_1.YjP())),
                 role: RoleSchema$1,
                 content: SamplingContentSchema$1
             });
             const CreateMessageResultWithToolsSchema$1 = ResultSchema$1.extend({
-                model: zod_v4__rspack_import_0.YjP(),
-                stopReason: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.k5n([
+                model: zod_v4__rspack_import_1.YjP(),
+                stopReason: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.k5n([
                     "endTurn",
                     "stopSequence",
                     "maxTokens",
                     "toolUse"
-                ]).or(zod_v4__rspack_import_0.YjP())),
+                ]).or(zod_v4__rspack_import_1.YjP())),
                 role: RoleSchema$1,
-                content: zod_v4__rspack_import_0.KCZ([
+                content: zod_v4__rspack_import_1.KCZ([
                     SamplingMessageContentBlockSchema$1,
-                    zod_v4__rspack_import_0.YOg(SamplingMessageContentBlockSchema$1)
+                    arrayOf(SamplingMessageContentBlockSchema$1)
                 ])
             });
-            const BooleanSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("boolean"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                default: zod_v4__rspack_import_0.zMY().optional()
+            const BooleanSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("boolean"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                default: zod_v4__rspack_import_1.zMY().optional()
             });
-            const StringSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("string"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                minLength: zod_v4__rspack_import_0.aig().optional(),
-                maxLength: zod_v4__rspack_import_0.aig().optional(),
-                format: zod_v4__rspack_import_0.k5n([
+            const StringSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("string"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                minLength: zod_v4__rspack_import_1.aig().optional(),
+                maxLength: zod_v4__rspack_import_1.aig().optional(),
+                format: zod_v4__rspack_import_1.k5n([
                     "email",
                     "uri",
                     "date",
                     "date-time"
                 ]).optional(),
-                default: zod_v4__rspack_import_0.YjP().optional()
+                default: zod_v4__rspack_import_1.YjP().optional()
             });
-            const NumberSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.k5n([
+            const NumberSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.k5n([
                     "number",
                     "integer"
                 ]),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                minimum: zod_v4__rspack_import_0.aig().optional(),
-                maximum: zod_v4__rspack_import_0.aig().optional(),
-                default: zod_v4__rspack_import_0.aig().optional()
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                minimum: zod_v4__rspack_import_1.aig().optional(),
+                maximum: zod_v4__rspack_import_1.aig().optional(),
+                default: zod_v4__rspack_import_1.aig().optional()
             });
-            const UntitledSingleSelectEnumSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("string"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                enum: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()),
-                default: zod_v4__rspack_import_0.YjP().optional()
+            const UntitledSingleSelectEnumSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("string"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                enum: arrayOf(zod_v4__rspack_import_1.YjP()),
+                default: zod_v4__rspack_import_1.YjP().optional()
             });
-            const TitledSingleSelectEnumSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("string"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                oneOf: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.Ikc({
-                    const: zod_v4__rspack_import_0.YjP(),
-                    title: zod_v4__rspack_import_0.YjP()
+            const TitledSingleSelectEnumSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("string"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                oneOf: arrayOf(zod_v4__rspack_import_1.Ikc({
+                    const: zod_v4__rspack_import_1.YjP(),
+                    title: zod_v4__rspack_import_1.YjP()
                 })),
-                default: zod_v4__rspack_import_0.YjP().optional()
+                default: zod_v4__rspack_import_1.YjP().optional()
             });
-            const LegacyTitledEnumSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("string"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                enum: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()),
-                enumNames: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional(),
-                default: zod_v4__rspack_import_0.YjP().optional()
+            const LegacyTitledEnumSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("string"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                enum: arrayOf(zod_v4__rspack_import_1.YjP()),
+                enumNames: arrayOf(zod_v4__rspack_import_1.YjP()).optional(),
+                default: zod_v4__rspack_import_1.YjP().optional()
             });
-            const SingleSelectEnumSchemaSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const SingleSelectEnumSchemaSchema$1 = zod_v4__rspack_import_1.KCZ([
                 UntitledSingleSelectEnumSchemaSchema$1,
                 TitledSingleSelectEnumSchemaSchema$1
             ]);
-            const UntitledMultiSelectEnumSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("array"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                minItems: zod_v4__rspack_import_0.aig().optional(),
-                maxItems: zod_v4__rspack_import_0.aig().optional(),
-                items: zod_v4__rspack_import_0.Ikc({
-                    type: zod_v4__rspack_import_0.euz("string"),
-                    enum: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP())
+            const UntitledMultiSelectEnumSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("array"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                minItems: zod_v4__rspack_import_1.aig().optional(),
+                maxItems: zod_v4__rspack_import_1.aig().optional(),
+                items: zod_v4__rspack_import_1.Ikc({
+                    type: zod_v4__rspack_import_1.euz("string"),
+                    enum: arrayOf(zod_v4__rspack_import_1.YjP())
                 }),
-                default: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
+                default: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
             });
-            const TitledMultiSelectEnumSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("array"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                minItems: zod_v4__rspack_import_0.aig().optional(),
-                maxItems: zod_v4__rspack_import_0.aig().optional(),
-                items: zod_v4__rspack_import_0.Ikc({
-                    anyOf: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.Ikc({
-                        const: zod_v4__rspack_import_0.YjP(),
-                        title: zod_v4__rspack_import_0.YjP()
+            const TitledMultiSelectEnumSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("array"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                minItems: zod_v4__rspack_import_1.aig().optional(),
+                maxItems: zod_v4__rspack_import_1.aig().optional(),
+                items: zod_v4__rspack_import_1.Ikc({
+                    anyOf: arrayOf(zod_v4__rspack_import_1.Ikc({
+                        const: zod_v4__rspack_import_1.YjP(),
+                        title: zod_v4__rspack_import_1.YjP()
                     }))
                 }),
-                default: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
+                default: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
             });
-            const MultiSelectEnumSchemaSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const MultiSelectEnumSchemaSchema$1 = zod_v4__rspack_import_1.KCZ([
                 UntitledMultiSelectEnumSchemaSchema$1,
                 TitledMultiSelectEnumSchemaSchema$1
             ]);
-            const EnumSchemaSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const EnumSchemaSchema$1 = zod_v4__rspack_import_1.KCZ([
                 LegacyTitledEnumSchemaSchema$1,
                 SingleSelectEnumSchemaSchema$1,
                 MultiSelectEnumSchemaSchema$1
             ]);
-            const PrimitiveSchemaDefinitionSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const PrimitiveSchemaDefinitionSchema$1 = zod_v4__rspack_import_1.KCZ([
                 EnumSchemaSchema$1,
                 BooleanSchemaSchema$1,
                 StringSchemaSchema$1,
                 NumberSchemaSchema$1
             ]);
             const ElicitRequestFormParamsSchema$1 = TaskAugmentedRequestParamsSchema$1.extend({
-                mode: zod_v4__rspack_import_0.euz("form").optional(),
-                message: zod_v4__rspack_import_0.YjP(),
-                requestedSchema: zod_v4__rspack_import_0.Ikc({
-                    type: zod_v4__rspack_import_0.euz("object"),
-                    properties: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), PrimitiveSchemaDefinitionSchema$1),
-                    required: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
-                }).catchall(zod_v4__rspack_import_0.L5J())
+                mode: zod_v4__rspack_import_1.euz("form").optional(),
+                message: zod_v4__rspack_import_1.YjP(),
+                requestedSchema: zod_v4__rspack_import_1.Ikc({
+                    type: zod_v4__rspack_import_1.euz("object"),
+                    properties: recordOf(PrimitiveSchemaDefinitionSchema$1),
+                    required: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
+                }).catchall(zod_v4__rspack_import_1.L5J())
             });
             const ElicitRequestURLParamsSchema$1 = TaskAugmentedRequestParamsSchema$1.extend({
-                mode: zod_v4__rspack_import_0.euz("url"),
-                message: zod_v4__rspack_import_0.YjP(),
-                elicitationId: zod_v4__rspack_import_0.YjP(),
-                url: zod_v4__rspack_import_0.YjP().url()
+                mode: zod_v4__rspack_import_1.euz("url"),
+                message: zod_v4__rspack_import_1.YjP(),
+                elicitationId: zod_v4__rspack_import_1.YjP(),
+                url: zod_v4__rspack_import_1.YjP().url()
             });
-            const ElicitRequestParamsSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const ElicitRequestParamsSchema$1 = zod_v4__rspack_import_1.KCZ([
                 ElicitRequestFormParamsSchema$1,
                 ElicitRequestURLParamsSchema$1
             ]);
             const ElicitRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("elicitation/create"),
+                method: zod_v4__rspack_import_1.euz("elicitation/create"),
                 params: ElicitRequestParamsSchema$1
             });
             const ElicitationCompleteNotificationParamsSchema$1 = NotificationsParamsSchema$1.extend({
-                elicitationId: zod_v4__rspack_import_0.YjP()
+                elicitationId: zod_v4__rspack_import_1.YjP()
             });
             const ElicitationCompleteNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/elicitation/complete"),
+                method: zod_v4__rspack_import_1.euz("notifications/elicitation/complete"),
                 params: ElicitationCompleteNotificationParamsSchema$1
             });
             const ElicitResultSchema$1 = ResultSchema$1.extend({
-                action: zod_v4__rspack_import_0.k5n([
+                action: zod_v4__rspack_import_1.k5n([
                     "accept",
                     "decline",
                     "cancel"
                 ]),
-                content: zod_v4__rspack_import_0.vkY((val)=>val === null ? void 0 : val, zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.KCZ([
-                    zod_v4__rspack_import_0.YjP(),
-                    zod_v4__rspack_import_0.aig(),
-                    zod_v4__rspack_import_0.zMY(),
-                    zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP())
+                content: zod_v4__rspack_import_1.vkY((val)=>val === null ? void 0 : val, recordOf(zod_v4__rspack_import_1.KCZ([
+                    zod_v4__rspack_import_1.YjP(),
+                    zod_v4__rspack_import_1.aig(),
+                    zod_v4__rspack_import_1.zMY(),
+                    arrayOf(zod_v4__rspack_import_1.YjP())
                 ])).optional())
             });
-            const ResourceTemplateReferenceSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("ref/resource"),
-                uri: zod_v4__rspack_import_0.YjP()
+            const ResourceTemplateReferenceSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("ref/resource"),
+                uri: zod_v4__rspack_import_1.YjP()
             });
-            const PromptReferenceSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("ref/prompt"),
-                name: zod_v4__rspack_import_0.YjP()
+            const PromptReferenceSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("ref/prompt"),
+                name: zod_v4__rspack_import_1.YjP()
             });
             const CompleteRequestParamsSchema$1 = BaseRequestParamsSchema$1.extend({
-                ref: zod_v4__rspack_import_0.KCZ([
+                ref: zod_v4__rspack_import_1.KCZ([
                     PromptReferenceSchema$1,
                     ResourceTemplateReferenceSchema$1
                 ]),
-                argument: zod_v4__rspack_import_0.Ikc({
-                    name: zod_v4__rspack_import_0.YjP(),
-                    value: zod_v4__rspack_import_0.YjP()
+                argument: zod_v4__rspack_import_1.Ikc({
+                    name: zod_v4__rspack_import_1.YjP(),
+                    value: zod_v4__rspack_import_1.YjP()
                 }),
-                context: zod_v4__rspack_import_0.Ikc({
-                    arguments: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.YjP()).optional()
+                context: zod_v4__rspack_import_1.Ikc({
+                    arguments: recordOf(zod_v4__rspack_import_1.YjP()).optional()
                 }).optional()
             });
             const CompleteRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("completion/complete"),
+                method: zod_v4__rspack_import_1.euz("completion/complete"),
                 params: CompleteRequestParamsSchema$1
             });
             const CompleteResultSchema$1 = ResultSchema$1.extend({
-                completion: zod_v4__rspack_import_0._H3({
-                    values: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).max(100),
-                    total: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.aig().int()),
-                    hasMore: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.zMY())
+                completion: zod_v4__rspack_import_1._H3({
+                    values: limitIssues(zod_v4__rspack_import_1.YOg(zod_v4__rspack_import_1.YjP()).max(100)),
+                    total: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.aig().int()),
+                    hasMore: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.zMY())
                 })
             });
-            const RootSchema$1 = zod_v4__rspack_import_0.Ikc({
-                uri: zod_v4__rspack_import_0.YjP().startsWith("file://"),
-                name: zod_v4__rspack_import_0.YjP().optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            const RootSchema$1 = zod_v4__rspack_import_1.Ikc({
+                uri: zod_v4__rspack_import_1.YjP().startsWith("file://"),
+                name: zod_v4__rspack_import_1.YjP().optional(),
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
             const ListRootsRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("roots/list"),
+                method: zod_v4__rspack_import_1.euz("roots/list"),
                 params: BaseRequestParamsSchema$1.optional()
             });
             const ListRootsResultSchema$1 = ResultSchema$1.extend({
-                roots: zod_v4__rspack_import_0.YOg(RootSchema$1)
+                roots: arrayOf(RootSchema$1)
             });
             const RootsListChangedNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/roots/list_changed"),
+                method: zod_v4__rspack_import_1.euz("notifications/roots/list_changed"),
                 params: NotificationsParamsSchema$1.optional()
             });
-            const TaskCreationParamsSchema$1 = zod_v4__rspack_import_0._H3({
-                ttl: zod_v4__rspack_import_0.aig().optional(),
-                pollInterval: zod_v4__rspack_import_0.aig().optional()
+            const TaskCreationParamsSchema$1 = zod_v4__rspack_import_1._H3({
+                ttl: zod_v4__rspack_import_1.aig().optional(),
+                pollInterval: zod_v4__rspack_import_1.aig().optional()
             });
-            const TaskStatusSchema$1 = zod_v4__rspack_import_0.k5n([
+            const TaskStatusSchema$1 = zod_v4__rspack_import_1.k5n([
                 "working",
                 "input_required",
                 "completed",
                 "failed",
                 "cancelled"
             ]);
-            const TaskSchema$1 = zod_v4__rspack_import_0.Ikc({
-                taskId: zod_v4__rspack_import_0.YjP(),
+            const TaskSchema$1 = zod_v4__rspack_import_1.Ikc({
+                taskId: zod_v4__rspack_import_1.YjP(),
                 status: TaskStatusSchema$1,
-                ttl: zod_v4__rspack_import_0.KCZ([
-                    zod_v4__rspack_import_0.aig(),
-                    zod_v4__rspack_import_0.chJ()
+                ttl: zod_v4__rspack_import_1.KCZ([
+                    zod_v4__rspack_import_1.aig(),
+                    zod_v4__rspack_import_1.chJ()
                 ]),
-                createdAt: zod_v4__rspack_import_0.YjP(),
-                lastUpdatedAt: zod_v4__rspack_import_0.YjP(),
-                pollInterval: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.aig()),
-                statusMessage: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP())
+                createdAt: zod_v4__rspack_import_1.YjP(),
+                lastUpdatedAt: zod_v4__rspack_import_1.YjP(),
+                pollInterval: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.aig()),
+                statusMessage: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP())
             });
             const CreateTaskResultSchema$1 = ResultSchema$1.extend({
                 task: TaskSchema$1
             });
             const TaskStatusNotificationParamsSchema$1 = NotificationsParamsSchema$1.merge(TaskSchema$1);
             const TaskStatusNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/tasks/status"),
+                method: zod_v4__rspack_import_1.euz("notifications/tasks/status"),
                 params: TaskStatusNotificationParamsSchema$1
             });
             const GetTaskRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("tasks/get"),
+                method: zod_v4__rspack_import_1.euz("tasks/get"),
                 params: BaseRequestParamsSchema$1.extend({
-                    taskId: zod_v4__rspack_import_0.YjP()
+                    taskId: zod_v4__rspack_import_1.YjP()
                 })
             });
             const GetTaskResultSchema$1 = ResultSchema$1.merge(TaskSchema$1);
             const GetTaskPayloadRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("tasks/result"),
+                method: zod_v4__rspack_import_1.euz("tasks/result"),
                 params: BaseRequestParamsSchema$1.extend({
-                    taskId: zod_v4__rspack_import_0.YjP()
+                    taskId: zod_v4__rspack_import_1.YjP()
                 })
             });
             const GetTaskPayloadResultSchema$1 = ResultSchema$1.loose();
             const ListTasksRequestSchema$1 = PaginatedRequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("tasks/list")
+                method: zod_v4__rspack_import_1.euz("tasks/list")
             });
             const ListTasksResultSchema$1 = PaginatedResultSchema$1.extend({
-                tasks: zod_v4__rspack_import_0.YOg(TaskSchema$1)
+                tasks: arrayOf(TaskSchema$1)
             });
             const CancelTaskRequestSchema$1 = RequestSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("tasks/cancel"),
+                method: zod_v4__rspack_import_1.euz("tasks/cancel"),
                 params: BaseRequestParamsSchema$1.extend({
-                    taskId: zod_v4__rspack_import_0.YjP()
+                    taskId: zod_v4__rspack_import_1.YjP()
                 })
             });
             return {
@@ -13952,7 +14100,7 @@ var __webpack_modules__ = {
                 ListTasksResultSchema: ListTasksResultSchema$1,
                 CancelTaskRequestSchema: CancelTaskRequestSchema$1,
                 CancelTaskResultSchema: ResultSchema$1.merge(TaskSchema$1),
-                ClientRequestSchema: zod_v4__rspack_import_0.KCZ([
+                ClientRequestSchema: zod_v4__rspack_import_1.KCZ([
                     PingRequestSchema$1,
                     InitializeRequestSchema$1,
                     CompleteRequestSchema$1,
@@ -13971,14 +14119,14 @@ var __webpack_modules__ = {
                     ListTasksRequestSchema$1,
                     CancelTaskRequestSchema$1
                 ]),
-                ClientNotificationSchema: zod_v4__rspack_import_0.KCZ([
+                ClientNotificationSchema: zod_v4__rspack_import_1.KCZ([
                     CancelledNotificationSchema$1,
                     ProgressNotificationSchema$1,
                     InitializedNotificationSchema$1,
                     RootsListChangedNotificationSchema$1,
                     TaskStatusNotificationSchema$1
                 ]),
-                ClientResultSchema: zod_v4__rspack_import_0.KCZ([
+                ClientResultSchema: zod_v4__rspack_import_1.KCZ([
                     EmptyResultSchema$1,
                     CreateMessageResultSchema$1,
                     CreateMessageResultWithToolsSchema$1,
@@ -13988,7 +14136,7 @@ var __webpack_modules__ = {
                     ListTasksResultSchema$1,
                     CreateTaskResultSchema$1
                 ]),
-                ServerRequestSchema: zod_v4__rspack_import_0.KCZ([
+                ServerRequestSchema: zod_v4__rspack_import_1.KCZ([
                     PingRequestSchema$1,
                     CreateMessageRequestSchema$1,
                     ElicitRequestSchema$1,
@@ -13998,7 +14146,7 @@ var __webpack_modules__ = {
                     ListTasksRequestSchema$1,
                     CancelTaskRequestSchema$1
                 ]),
-                ServerNotificationSchema: zod_v4__rspack_import_0.KCZ([
+                ServerNotificationSchema: zod_v4__rspack_import_1.KCZ([
                     CancelledNotificationSchema$1,
                     ProgressNotificationSchema$1,
                     LoggingMessageNotificationSchema$1,
@@ -14009,7 +14157,7 @@ var __webpack_modules__ = {
                     TaskStatusNotificationSchema$1,
                     ElicitationCompleteNotificationSchema$1
                 ]),
-                ServerResultSchema: zod_v4__rspack_import_0.KCZ([
+                ServerResultSchema: zod_v4__rspack_import_1.KCZ([
                     EmptyResultSchema$1,
                     InitializeResultSchema$1,
                     CompleteResultSchema$1,
@@ -14024,7 +14172,7 @@ var __webpack_modules__ = {
                     ListTasksResultSchema$1,
                     CreateTaskResultSchema$1
                 ]),
-                CallToolResultWireSchema: zod_v4__rspack_import_0.L5J().superRefine((value, ctx)=>{
+                CallToolResultWireSchema: zod_v4__rspack_import_1.L5J().superRefine((value, ctx)=>{
                     if (typeof value !== "object" || value === null || Array.isArray(value) || value.content !== void 0) return;
                     for (const key of TOOL_RESULT_FOREIGN_FAMILY_KEYS)if (key in value) {
                         ctx.addIssue({
@@ -14055,6 +14203,12 @@ var __webpack_modules__ = {
                     }
                 ]
             };
+        }
+        const MAX_LENGTH = 8192;
+        function validationMessage(error) {
+            const text = String(error);
+            if (text.length <= MAX_LENGTH) return text;
+            return text.slice(0, MAX_LENGTH).replace(/[\uD800-\uDBFF]$/, "") + "... (truncated)";
         }
         function isNonObjectJsonSchemaRoot(json) {
             return json["type"] !== "object";
@@ -14090,7 +14244,7 @@ var __webpack_modules__ = {
                     "result"
                 ]
             };
-            const convertRecursiveRefs = (0, _dialects_CDpMbily_mjs__rspack_import_2.n)(natural["$schema"]) && natural["$recursiveAnchor"] !== true;
+            const convertRecursiveRefs = (0, _dialects_DUu5i6nd_mjs__rspack_import_3.n)(natural["$schema"]) && natural["$recursiveAnchor"] !== true;
             const rewriteRefs = (node, parentIsNameMap)=>{
                 if (Array.isArray(node)) return node.map((item)=>rewriteRefs(item, false));
                 if (node === null || typeof node !== "object") return node;
@@ -14277,7 +14431,7 @@ var __webpack_modules__ = {
             } : {
                 ok: false,
                 reason: "invalid",
-                message: String(parsed.error)
+                message: validationMessage(parsed.error)
             };
         }
         const NOT_IN_ERA$1 = {
@@ -14352,29 +14506,36 @@ var __webpack_modules__ = {
             checkInboundEnvelope: (_material)=>void 0
         };
         function build() {
-            const JSONValueSchema$1 = zod_v4__rspack_import_0.RZV(()=>zod_v4__rspack_import_0.KCZ([
-                    zod_v4__rspack_import_0.YjP(),
-                    zod_v4__rspack_import_0.aig(),
-                    zod_v4__rspack_import_0.zMY(),
-                    zod_v4__rspack_import_0.chJ(),
-                    zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONValueSchema$1),
-                    zod_v4__rspack_import_0.YOg(JSONValueSchema$1)
-                ]));
-            const JSONObjectSchema$1 = zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONValueSchema$1);
-            const ProgressTokenSchema$1 = zod_v4__rspack_import_0.KCZ([
-                zod_v4__rspack_import_0.YjP(),
-                zod_v4__rspack_import_0.aig().int()
+            const JSONNumberSchema = zod_v4__rspack_import_1.bzn().refine((value)=>typeof value === "number" && !Number.isNaN(value)).meta({
+                type: "number"
+            });
+            const JSONValueSchema$1 = zod_v4__rspack_import_1.RZV(()=>zod_v4__rspack_import_1.KCZ([
+                    zod_v4__rspack_import_1.YjP(),
+                    JSONNumberSchema,
+                    zod_v4__rspack_import_1.zMY(),
+                    zod_v4__rspack_import_1.chJ(),
+                    zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), JSONValueSchema$1),
+                    zod_v4__rspack_import_1.YOg(JSONValueSchema$1)
+                ]).check((ctx)=>{
+                    for (const issue of ctx.issues)Object.assign(issue, {
+                        continue: false
+                    });
+                }));
+            const JSONObjectSchema$1 = zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), JSONValueSchema$1);
+            const ProgressTokenSchema$1 = zod_v4__rspack_import_1.KCZ([
+                zod_v4__rspack_import_1.YjP(),
+                zod_v4__rspack_import_1.aig().int()
             ]);
-            const CursorSchema$1 = zod_v4__rspack_import_0.YjP();
-            const RequestIdSchema$1 = zod_v4__rspack_import_0.KCZ([
-                zod_v4__rspack_import_0.YjP(),
-                zod_v4__rspack_import_0.aig().int()
+            const CursorSchema$1 = zod_v4__rspack_import_1.YjP();
+            const RequestIdSchema$1 = zod_v4__rspack_import_1.KCZ([
+                zod_v4__rspack_import_1.YjP(),
+                zod_v4__rspack_import_1.aig().int()
             ]);
-            const RoleSchema$1 = zod_v4__rspack_import_0.k5n([
+            const RoleSchema$1 = zod_v4__rspack_import_1.k5n([
                 "user",
                 "assistant"
             ]);
-            const LoggingLevelSchema$1 = zod_v4__rspack_import_0.k5n([
+            const LoggingLevelSchema$1 = zod_v4__rspack_import_1.k5n([
                 "debug",
                 "info",
                 "notice",
@@ -14384,7 +14545,7 @@ var __webpack_modules__ = {
                 "alert",
                 "emergency"
             ]);
-            const Base64Schema = zod_v4__rspack_import_0.YjP().refine((val)=>{
+            const Base64Schema = zod_v4__rspack_import_1.YjP().refine((val)=>{
                 try {
                     atob(val);
                     return true;
@@ -14394,404 +14555,404 @@ var __webpack_modules__ = {
             }, {
                 message: "Invalid Base64 string"
             });
-            const TaskMetadataSchema$1 = zod_v4__rspack_import_0.Ikc({
-                ttl: zod_v4__rspack_import_0.aig().optional()
+            const TaskMetadataSchema$1 = zod_v4__rspack_import_1.Ikc({
+                ttl: zod_v4__rspack_import_1.aig().optional()
             });
-            const RelatedTaskMetadataSchema$1 = zod_v4__rspack_import_0.Ikc({
-                taskId: zod_v4__rspack_import_0.YjP()
+            const RelatedTaskMetadataSchema$1 = zod_v4__rspack_import_1.Ikc({
+                taskId: zod_v4__rspack_import_1.YjP()
             });
-            const RequestMetaSchema$1 = zod_v4__rspack_import_0._H3({
+            const RequestMetaSchema$1 = zod_v4__rspack_import_1._H3({
                 progressToken: ProgressTokenSchema$1.optional(),
                 "io.modelcontextprotocol/related-task": RelatedTaskMetadataSchema$1.optional()
             });
-            const BaseRequestParamsSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const BaseRequestParamsSchema$1 = zod_v4__rspack_import_1.Ikc({
                 _meta: RequestMetaSchema$1.optional()
             });
             const TaskAugmentedRequestParamsSchema$1 = BaseRequestParamsSchema$1.extend({
                 task: TaskMetadataSchema$1.optional()
             });
-            const NotificationsParamsSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const NotificationsParamsSchema$1 = zod_v4__rspack_import_1.Ikc({
                 _meta: RequestMetaSchema$1.optional()
             });
-            const NotificationSchema$1 = zod_v4__rspack_import_0.Ikc({
-                method: zod_v4__rspack_import_0.YjP(),
+            const NotificationSchema$1 = zod_v4__rspack_import_1.Ikc({
+                method: zod_v4__rspack_import_1.YjP(),
                 params: NotificationsParamsSchema$1.loose().optional()
             });
-            const IconSchema$1 = zod_v4__rspack_import_0.Ikc({
-                src: zod_v4__rspack_import_0.YjP(),
-                mimeType: zod_v4__rspack_import_0.YjP().optional(),
-                sizes: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional(),
-                theme: zod_v4__rspack_import_0.k5n([
+            const IconSchema$1 = zod_v4__rspack_import_1.Ikc({
+                src: zod_v4__rspack_import_1.YjP(),
+                mimeType: zod_v4__rspack_import_1.YjP().optional(),
+                sizes: arrayOf(zod_v4__rspack_import_1.YjP()).optional(),
+                theme: zod_v4__rspack_import_1.k5n([
                     "light",
                     "dark"
                 ]).optional()
             });
-            const IconsSchema$1 = zod_v4__rspack_import_0.Ikc({
-                icons: zod_v4__rspack_import_0.YOg(IconSchema$1).optional()
+            const IconsSchema$1 = zod_v4__rspack_import_1.Ikc({
+                icons: arrayOf(IconSchema$1).optional()
             });
-            const BaseMetadataSchema$1 = zod_v4__rspack_import_0.Ikc({
-                name: zod_v4__rspack_import_0.YjP(),
-                title: zod_v4__rspack_import_0.YjP().optional()
+            const BaseMetadataSchema$1 = zod_v4__rspack_import_1.Ikc({
+                name: zod_v4__rspack_import_1.YjP(),
+                title: zod_v4__rspack_import_1.YjP().optional()
             });
             const ImplementationSchema$1 = BaseMetadataSchema$1.extend({
                 ...BaseMetadataSchema$1.shape,
                 ...IconsSchema$1.shape,
-                version: zod_v4__rspack_import_0.YjP(),
-                websiteUrl: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional()
+                version: zod_v4__rspack_import_1.YjP(),
+                websiteUrl: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional()
             });
-            const FormElicitationCapabilitySchema = zod_v4__rspack_import_0.E$q(zod_v4__rspack_import_0.Ikc({
-                applyDefaults: zod_v4__rspack_import_0.zMY().optional()
-            }), JSONObjectSchema$1);
-            const ElicitationCapabilitySchema = zod_v4__rspack_import_0.vkY((value)=>{
+            const FormElicitationCapabilitySchema = zod_v4__rspack_import_1.E$q(zod_v4__rspack_import_1.Ikc({
+                applyDefaults: zod_v4__rspack_import_1.zMY().optional()
+            }), JSONObjectSchema$1.overwrite(({ applyDefaults: _applyDefaults, ...rest })=>rest));
+            const ElicitationCapabilitySchema = zod_v4__rspack_import_1.vkY((value)=>{
                 if (value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 0) return {
                     form: {}
                 };
                 return value;
-            }, zod_v4__rspack_import_0.E$q(zod_v4__rspack_import_0.Ikc({
+            }, zod_v4__rspack_import_1.E$q(zod_v4__rspack_import_1.Ikc({
                 form: FormElicitationCapabilitySchema.optional(),
                 url: JSONObjectSchema$1.optional()
-            }), JSONObjectSchema$1.optional()));
-            const ClientTasksCapabilitySchema$1 = zod_v4__rspack_import_0._H3({
+            }), JSONObjectSchema$1.overwrite(({ form: _form, url: _url, ...rest })=>rest).optional()));
+            const ClientTasksCapabilitySchema$1 = zod_v4__rspack_import_1._H3({
                 list: JSONObjectSchema$1.optional(),
                 cancel: JSONObjectSchema$1.optional(),
-                requests: zod_v4__rspack_import_0._H3({
-                    sampling: zod_v4__rspack_import_0._H3({
+                requests: zod_v4__rspack_import_1._H3({
+                    sampling: zod_v4__rspack_import_1._H3({
                         createMessage: JSONObjectSchema$1.optional()
                     }).optional(),
-                    elicitation: zod_v4__rspack_import_0._H3({
+                    elicitation: zod_v4__rspack_import_1._H3({
                         create: JSONObjectSchema$1.optional()
                     }).optional()
                 }).optional()
             });
-            const ServerTasksCapabilitySchema$1 = zod_v4__rspack_import_0._H3({
+            const ServerTasksCapabilitySchema$1 = zod_v4__rspack_import_1._H3({
                 list: JSONObjectSchema$1.optional(),
                 cancel: JSONObjectSchema$1.optional(),
-                requests: zod_v4__rspack_import_0._H3({
-                    tools: zod_v4__rspack_import_0._H3({
+                requests: zod_v4__rspack_import_1._H3({
+                    tools: zod_v4__rspack_import_1._H3({
                         call: JSONObjectSchema$1.optional()
                     }).optional()
                 }).optional()
             });
-            const ClientCapabilitiesSchema$1 = zod_v4__rspack_import_0.Ikc({
-                experimental: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONObjectSchema$1).optional(),
-                sampling: zod_v4__rspack_import_0.Ikc({
+            const ClientCapabilitiesSchema$1 = zod_v4__rspack_import_1.Ikc({
+                experimental: recordOf(JSONObjectSchema$1).optional(),
+                sampling: zod_v4__rspack_import_1.Ikc({
                     context: JSONObjectSchema$1.optional(),
                     tools: JSONObjectSchema$1.optional()
                 }).optional(),
                 elicitation: ElicitationCapabilitySchema.optional(),
-                roots: zod_v4__rspack_import_0.Ikc({
-                    listChanged: zod_v4__rspack_import_0.zMY().optional()
+                roots: zod_v4__rspack_import_1.Ikc({
+                    listChanged: zod_v4__rspack_import_1.zMY().optional()
                 }).optional(),
                 tasks: ClientTasksCapabilitySchema$1.optional(),
-                extensions: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONObjectSchema$1).optional()
+                extensions: recordOf(JSONObjectSchema$1).optional()
             });
-            const ServerCapabilitiesSchema$1 = zod_v4__rspack_import_0.Ikc({
-                experimental: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONObjectSchema$1).optional(),
+            const ServerCapabilitiesSchema$1 = zod_v4__rspack_import_1.Ikc({
+                experimental: recordOf(JSONObjectSchema$1).optional(),
                 logging: JSONObjectSchema$1.optional(),
                 completions: JSONObjectSchema$1.optional(),
-                prompts: zod_v4__rspack_import_0.Ikc({
-                    listChanged: zod_v4__rspack_import_0.zMY().optional()
+                prompts: zod_v4__rspack_import_1.Ikc({
+                    listChanged: zod_v4__rspack_import_1.zMY().optional()
                 }).optional(),
-                resources: zod_v4__rspack_import_0.Ikc({
-                    subscribe: zod_v4__rspack_import_0.zMY().optional(),
-                    listChanged: zod_v4__rspack_import_0.zMY().optional()
+                resources: zod_v4__rspack_import_1.Ikc({
+                    subscribe: zod_v4__rspack_import_1.zMY().optional(),
+                    listChanged: zod_v4__rspack_import_1.zMY().optional()
                 }).optional(),
-                tools: zod_v4__rspack_import_0.Ikc({
-                    listChanged: zod_v4__rspack_import_0.zMY().optional()
+                tools: zod_v4__rspack_import_1.Ikc({
+                    listChanged: zod_v4__rspack_import_1.zMY().optional()
                 }).optional(),
                 tasks: ServerTasksCapabilitySchema$1.optional(),
-                extensions: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONObjectSchema$1).optional()
+                extensions: recordOf(JSONObjectSchema$1).optional()
             });
-            const ProgressSchema$1 = zod_v4__rspack_import_0.Ikc({
-                progress: zod_v4__rspack_import_0.aig(),
-                total: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.aig()),
-                message: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP())
+            const ProgressSchema$1 = zod_v4__rspack_import_1.Ikc({
+                progress: zod_v4__rspack_import_1.aig(),
+                total: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.aig()),
+                message: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP())
             });
-            const ProgressNotificationParamsSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const ProgressNotificationParamsSchema$1 = zod_v4__rspack_import_1.Ikc({
                 ...NotificationsParamsSchema$1.shape,
                 ...ProgressSchema$1.shape,
                 progressToken: ProgressTokenSchema$1
             });
             const ProgressNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/progress"),
+                method: zod_v4__rspack_import_1.euz("notifications/progress"),
                 params: ProgressNotificationParamsSchema$1
             });
             const LoggingMessageNotificationParamsSchema$1 = NotificationsParamsSchema$1.extend({
                 level: LoggingLevelSchema$1,
-                logger: zod_v4__rspack_import_0.YjP().optional(),
-                data: zod_v4__rspack_import_0.L5J()
+                logger: zod_v4__rspack_import_1.YjP().optional(),
+                data: zod_v4__rspack_import_1.L5J()
             });
             const LoggingMessageNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/message"),
+                method: zod_v4__rspack_import_1.euz("notifications/message"),
                 params: LoggingMessageNotificationParamsSchema$1
             });
-            const ResourceContentsSchema$1 = zod_v4__rspack_import_0.Ikc({
-                uri: zod_v4__rspack_import_0.YjP(),
-                mimeType: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            const ResourceContentsSchema$1 = zod_v4__rspack_import_1.Ikc({
+                uri: zod_v4__rspack_import_1.YjP(),
+                mimeType: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
             const TextResourceContentsSchema$1 = ResourceContentsSchema$1.extend({
-                text: zod_v4__rspack_import_0.YjP()
+                text: zod_v4__rspack_import_1.YjP()
             });
             const BlobResourceContentsSchema$1 = ResourceContentsSchema$1.extend({
                 blob: Base64Schema
             });
-            const AnnotationsSchema$1 = zod_v4__rspack_import_0.Ikc({
-                audience: zod_v4__rspack_import_0.YOg(RoleSchema$1).optional(),
-                priority: zod_v4__rspack_import_0.aig().min(0).max(1).optional(),
-                lastModified: zod_v4__rspack_import_1.w$({
+            const AnnotationsSchema$1 = zod_v4__rspack_import_1.Ikc({
+                audience: arrayOf(RoleSchema$1).optional(),
+                priority: zod_v4__rspack_import_1.aig().min(0).max(1).optional(),
+                lastModified: zod_v4__rspack_import_2.w$({
                     offset: true
                 }).optional()
             });
-            const ResourceSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const ResourceSchema$1 = zod_v4__rspack_import_1.Ikc({
                 ...BaseMetadataSchema$1.shape,
                 ...IconsSchema$1.shape,
-                uri: zod_v4__rspack_import_0.YjP(),
-                description: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-                mimeType: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-                size: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.aig()),
+                uri: zod_v4__rspack_import_1.YjP(),
+                description: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+                mimeType: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+                size: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.aig()),
                 annotations: AnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0._H3({}))
+                _meta: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1._H3({}))
             });
-            const ResourceTemplateSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const ResourceTemplateSchema$1 = zod_v4__rspack_import_1.Ikc({
                 ...BaseMetadataSchema$1.shape,
                 ...IconsSchema$1.shape,
-                uriTemplate: zod_v4__rspack_import_0.YjP(),
-                description: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-                mimeType: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
+                uriTemplate: zod_v4__rspack_import_1.YjP(),
+                description: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+                mimeType: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
                 annotations: AnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0._H3({}))
+                _meta: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1._H3({}))
             });
             const ResourceListChangedNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/resources/list_changed"),
+                method: zod_v4__rspack_import_1.euz("notifications/resources/list_changed"),
                 params: NotificationsParamsSchema$1.optional()
             });
             const ResourceUpdatedNotificationParamsSchema$1 = NotificationsParamsSchema$1.extend({
-                uri: zod_v4__rspack_import_0.YjP()
+                uri: zod_v4__rspack_import_1.YjP()
             });
             const ResourceUpdatedNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/resources/updated"),
+                method: zod_v4__rspack_import_1.euz("notifications/resources/updated"),
                 params: ResourceUpdatedNotificationParamsSchema$1
             });
-            const PromptArgumentSchema$1 = zod_v4__rspack_import_0.Ikc({
-                name: zod_v4__rspack_import_0.YjP(),
-                description: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-                required: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.zMY())
+            const PromptArgumentSchema$1 = zod_v4__rspack_import_1.Ikc({
+                name: zod_v4__rspack_import_1.YjP(),
+                description: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+                required: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.zMY())
             });
-            const PromptSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const PromptSchema$1 = zod_v4__rspack_import_1.Ikc({
                 ...BaseMetadataSchema$1.shape,
                 ...IconsSchema$1.shape,
-                description: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-                arguments: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YOg(PromptArgumentSchema$1)),
-                _meta: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0._H3({}))
+                description: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+                arguments: zod_v4__rspack_import_1.lqM(arrayOf(PromptArgumentSchema$1)),
+                _meta: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1._H3({}))
             });
             const PromptListChangedNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/prompts/list_changed"),
+                method: zod_v4__rspack_import_1.euz("notifications/prompts/list_changed"),
                 params: NotificationsParamsSchema$1.optional()
             });
-            const TextContentSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("text"),
-                text: zod_v4__rspack_import_0.YjP(),
+            const TextContentSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("text"),
+                text: zod_v4__rspack_import_1.YjP(),
                 annotations: AnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
-            const ImageContentSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("image"),
+            const ImageContentSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("image"),
                 data: Base64Schema,
-                mimeType: zod_v4__rspack_import_0.YjP(),
+                mimeType: zod_v4__rspack_import_1.YjP(),
                 annotations: AnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
-            const AudioContentSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("audio"),
+            const AudioContentSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("audio"),
                 data: Base64Schema,
-                mimeType: zod_v4__rspack_import_0.YjP(),
+                mimeType: zod_v4__rspack_import_1.YjP(),
                 annotations: AnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
-            const ToolUseContentSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("tool_use"),
-                name: zod_v4__rspack_import_0.YjP(),
-                id: zod_v4__rspack_import_0.YjP(),
-                input: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            const ToolUseContentSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("tool_use"),
+                name: zod_v4__rspack_import_1.YjP(),
+                id: zod_v4__rspack_import_1.YjP(),
+                input: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()),
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
-            const EmbeddedResourceSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("resource"),
-                resource: zod_v4__rspack_import_0.KCZ([
+            const EmbeddedResourceSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("resource"),
+                resource: zod_v4__rspack_import_1.KCZ([
                     TextResourceContentsSchema$1,
                     BlobResourceContentsSchema$1
                 ]),
                 annotations: AnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
             const ResourceLinkSchema$1 = ResourceSchema$1.extend({
-                type: zod_v4__rspack_import_0.euz("resource_link")
+                type: zod_v4__rspack_import_1.euz("resource_link")
             });
-            const ContentBlockSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const ContentBlockSchema$1 = zod_v4__rspack_import_1.KCZ([
                 TextContentSchema$1,
                 ImageContentSchema$1,
                 AudioContentSchema$1,
                 ResourceLinkSchema$1,
                 EmbeddedResourceSchema$1
             ]);
-            const PromptMessageSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const PromptMessageSchema$1 = zod_v4__rspack_import_1.Ikc({
                 role: RoleSchema$1,
                 content: ContentBlockSchema$1
             });
-            const ToolAnnotationsSchema$1 = zod_v4__rspack_import_0.Ikc({
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                readOnlyHint: zod_v4__rspack_import_0.zMY().optional(),
-                destructiveHint: zod_v4__rspack_import_0.zMY().optional(),
-                idempotentHint: zod_v4__rspack_import_0.zMY().optional(),
-                openWorldHint: zod_v4__rspack_import_0.zMY().optional()
+            const ToolAnnotationsSchema$1 = zod_v4__rspack_import_1.Ikc({
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                readOnlyHint: zod_v4__rspack_import_1.zMY().optional(),
+                destructiveHint: zod_v4__rspack_import_1.zMY().optional(),
+                idempotentHint: zod_v4__rspack_import_1.zMY().optional(),
+                openWorldHint: zod_v4__rspack_import_1.zMY().optional()
             });
             const ToolListChangedNotificationSchema$1 = NotificationSchema$1.extend({
-                method: zod_v4__rspack_import_0.euz("notifications/tools/list_changed"),
+                method: zod_v4__rspack_import_1.euz("notifications/tools/list_changed"),
                 params: NotificationsParamsSchema$1.optional()
             });
-            const ModelHintSchema$1 = zod_v4__rspack_import_0.Ikc({
-                name: zod_v4__rspack_import_0.YjP().optional()
+            const ModelHintSchema$1 = zod_v4__rspack_import_1.Ikc({
+                name: zod_v4__rspack_import_1.YjP().optional()
             });
-            const ModelPreferencesSchema$1 = zod_v4__rspack_import_0.Ikc({
-                hints: zod_v4__rspack_import_0.YOg(ModelHintSchema$1).optional(),
-                costPriority: zod_v4__rspack_import_0.aig().min(0).max(1).optional(),
-                speedPriority: zod_v4__rspack_import_0.aig().min(0).max(1).optional(),
-                intelligencePriority: zod_v4__rspack_import_0.aig().min(0).max(1).optional()
+            const ModelPreferencesSchema$1 = zod_v4__rspack_import_1.Ikc({
+                hints: arrayOf(ModelHintSchema$1).optional(),
+                costPriority: zod_v4__rspack_import_1.aig().min(0).max(1).optional(),
+                speedPriority: zod_v4__rspack_import_1.aig().min(0).max(1).optional(),
+                intelligencePriority: zod_v4__rspack_import_1.aig().min(0).max(1).optional()
             });
-            const ToolChoiceSchema$1 = zod_v4__rspack_import_0.Ikc({
-                mode: zod_v4__rspack_import_0.k5n([
+            const ToolChoiceSchema$1 = zod_v4__rspack_import_1.Ikc({
+                mode: zod_v4__rspack_import_1.k5n([
                     "auto",
                     "required",
                     "none"
                 ]).optional()
             });
-            const BooleanSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("boolean"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                default: zod_v4__rspack_import_0.zMY().optional()
+            const BooleanSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("boolean"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                default: zod_v4__rspack_import_1.zMY().optional()
             });
-            const StringSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("string"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                minLength: zod_v4__rspack_import_0.aig().optional(),
-                maxLength: zod_v4__rspack_import_0.aig().optional(),
-                format: zod_v4__rspack_import_0.k5n([
+            const StringSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("string"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                minLength: zod_v4__rspack_import_1.aig().optional(),
+                maxLength: zod_v4__rspack_import_1.aig().optional(),
+                format: zod_v4__rspack_import_1.k5n([
                     "email",
                     "uri",
                     "date",
                     "date-time"
                 ]).optional(),
-                default: zod_v4__rspack_import_0.YjP().optional()
+                default: zod_v4__rspack_import_1.YjP().optional()
             });
-            const NumberSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.k5n([
+            const NumberSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.k5n([
                     "number",
                     "integer"
                 ]),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                minimum: zod_v4__rspack_import_0.aig().optional(),
-                maximum: zod_v4__rspack_import_0.aig().optional(),
-                default: zod_v4__rspack_import_0.aig().optional()
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                minimum: zod_v4__rspack_import_1.aig().optional(),
+                maximum: zod_v4__rspack_import_1.aig().optional(),
+                default: zod_v4__rspack_import_1.aig().optional()
             });
-            const UntitledSingleSelectEnumSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("string"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                enum: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()),
-                default: zod_v4__rspack_import_0.YjP().optional()
+            const UntitledSingleSelectEnumSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("string"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                enum: arrayOf(zod_v4__rspack_import_1.YjP()),
+                default: zod_v4__rspack_import_1.YjP().optional()
             });
-            const TitledSingleSelectEnumSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("string"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                oneOf: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.Ikc({
-                    const: zod_v4__rspack_import_0.YjP(),
-                    title: zod_v4__rspack_import_0.YjP()
+            const TitledSingleSelectEnumSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("string"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                oneOf: arrayOf(zod_v4__rspack_import_1.Ikc({
+                    const: zod_v4__rspack_import_1.YjP(),
+                    title: zod_v4__rspack_import_1.YjP()
                 })),
-                default: zod_v4__rspack_import_0.YjP().optional()
+                default: zod_v4__rspack_import_1.YjP().optional()
             });
-            const LegacyTitledEnumSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("string"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                enum: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()),
-                enumNames: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional(),
-                default: zod_v4__rspack_import_0.YjP().optional()
+            const LegacyTitledEnumSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("string"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                enum: arrayOf(zod_v4__rspack_import_1.YjP()),
+                enumNames: arrayOf(zod_v4__rspack_import_1.YjP()).optional(),
+                default: zod_v4__rspack_import_1.YjP().optional()
             });
-            const SingleSelectEnumSchemaSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const SingleSelectEnumSchemaSchema$1 = zod_v4__rspack_import_1.KCZ([
                 UntitledSingleSelectEnumSchemaSchema$1,
                 TitledSingleSelectEnumSchemaSchema$1
             ]);
-            const UntitledMultiSelectEnumSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("array"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                minItems: zod_v4__rspack_import_0.aig().optional(),
-                maxItems: zod_v4__rspack_import_0.aig().optional(),
-                items: zod_v4__rspack_import_0.Ikc({
-                    type: zod_v4__rspack_import_0.euz("string"),
-                    enum: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP())
+            const UntitledMultiSelectEnumSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("array"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                minItems: zod_v4__rspack_import_1.aig().optional(),
+                maxItems: zod_v4__rspack_import_1.aig().optional(),
+                items: zod_v4__rspack_import_1.Ikc({
+                    type: zod_v4__rspack_import_1.euz("string"),
+                    enum: arrayOf(zod_v4__rspack_import_1.YjP())
                 }),
-                default: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
+                default: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
             });
-            const TitledMultiSelectEnumSchemaSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("array"),
-                title: zod_v4__rspack_import_0.YjP().optional(),
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                minItems: zod_v4__rspack_import_0.aig().optional(),
-                maxItems: zod_v4__rspack_import_0.aig().optional(),
-                items: zod_v4__rspack_import_0.Ikc({
-                    anyOf: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.Ikc({
-                        const: zod_v4__rspack_import_0.YjP(),
-                        title: zod_v4__rspack_import_0.YjP()
+            const TitledMultiSelectEnumSchemaSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("array"),
+                title: zod_v4__rspack_import_1.YjP().optional(),
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                minItems: zod_v4__rspack_import_1.aig().optional(),
+                maxItems: zod_v4__rspack_import_1.aig().optional(),
+                items: zod_v4__rspack_import_1.Ikc({
+                    anyOf: arrayOf(zod_v4__rspack_import_1.Ikc({
+                        const: zod_v4__rspack_import_1.YjP(),
+                        title: zod_v4__rspack_import_1.YjP()
                     }))
                 }),
-                default: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
+                default: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
             });
-            const MultiSelectEnumSchemaSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const MultiSelectEnumSchemaSchema$1 = zod_v4__rspack_import_1.KCZ([
                 UntitledMultiSelectEnumSchemaSchema$1,
                 TitledMultiSelectEnumSchemaSchema$1
             ]);
-            const EnumSchemaSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const EnumSchemaSchema$1 = zod_v4__rspack_import_1.KCZ([
                 LegacyTitledEnumSchemaSchema$1,
                 SingleSelectEnumSchemaSchema$1,
                 MultiSelectEnumSchemaSchema$1
             ]);
-            const PrimitiveSchemaDefinitionSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const PrimitiveSchemaDefinitionSchema$1 = zod_v4__rspack_import_1.KCZ([
                 EnumSchemaSchema$1,
                 BooleanSchemaSchema$1,
                 StringSchemaSchema$1,
                 NumberSchemaSchema$1
             ]);
             const ElicitRequestFormParamsSchema$1 = TaskAugmentedRequestParamsSchema$1.extend({
-                mode: zod_v4__rspack_import_0.euz("form").optional(),
-                message: zod_v4__rspack_import_0.YjP(),
-                requestedSchema: zod_v4__rspack_import_0.Ikc({
-                    type: zod_v4__rspack_import_0.euz("object"),
-                    properties: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), PrimitiveSchemaDefinitionSchema$1),
-                    required: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
-                }).catchall(zod_v4__rspack_import_0.L5J())
+                mode: zod_v4__rspack_import_1.euz("form").optional(),
+                message: zod_v4__rspack_import_1.YjP(),
+                requestedSchema: zod_v4__rspack_import_1.Ikc({
+                    type: zod_v4__rspack_import_1.euz("object"),
+                    properties: recordOf(PrimitiveSchemaDefinitionSchema$1),
+                    required: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
+                }).catchall(zod_v4__rspack_import_1.L5J())
             });
-            const ResourceTemplateReferenceSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("ref/resource"),
-                uri: zod_v4__rspack_import_0.YjP()
+            const ResourceTemplateReferenceSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("ref/resource"),
+                uri: zod_v4__rspack_import_1.YjP()
             });
-            const PromptReferenceSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("ref/prompt"),
-                name: zod_v4__rspack_import_0.YjP()
+            const PromptReferenceSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("ref/prompt"),
+                name: zod_v4__rspack_import_1.YjP()
             });
-            const RootSchema$1 = zod_v4__rspack_import_0.Ikc({
-                uri: zod_v4__rspack_import_0.YjP().startsWith("file://"),
-                name: zod_v4__rspack_import_0.YjP().optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            const RootSchema$1 = zod_v4__rspack_import_1.Ikc({
+                uri: zod_v4__rspack_import_1.YjP().startsWith("file://"),
+                name: zod_v4__rspack_import_1.YjP().optional(),
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
             const sharedClientCapabilityShape = ClientCapabilitiesSchema$1.shape;
-            const ClientCapabilities2026Schema = zod_v4__rspack_import_0.Ikc({
+            const ClientCapabilities2026Schema = zod_v4__rspack_import_1.Ikc({
                 experimental: sharedClientCapabilityShape.experimental,
                 sampling: sharedClientCapabilityShape.sampling,
                 elicitation: sharedClientCapabilityShape.elicitation,
@@ -14799,7 +14960,7 @@ var __webpack_modules__ = {
                 extensions: sharedClientCapabilityShape.extensions
             });
             const sharedServerCapabilityShape = ServerCapabilitiesSchema$1.shape;
-            const ServerCapabilities2026Schema = zod_v4__rspack_import_0.Ikc({
+            const ServerCapabilities2026Schema = zod_v4__rspack_import_1.Ikc({
                 experimental: sharedServerCapabilityShape.experimental,
                 logging: sharedServerCapabilityShape.logging,
                 completions: sharedServerCapabilityShape.completions,
@@ -14808,57 +14969,57 @@ var __webpack_modules__ = {
                 tools: sharedServerCapabilityShape.tools,
                 extensions: sharedServerCapabilityShape.extensions
             });
-            const RequestMetaEnvelopeSchema = zod_v4__rspack_import_0._H3({
+            const RequestMetaEnvelopeSchema = zod_v4__rspack_import_1._H3({
                 progressToken: ProgressTokenSchema$1.optional(),
-                [_modelcontextprotocol_core_internal__rspack_import_3._r]: zod_v4__rspack_import_0.YjP(),
-                [_modelcontextprotocol_core_internal__rspack_import_3.sr]: ImplementationSchema$1.optional(),
-                [_modelcontextprotocol_core_internal__rspack_import_3.or]: ClientCapabilities2026Schema,
-                [_modelcontextprotocol_core_internal__rspack_import_3.mr]: LoggingLevelSchema$1.optional()
+                [_modelcontextprotocol_core_internal__rspack_import_4._r]: zod_v4__rspack_import_1.YjP(),
+                [_modelcontextprotocol_core_internal__rspack_import_4.sr]: ImplementationSchema$1.optional(),
+                [_modelcontextprotocol_core_internal__rspack_import_4.or]: ClientCapabilities2026Schema,
+                [_modelcontextprotocol_core_internal__rspack_import_4.mr]: LoggingLevelSchema$1.optional()
             });
-            const ToolSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const ToolSchema$1 = zod_v4__rspack_import_1.Ikc({
                 ...BaseMetadataSchema$1.shape,
                 ...IconsSchema$1.shape,
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                inputSchema: zod_v4__rspack_import_0._H3({
-                    $schema: zod_v4__rspack_import_0.YjP().optional(),
-                    type: zod_v4__rspack_import_0.euz("object")
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                inputSchema: zod_v4__rspack_import_1._H3({
+                    $schema: zod_v4__rspack_import_1.YjP().optional(),
+                    type: zod_v4__rspack_import_1.euz("object")
                 }),
-                outputSchema: zod_v4__rspack_import_0._H3({
-                    $schema: zod_v4__rspack_import_0.YjP().optional()
+                outputSchema: zod_v4__rspack_import_1._H3({
+                    $schema: zod_v4__rspack_import_1.YjP().optional()
                 }).optional(),
                 annotations: ToolAnnotationsSchema$1.optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
-            const ToolResultContentSchema$1 = zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("tool_result"),
-                toolUseId: zod_v4__rspack_import_0.YjP(),
-                content: zod_v4__rspack_import_0.YOg(ContentBlockSchema$1),
-                structuredContent: zod_v4__rspack_import_0.L5J().optional(),
-                isError: zod_v4__rspack_import_0.zMY().optional(),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            const ToolResultContentSchema$1 = zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("tool_result"),
+                toolUseId: zod_v4__rspack_import_1.YjP(),
+                content: arrayOf(ContentBlockSchema$1),
+                structuredContent: zod_v4__rspack_import_1.L5J().optional(),
+                isError: zod_v4__rspack_import_1.zMY().optional(),
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
-            const SamplingMessageContentBlockSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const SamplingMessageContentBlockSchema$1 = zod_v4__rspack_import_1.KCZ([
                 TextContentSchema$1,
                 ImageContentSchema$1,
                 AudioContentSchema$1,
                 ToolUseContentSchema$1,
                 ToolResultContentSchema$1
             ]);
-            const SamplingMessageSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const SamplingMessageSchema$1 = zod_v4__rspack_import_1.Ikc({
                 role: RoleSchema$1,
-                content: zod_v4__rspack_import_0.KCZ([
+                content: zod_v4__rspack_import_1.KCZ([
                     SamplingMessageContentBlockSchema$1,
-                    zod_v4__rspack_import_0.YOg(SamplingMessageContentBlockSchema$1)
+                    arrayOf(SamplingMessageContentBlockSchema$1)
                 ]),
-                _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+                _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
             });
-            const ResultTypeSchema = zod_v4__rspack_import_0.YjP();
-            const ResultMetaSchema = zod_v4__rspack_import_0._H3({
-                [_modelcontextprotocol_core_internal__rspack_import_3.yr]: ImplementationSchema$1.optional().catch(void 0)
+            const ResultTypeSchema = zod_v4__rspack_import_1.YjP();
+            const ResultMetaSchema = zod_v4__rspack_import_1._H3({
+                [_modelcontextprotocol_core_internal__rspack_import_4.yr]: ImplementationSchema$1.optional().catch(void 0)
             });
             const wireMeta = ResultMetaSchema.optional();
             function wireResult(shape) {
-                return zod_v4__rspack_import_0._H3({
+                return zod_v4__rspack_import_1._H3({
                     _meta: wireMeta,
                     resultType: ResultTypeSchema.default("complete"),
                     ...shape
@@ -14869,193 +15030,193 @@ var __webpack_modules__ = {
                 nextCursor: CursorSchema$1.optional()
             });
             const CallToolResultSchema$1 = wireResult({
-                content: zod_v4__rspack_import_0.YOg(ContentBlockSchema$1),
-                structuredContent: zod_v4__rspack_import_0.L5J().optional(),
-                isError: zod_v4__rspack_import_0.zMY().optional()
+                content: arrayOf(ContentBlockSchema$1),
+                structuredContent: zod_v4__rspack_import_1.L5J().optional(),
+                isError: zod_v4__rspack_import_1.zMY().optional()
             });
             const ListToolsResultSchema$1 = wireResult({
-                ttlMs: zod_v4__rspack_import_0.aig().int().min(0),
-                cacheScope: zod_v4__rspack_import_0.k5n([
+                ttlMs: zod_v4__rspack_import_1.aig().int().min(0),
+                cacheScope: zod_v4__rspack_import_1.k5n([
                     "public",
                     "private"
                 ]),
-                tools: zod_v4__rspack_import_0.YOg(ToolSchema$1),
+                tools: arrayOf(ToolSchema$1),
                 nextCursor: CursorSchema$1.optional()
             });
             const ListPromptsResultSchema$1 = wireResult({
-                ttlMs: zod_v4__rspack_import_0.aig().int().min(0),
-                cacheScope: zod_v4__rspack_import_0.k5n([
+                ttlMs: zod_v4__rspack_import_1.aig().int().min(0),
+                cacheScope: zod_v4__rspack_import_1.k5n([
                     "public",
                     "private"
                 ]),
-                prompts: zod_v4__rspack_import_0.YOg(PromptSchema$1),
+                prompts: arrayOf(PromptSchema$1),
                 nextCursor: CursorSchema$1.optional()
             });
             const GetPromptResultSchema$1 = wireResult({
-                description: zod_v4__rspack_import_0.YjP().optional(),
-                messages: zod_v4__rspack_import_0.YOg(PromptMessageSchema$1)
+                description: zod_v4__rspack_import_1.YjP().optional(),
+                messages: arrayOf(PromptMessageSchema$1)
             });
             const ListResourcesResultSchema$1 = wireResult({
-                ttlMs: zod_v4__rspack_import_0.aig().int().min(0),
-                cacheScope: zod_v4__rspack_import_0.k5n([
+                ttlMs: zod_v4__rspack_import_1.aig().int().min(0),
+                cacheScope: zod_v4__rspack_import_1.k5n([
                     "public",
                     "private"
                 ]),
-                resources: zod_v4__rspack_import_0.YOg(ResourceSchema$1),
+                resources: arrayOf(ResourceSchema$1),
                 nextCursor: CursorSchema$1.optional()
             });
             const ListResourceTemplatesResultSchema$1 = wireResult({
-                ttlMs: zod_v4__rspack_import_0.aig().int().min(0),
-                cacheScope: zod_v4__rspack_import_0.k5n([
+                ttlMs: zod_v4__rspack_import_1.aig().int().min(0),
+                cacheScope: zod_v4__rspack_import_1.k5n([
                     "public",
                     "private"
                 ]),
-                resourceTemplates: zod_v4__rspack_import_0.YOg(ResourceTemplateSchema$1),
+                resourceTemplates: arrayOf(ResourceTemplateSchema$1),
                 nextCursor: CursorSchema$1.optional()
             });
             const ReadResourceResultSchema$1 = wireResult({
-                ttlMs: zod_v4__rspack_import_0.aig().int().min(0),
-                cacheScope: zod_v4__rspack_import_0.k5n([
+                ttlMs: zod_v4__rspack_import_1.aig().int().min(0),
+                cacheScope: zod_v4__rspack_import_1.k5n([
                     "public",
                     "private"
                 ]),
-                contents: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.KCZ([
+                contents: arrayOf(zod_v4__rspack_import_1.KCZ([
                     TextResourceContentsSchema$1,
                     BlobResourceContentsSchema$1
                 ]))
             });
             const CompleteResultSchema$1 = wireResult({
-                completion: zod_v4__rspack_import_0.Ikc({
-                    values: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).max(100),
-                    total: zod_v4__rspack_import_0.aig().int().optional(),
-                    hasMore: zod_v4__rspack_import_0.zMY().optional()
+                completion: zod_v4__rspack_import_1.Ikc({
+                    values: limitIssues(zod_v4__rspack_import_1.YOg(zod_v4__rspack_import_1.YjP()).max(100)),
+                    total: zod_v4__rspack_import_1.aig().int().optional(),
+                    hasMore: zod_v4__rspack_import_1.zMY().optional()
                 }).loose()
             });
             const CacheableResultSchema = wireResult({
-                ttlMs: zod_v4__rspack_import_0.aig().int().min(0),
-                cacheScope: zod_v4__rspack_import_0.k5n([
+                ttlMs: zod_v4__rspack_import_1.aig().int().min(0),
+                cacheScope: zod_v4__rspack_import_1.k5n([
                     "public",
                     "private"
                 ])
             });
             const DiscoverResultSchema$1 = wireResult({
-                ttlMs: zod_v4__rspack_import_0.aig().int().min(0).catch(0),
-                cacheScope: zod_v4__rspack_import_0.k5n([
+                ttlMs: zod_v4__rspack_import_1.aig().int().min(0).catch(0),
+                cacheScope: zod_v4__rspack_import_1.k5n([
                     "public",
                     "private"
                 ]).catch("private"),
-                supportedVersions: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()),
+                supportedVersions: arrayOf(zod_v4__rspack_import_1.YjP()),
                 capabilities: ServerCapabilities2026Schema,
-                instructions: zod_v4__rspack_import_0.YjP().optional()
+                instructions: zod_v4__rspack_import_1.YjP().optional()
             });
-            const CreateMessageRequestParamsSchema$1 = zod_v4__rspack_import_0.Ikc({
-                messages: zod_v4__rspack_import_0.YOg(SamplingMessageSchema$1),
+            const CreateMessageRequestParamsSchema$1 = zod_v4__rspack_import_1.Ikc({
+                messages: arrayOf(SamplingMessageSchema$1),
                 modelPreferences: ModelPreferencesSchema$1.optional(),
-                systemPrompt: zod_v4__rspack_import_0.YjP().optional(),
-                includeContext: zod_v4__rspack_import_0.k5n([
+                systemPrompt: zod_v4__rspack_import_1.YjP().optional(),
+                includeContext: zod_v4__rspack_import_1.k5n([
                     "none",
                     "thisServer",
                     "allServers"
                 ]).optional(),
-                temperature: zod_v4__rspack_import_0.aig().optional(),
-                maxTokens: zod_v4__rspack_import_0.aig().int(),
-                stopSequences: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional(),
+                temperature: zod_v4__rspack_import_1.aig().optional(),
+                maxTokens: zod_v4__rspack_import_1.aig().int(),
+                stopSequences: arrayOf(zod_v4__rspack_import_1.YjP()).optional(),
                 metadata: JSONObjectSchema$1.optional(),
-                tools: zod_v4__rspack_import_0.YOg(ToolSchema$1).optional(),
+                tools: arrayOf(ToolSchema$1).optional(),
                 toolChoice: ToolChoiceSchema$1.optional()
             });
-            const CreateMessageRequestSchema$1 = zod_v4__rspack_import_0.Ikc({
-                method: zod_v4__rspack_import_0.euz("sampling/createMessage"),
+            const CreateMessageRequestSchema$1 = zod_v4__rspack_import_1.Ikc({
+                method: zod_v4__rspack_import_1.euz("sampling/createMessage"),
                 params: CreateMessageRequestParamsSchema$1
             });
-            const ListRootsRequestSchema$1 = zod_v4__rspack_import_0.Ikc({
-                method: zod_v4__rspack_import_0.euz("roots/list"),
-                params: zod_v4__rspack_import_0.Ikc({
-                    _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            const ListRootsRequestSchema$1 = zod_v4__rspack_import_1.Ikc({
+                method: zod_v4__rspack_import_1.euz("roots/list"),
+                params: zod_v4__rspack_import_1.Ikc({
+                    _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
                 }).optional()
             });
-            const CreateMessageResultSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const CreateMessageResultSchema$1 = zod_v4__rspack_import_1.Ikc({
                 ...SamplingMessageSchema$1.shape,
-                model: zod_v4__rspack_import_0.YjP(),
-                stopReason: zod_v4__rspack_import_0.YjP().optional()
+                model: zod_v4__rspack_import_1.YjP(),
+                stopReason: zod_v4__rspack_import_1.YjP().optional()
             });
-            const ListRootsResultSchema$1 = zod_v4__rspack_import_0.Ikc({
-                roots: zod_v4__rspack_import_0.YOg(RootSchema$1)
+            const ListRootsResultSchema$1 = zod_v4__rspack_import_1.Ikc({
+                roots: arrayOf(RootSchema$1)
             });
-            const ElicitResultSchema$1 = zod_v4__rspack_import_0.Ikc({
-                action: zod_v4__rspack_import_0.k5n([
+            const ElicitResultSchema$1 = zod_v4__rspack_import_1.Ikc({
+                action: zod_v4__rspack_import_1.k5n([
                     "accept",
                     "decline",
                     "cancel"
                 ]),
-                content: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.KCZ([
-                    zod_v4__rspack_import_0.YjP(),
-                    zod_v4__rspack_import_0.aig(),
-                    zod_v4__rspack_import_0.zMY(),
-                    zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP())
+                content: recordOf(zod_v4__rspack_import_1.KCZ([
+                    zod_v4__rspack_import_1.YjP(),
+                    zod_v4__rspack_import_1.aig(),
+                    zod_v4__rspack_import_1.zMY(),
+                    arrayOf(zod_v4__rspack_import_1.YjP())
                 ])).optional()
             });
-            const ElicitRequestURLParamsSchema$1 = zod_v4__rspack_import_0.Ikc({
-                mode: zod_v4__rspack_import_0.euz("url"),
-                message: zod_v4__rspack_import_0.YjP(),
-                url: zod_v4__rspack_import_0.YjP().url()
+            const ElicitRequestURLParamsSchema$1 = zod_v4__rspack_import_1.Ikc({
+                mode: zod_v4__rspack_import_1.euz("url"),
+                message: zod_v4__rspack_import_1.YjP(),
+                url: zod_v4__rspack_import_1.YjP().url()
             });
-            const ElicitRequestParamsSchema$1 = zod_v4__rspack_import_0.KCZ([
+            const ElicitRequestParamsSchema$1 = zod_v4__rspack_import_1.KCZ([
                 ElicitRequestFormParamsSchema$1,
                 ElicitRequestURLParamsSchema$1
             ]);
-            const ElicitRequestSchema$1 = zod_v4__rspack_import_0.Ikc({
-                method: zod_v4__rspack_import_0.euz("elicitation/create"),
+            const ElicitRequestSchema$1 = zod_v4__rspack_import_1.Ikc({
+                method: zod_v4__rspack_import_1.euz("elicitation/create"),
                 params: ElicitRequestParamsSchema$1
             });
-            const InputRequestSchema = zod_v4__rspack_import_0.KCZ([
+            const InputRequestSchema = zod_v4__rspack_import_1.KCZ([
                 CreateMessageRequestSchema$1,
                 ListRootsRequestSchema$1,
                 ElicitRequestSchema$1
             ]);
-            const InputResponseSchema = zod_v4__rspack_import_0.KCZ([
+            const InputResponseSchema = zod_v4__rspack_import_1.KCZ([
                 CreateMessageResultSchema$1,
                 ListRootsResultSchema$1,
                 ElicitResultSchema$1
             ]);
-            const InputRequestsSchema = zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), InputRequestSchema);
-            const InputResponsesSchema = zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), InputResponseSchema);
+            const InputRequestsSchema = recordOf(InputRequestSchema);
+            const InputResponsesSchema = recordOf(InputResponseSchema);
             const InputRequiredResultSchema = wireResult({
                 inputRequests: InputRequestsSchema.optional(),
-                requestState: zod_v4__rspack_import_0.YjP().optional()
+                requestState: zod_v4__rspack_import_1.YjP().optional()
             });
             const retryParamsShape = {
                 inputResponses: InputResponsesSchema.optional(),
-                requestState: zod_v4__rspack_import_0.YjP().optional()
+                requestState: zod_v4__rspack_import_1.YjP().optional()
             };
-            const InputResponseRequestParamsSchema = zod_v4__rspack_import_0.Ikc({
+            const InputResponseRequestParamsSchema = zod_v4__rspack_import_1.Ikc({
                 _meta: RequestMetaEnvelopeSchema,
                 ...retryParamsShape
             });
-            const DispatchRequestMetaSchema = zod_v4__rspack_import_0._H3({
+            const DispatchRequestMetaSchema = zod_v4__rspack_import_1._H3({
                 progressToken: ProgressTokenSchema$1.optional()
             });
             function wireRequest(method, paramsShape) {
-                return zod_v4__rspack_import_0.Ikc({
-                    method: zod_v4__rspack_import_0.euz(method),
-                    params: zod_v4__rspack_import_0.Ikc({
+                return zod_v4__rspack_import_1.Ikc({
+                    method: zod_v4__rspack_import_1.euz(method),
+                    params: zod_v4__rspack_import_1.Ikc({
                         _meta: RequestMetaEnvelopeSchema,
                         ...paramsShape
                     })
                 });
             }
             function dispatchRequest(method, paramsShape) {
-                return zod_v4__rspack_import_0.Ikc({
-                    method: zod_v4__rspack_import_0.euz(method),
-                    params: zod_v4__rspack_import_0.Ikc({
+                return zod_v4__rspack_import_1.Ikc({
+                    method: zod_v4__rspack_import_1.euz(method),
+                    params: zod_v4__rspack_import_1.Ikc({
                         _meta: DispatchRequestMetaSchema.optional(),
                         ...paramsShape
                     }).optional()
                 });
             }
             const callToolParamsShape = {
-                name: zod_v4__rspack_import_0.YjP(),
-                arguments: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional(),
+                name: zod_v4__rspack_import_1.YjP(),
+                arguments: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional(),
                 ...retryParamsShape
             };
             const paginatedParamsShape = {
@@ -15065,36 +15226,36 @@ var __webpack_modules__ = {
             const ListToolsRequestSchema$1 = wireRequest("tools/list", paginatedParamsShape);
             const ListPromptsRequestSchema$1 = wireRequest("prompts/list", paginatedParamsShape);
             const GetPromptRequestSchema$1 = wireRequest("prompts/get", {
-                name: zod_v4__rspack_import_0.YjP(),
-                arguments: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.YjP()).optional(),
+                name: zod_v4__rspack_import_1.YjP(),
+                arguments: recordOf(zod_v4__rspack_import_1.YjP()).optional(),
                 ...retryParamsShape
             });
             const ListResourcesRequestSchema$1 = wireRequest("resources/list", paginatedParamsShape);
             const ListResourceTemplatesRequestSchema$1 = wireRequest("resources/templates/list", paginatedParamsShape);
             const ReadResourceRequestSchema$1 = wireRequest("resources/read", {
-                uri: zod_v4__rspack_import_0.YjP(),
+                uri: zod_v4__rspack_import_1.YjP(),
                 ...retryParamsShape
             });
             const completeParamsShape = {
-                ref: zod_v4__rspack_import_0.KCZ([
+                ref: zod_v4__rspack_import_1.KCZ([
                     PromptReferenceSchema$1,
                     ResourceTemplateReferenceSchema$1
                 ]),
-                argument: zod_v4__rspack_import_0.Ikc({
-                    name: zod_v4__rspack_import_0.YjP(),
-                    value: zod_v4__rspack_import_0.YjP()
+                argument: zod_v4__rspack_import_1.Ikc({
+                    name: zod_v4__rspack_import_1.YjP(),
+                    value: zod_v4__rspack_import_1.YjP()
                 }),
-                context: zod_v4__rspack_import_0.Ikc({
-                    arguments: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.YjP()).optional()
+                context: zod_v4__rspack_import_1.Ikc({
+                    arguments: recordOf(zod_v4__rspack_import_1.YjP()).optional()
                 }).optional()
             };
             const CompleteRequestSchema$1 = wireRequest("completion/complete", completeParamsShape);
             const DiscoverRequestSchema$1 = wireRequest("server/discover", {});
-            const SubscriptionFilterSchema$1 = zod_v4__rspack_import_0.Ikc({
-                toolsListChanged: zod_v4__rspack_import_0.zMY().optional(),
-                promptsListChanged: zod_v4__rspack_import_0.zMY().optional(),
-                resourcesListChanged: zod_v4__rspack_import_0.zMY().optional(),
-                resourceSubscriptions: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
+            const SubscriptionFilterSchema$1 = zod_v4__rspack_import_1.Ikc({
+                toolsListChanged: zod_v4__rspack_import_1.zMY().optional(),
+                promptsListChanged: zod_v4__rspack_import_1.zMY().optional(),
+                resourcesListChanged: zod_v4__rspack_import_1.zMY().optional(),
+                resourceSubscriptions: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
             });
             const subscriptionsListenParamsShape = {
                 notifications: SubscriptionFilterSchema$1
@@ -15103,7 +15264,7 @@ var __webpack_modules__ = {
             const SubscriptionsListenResultMetaSchema$1 = ResultMetaSchema.extend({
                 "io.modelcontextprotocol/subscriptionId": RequestIdSchema$1
             });
-            const SubscriptionsListenResultSchema$1 = zod_v4__rspack_import_0._H3({
+            const SubscriptionsListenResultSchema$1 = zod_v4__rspack_import_1._H3({
                 _meta: SubscriptionsListenResultMetaSchema$1,
                 resultType: ResultTypeSchema.default("complete")
             });
@@ -15111,118 +15272,118 @@ var __webpack_modules__ = {
                 "tools/call": dispatchRequest("tools/call", callToolParamsShape),
                 "tools/list": dispatchRequest("tools/list", paginatedParamsShape),
                 "prompts/get": dispatchRequest("prompts/get", {
-                    name: zod_v4__rspack_import_0.YjP(),
-                    arguments: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.YjP()).optional()
+                    name: zod_v4__rspack_import_1.YjP(),
+                    arguments: recordOf(zod_v4__rspack_import_1.YjP()).optional()
                 }),
                 "prompts/list": dispatchRequest("prompts/list", paginatedParamsShape),
                 "resources/list": dispatchRequest("resources/list", paginatedParamsShape),
                 "resources/templates/list": dispatchRequest("resources/templates/list", paginatedParamsShape),
                 "resources/read": dispatchRequest("resources/read", {
-                    uri: zod_v4__rspack_import_0.YjP()
+                    uri: zod_v4__rspack_import_1.YjP()
                 }),
                 "completion/complete": dispatchRequest("completion/complete", completeParamsShape),
                 "server/discover": dispatchRequest("server/discover", {}),
                 "subscriptions/listen": dispatchRequest("subscriptions/listen", subscriptionsListenParamsShape)
             };
             function liftedResult(shape) {
-                return zod_v4__rspack_import_0._H3({
+                return zod_v4__rspack_import_1._H3({
                     _meta: wireMeta,
                     ...shape
                 });
             }
             const dispatchResultSchemas = {
                 "tools/call": liftedResult({
-                    content: zod_v4__rspack_import_0.YOg(ContentBlockSchema$1),
-                    structuredContent: zod_v4__rspack_import_0.L5J().optional(),
-                    isError: zod_v4__rspack_import_0.zMY().optional()
+                    content: arrayOf(ContentBlockSchema$1),
+                    structuredContent: zod_v4__rspack_import_1.L5J().optional(),
+                    isError: zod_v4__rspack_import_1.zMY().optional()
                 }),
                 "tools/list": liftedResult({
-                    ttlMs: zod_v4__rspack_import_0.aig().int().min(0),
-                    cacheScope: zod_v4__rspack_import_0.k5n([
+                    ttlMs: zod_v4__rspack_import_1.aig().int().min(0),
+                    cacheScope: zod_v4__rspack_import_1.k5n([
                         "public",
                         "private"
                     ]),
-                    tools: zod_v4__rspack_import_0.YOg(ToolSchema$1),
+                    tools: arrayOf(ToolSchema$1),
                     nextCursor: CursorSchema$1.optional()
                 }),
                 "prompts/get": liftedResult({
-                    description: zod_v4__rspack_import_0.YjP().optional(),
-                    messages: zod_v4__rspack_import_0.YOg(PromptMessageSchema$1)
+                    description: zod_v4__rspack_import_1.YjP().optional(),
+                    messages: arrayOf(PromptMessageSchema$1)
                 }),
                 "prompts/list": liftedResult({
-                    ttlMs: zod_v4__rspack_import_0.aig().int().min(0),
-                    cacheScope: zod_v4__rspack_import_0.k5n([
+                    ttlMs: zod_v4__rspack_import_1.aig().int().min(0),
+                    cacheScope: zod_v4__rspack_import_1.k5n([
                         "public",
                         "private"
                     ]),
-                    prompts: zod_v4__rspack_import_0.YOg(PromptSchema$1),
+                    prompts: arrayOf(PromptSchema$1),
                     nextCursor: CursorSchema$1.optional()
                 }),
                 "resources/list": liftedResult({
-                    ttlMs: zod_v4__rspack_import_0.aig().int().min(0),
-                    cacheScope: zod_v4__rspack_import_0.k5n([
+                    ttlMs: zod_v4__rspack_import_1.aig().int().min(0),
+                    cacheScope: zod_v4__rspack_import_1.k5n([
                         "public",
                         "private"
                     ]),
-                    resources: zod_v4__rspack_import_0.YOg(ResourceSchema$1),
+                    resources: arrayOf(ResourceSchema$1),
                     nextCursor: CursorSchema$1.optional()
                 }),
                 "resources/templates/list": liftedResult({
-                    ttlMs: zod_v4__rspack_import_0.aig().int().min(0),
-                    cacheScope: zod_v4__rspack_import_0.k5n([
+                    ttlMs: zod_v4__rspack_import_1.aig().int().min(0),
+                    cacheScope: zod_v4__rspack_import_1.k5n([
                         "public",
                         "private"
                     ]),
-                    resourceTemplates: zod_v4__rspack_import_0.YOg(ResourceTemplateSchema$1),
+                    resourceTemplates: arrayOf(ResourceTemplateSchema$1),
                     nextCursor: CursorSchema$1.optional()
                 }),
                 "resources/read": liftedResult({
-                    ttlMs: zod_v4__rspack_import_0.aig().int().min(0),
-                    cacheScope: zod_v4__rspack_import_0.k5n([
+                    ttlMs: zod_v4__rspack_import_1.aig().int().min(0),
+                    cacheScope: zod_v4__rspack_import_1.k5n([
                         "public",
                         "private"
                     ]),
-                    contents: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.KCZ([
+                    contents: arrayOf(zod_v4__rspack_import_1.KCZ([
                         TextResourceContentsSchema$1,
                         BlobResourceContentsSchema$1
                     ]))
                 }),
                 "completion/complete": liftedResult({
-                    completion: zod_v4__rspack_import_0.Ikc({
-                        values: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).max(100),
-                        total: zod_v4__rspack_import_0.aig().int().optional(),
-                        hasMore: zod_v4__rspack_import_0.zMY().optional()
+                    completion: zod_v4__rspack_import_1.Ikc({
+                        values: limitIssues(zod_v4__rspack_import_1.YOg(zod_v4__rspack_import_1.YjP()).max(100)),
+                        total: zod_v4__rspack_import_1.aig().int().optional(),
+                        hasMore: zod_v4__rspack_import_1.zMY().optional()
                     }).loose()
                 }),
                 "server/discover": liftedResult({
-                    ttlMs: zod_v4__rspack_import_0.aig().int().min(0).catch(0),
-                    cacheScope: zod_v4__rspack_import_0.k5n([
+                    ttlMs: zod_v4__rspack_import_1.aig().int().min(0).catch(0),
+                    cacheScope: zod_v4__rspack_import_1.k5n([
                         "public",
                         "private"
                     ]).catch("private"),
-                    supportedVersions: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()),
+                    supportedVersions: arrayOf(zod_v4__rspack_import_1.YjP()),
                     capabilities: ServerCapabilities2026Schema,
-                    instructions: zod_v4__rspack_import_0.YjP().optional()
+                    instructions: zod_v4__rspack_import_1.YjP().optional()
                 }),
                 "subscriptions/listen": liftedResult({})
             };
-            const NotificationMetaSchema = zod_v4__rspack_import_0._H3({
+            const NotificationMetaSchema = zod_v4__rspack_import_1._H3({
                 "io.modelcontextprotocol/subscriptionId": RequestIdSchema$1.optional()
             });
-            const SubscriptionsAcknowledgedNotificationSchema$1 = zod_v4__rspack_import_0.Ikc({
-                method: zod_v4__rspack_import_0.euz("notifications/subscriptions/acknowledged"),
-                params: zod_v4__rspack_import_0.Ikc({
+            const SubscriptionsAcknowledgedNotificationSchema$1 = zod_v4__rspack_import_1.Ikc({
+                method: zod_v4__rspack_import_1.euz("notifications/subscriptions/acknowledged"),
+                params: zod_v4__rspack_import_1.Ikc({
                     _meta: NotificationMetaSchema.optional(),
                     notifications: SubscriptionFilterSchema$1
                 })
             });
-            const CancelledNotificationParamsSchema$1 = zod_v4__rspack_import_0.Ikc({
+            const CancelledNotificationParamsSchema$1 = zod_v4__rspack_import_1.Ikc({
                 _meta: NotificationMetaSchema.optional(),
                 requestId: RequestIdSchema$1,
-                reason: zod_v4__rspack_import_0.YjP().optional()
+                reason: zod_v4__rspack_import_1.YjP().optional()
             });
-            const CancelledNotificationSchema$1 = zod_v4__rspack_import_0.Ikc({
-                method: zod_v4__rspack_import_0.euz("notifications/cancelled"),
+            const CancelledNotificationSchema$1 = zod_v4__rspack_import_1.Ikc({
+                method: zod_v4__rspack_import_1.euz("notifications/cancelled"),
                 params: CancelledNotificationParamsSchema$1
             });
             const notificationSchemas2026 = {
@@ -15235,11 +15396,11 @@ var __webpack_modules__ = {
                 "notifications/prompts/list_changed": PromptListChangedNotificationSchema$1,
                 "notifications/subscriptions/acknowledged": SubscriptionsAcknowledgedNotificationSchema$1
             };
-            const wireResultResponse = (result)=>zod_v4__rspack_import_0.Ikc({
-                    jsonrpc: zod_v4__rspack_import_0.euz("2.0"),
-                    id: zod_v4__rspack_import_0.KCZ([
-                        zod_v4__rspack_import_0.YjP(),
-                        zod_v4__rspack_import_0.aig().int()
+            const wireResultResponse = (result)=>zod_v4__rspack_import_1.Ikc({
+                    jsonrpc: zod_v4__rspack_import_1.euz("2.0"),
+                    id: zod_v4__rspack_import_1.KCZ([
+                        zod_v4__rspack_import_1.YjP(),
+                        zod_v4__rspack_import_1.aig().int()
                     ]),
                     result
                 }).strict();
@@ -15369,19 +15530,19 @@ var __webpack_modules__ = {
                 CancelledNotificationSchema: CancelledNotificationSchema$1,
                 notificationSchemas2026,
                 JSONRPCResultResponseSchema: wireResultResponse(ResultSchema$1),
-                CallToolResultResponseSchema: wireResultResponse(zod_v4__rspack_import_0.KCZ([
+                CallToolResultResponseSchema: wireResultResponse(zod_v4__rspack_import_1.KCZ([
                     CallToolResultSchema$1,
                     InputRequiredResultSchema
                 ])),
                 ListToolsResultResponseSchema: wireResultResponse(ListToolsResultSchema$1),
                 ListPromptsResultResponseSchema: wireResultResponse(ListPromptsResultSchema$1),
-                GetPromptResultResponseSchema: wireResultResponse(zod_v4__rspack_import_0.KCZ([
+                GetPromptResultResponseSchema: wireResultResponse(zod_v4__rspack_import_1.KCZ([
                     GetPromptResultSchema$1,
                     InputRequiredResultSchema
                 ])),
                 ListResourcesResultResponseSchema: wireResultResponse(ListResourcesResultSchema$1),
                 ListResourceTemplatesResultResponseSchema: wireResultResponse(ListResourceTemplatesResultSchema$1),
-                ReadResourceResultResponseSchema: wireResultResponse(zod_v4__rspack_import_0.KCZ([
+                ReadResourceResultResponseSchema: wireResultResponse(zod_v4__rspack_import_1.KCZ([
                     ReadResourceResultSchema$1,
                     InputRequiredResultSchema
                 ])),
@@ -15592,16 +15753,16 @@ var __webpack_modules__ = {
             if (meta === void 0) return {
                 ...result,
                 _meta: {
-                    [_modelcontextprotocol_core_internal__rspack_import_3.yr]: serverInfo
+                    [_modelcontextprotocol_core_internal__rspack_import_4.yr]: serverInfo
                 }
             };
             if (!isPlainObject$5(meta)) return result;
-            if (meta[_modelcontextprotocol_core_internal__rspack_import_3.yr] !== void 0) return result;
+            if (meta[_modelcontextprotocol_core_internal__rspack_import_4.yr] !== void 0) return result;
             return {
                 ...result,
                 _meta: {
                     ...meta,
-                    [_modelcontextprotocol_core_internal__rspack_import_3.yr]: serverInfo
+                    [_modelcontextprotocol_core_internal__rspack_import_4.yr]: serverInfo
                 }
             };
         }
@@ -15629,17 +15790,17 @@ var __webpack_modules__ = {
             const s = buildSchemas2026();
             maps = {
                 request: {
-                    "elicitation/create": zod_v4__rspack_import_0.Ikc({
-                        method: zod_v4__rspack_import_0.euz("elicitation/create"),
+                    "elicitation/create": zod_v4__rspack_import_1.Ikc({
+                        method: zod_v4__rspack_import_1.euz("elicitation/create"),
                         params: s.ElicitRequestParamsSchema
                     }),
-                    "sampling/createMessage": zod_v4__rspack_import_0.Ikc({
-                        method: zod_v4__rspack_import_0.euz("sampling/createMessage"),
+                    "sampling/createMessage": zod_v4__rspack_import_1.Ikc({
+                        method: zod_v4__rspack_import_1.euz("sampling/createMessage"),
                         params: s.CreateMessageRequestParamsSchema
                     }),
-                    "roots/list": zod_v4__rspack_import_0.Ikc({
-                        method: zod_v4__rspack_import_0.euz("roots/list"),
-                        params: zod_v4__rspack_import_0._H3({}).optional()
+                    "roots/list": zod_v4__rspack_import_1.Ikc({
+                        method: zod_v4__rspack_import_1.euz("roots/list"),
+                        params: zod_v4__rspack_import_1._H3({}).optional()
                     })
                 },
                 response: {
@@ -15719,7 +15880,7 @@ var __webpack_modules__ = {
             } : {
                 ok: false,
                 reason: "invalid",
-                message: String(parsed.error)
+                message: validationMessage(parsed.error)
             };
         }
         const NOT_IN_ERA = {
@@ -15727,8 +15888,8 @@ var __webpack_modules__ = {
             reason: "not-in-era"
         };
         const REQUIRED_ENVELOPE_KEYS = [
-            _modelcontextprotocol_core_internal__rspack_import_3._r,
-            _modelcontextprotocol_core_internal__rspack_import_3.or
+            _modelcontextprotocol_core_internal__rspack_import_4._r,
+            _modelcontextprotocol_core_internal__rspack_import_4.or
         ];
         function enforceDeletedFields(method, result) {
             let next = result;
@@ -15774,11 +15935,11 @@ var __webpack_modules__ = {
             samplingResultVariant: ()=>NOT_IN_ERA,
             outboundEnvelope (material) {
                 return {
-                    [_modelcontextprotocol_core_internal__rspack_import_3._r]: material.protocolVersion,
-                    [_modelcontextprotocol_core_internal__rspack_import_3.sr]: material.clientInfo,
-                    [_modelcontextprotocol_core_internal__rspack_import_3.or]: material.clientCapabilities,
+                    [_modelcontextprotocol_core_internal__rspack_import_4._r]: material.protocolVersion,
+                    [_modelcontextprotocol_core_internal__rspack_import_4.sr]: material.clientInfo,
+                    [_modelcontextprotocol_core_internal__rspack_import_4.or]: material.clientCapabilities,
                     ...material.logLevel !== void 0 && {
-                        [_modelcontextprotocol_core_internal__rspack_import_3.mr]: material.logLevel
+                        [_modelcontextprotocol_core_internal__rspack_import_4.mr]: material.logLevel
                     }
                 };
             },
@@ -15861,7 +16022,7 @@ var __webpack_modules__ = {
                     const parsed = wireSchema.safeParse(raw);
                     if (!parsed.success) return {
                         kind: "invalid",
-                        error: new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${method}: ${parsed.error}`, {
+                        error: new SdkError(SdkErrorCode.InvalidResult, `Invalid result for ${method}: ${validationMessage(parsed.error)}`, {
                             method
                         })
                     };
@@ -15882,7 +16043,7 @@ var __webpack_modules__ = {
             checkInboundEnvelope (material) {
                 if (material.envelope === void 0) return "Request is missing the required _meta envelope for protocol revision 2026-07-28 (io.modelcontextprotocol/protocolVersion, io.modelcontextprotocol/clientCapabilities)";
                 const parsed = buildSchemas2026().RequestMetaEnvelopeSchema.safeParse(material.envelope);
-                if (!parsed.success) return `Invalid _meta envelope for protocol revision 2026-07-28: ${parsed.error.issues.map((issue)=>issue.message).join("; ")}`;
+                if (!parsed.success) return `Invalid _meta envelope for protocol revision 2026-07-28: ${validationMessage(parsed.error.issues.map((issue)=>issue.message).join("; "))}`;
             }
         };
         let wireResultSchemasMemo;
@@ -15994,7 +16155,10 @@ var __webpack_modules__ = {
             for (const id of ids)if (existing?.extensions !== void 0 && id in existing.extensions) throw new Error(`Extension "${id}" is also set in capabilities.extensions; drop that entry and set its settings from the extension with ctx.capability`);
             if (ids.size === 0) return;
             const state = {
-                owned: ids
+                owned: ids,
+                extensions: [
+                    ...extensions
+                ]
             };
             states.set(protocol, state);
             const setUp = (extension)=>{
@@ -16212,10 +16376,10 @@ var __webpack_modules__ = {
         function parseJSONRPCMessage(value) {
             return JSONRPCMessageSchema.parse(value);
         }
-        const isJSONRPCRequest1 = (value)=>_modelcontextprotocol_core_internal__rspack_import_3.ct.safeParse(value).success;
-        const isJSONRPCNotification1 = (value)=>_modelcontextprotocol_core_internal__rspack_import_3.st.safeParse(value).success;
-        const isJSONRPCResultResponse1 = (value)=>_modelcontextprotocol_core_internal__rspack_import_3.ut.safeParse(value).success;
-        const isJSONRPCErrorResponse1 = (value)=>_modelcontextprotocol_core_internal__rspack_import_3.at.safeParse(value).success;
+        const isJSONRPCRequest1 = (value)=>_modelcontextprotocol_core_internal__rspack_import_4.ct.safeParse(value).success;
+        const isJSONRPCNotification1 = (value)=>_modelcontextprotocol_core_internal__rspack_import_4.st.safeParse(value).success;
+        const isJSONRPCResultResponse1 = (value)=>_modelcontextprotocol_core_internal__rspack_import_4.ut.safeParse(value).success;
+        const isJSONRPCErrorResponse1 = (value)=>_modelcontextprotocol_core_internal__rspack_import_4.at.safeParse(value).success;
         const isJSONRPCResponse = (value)=>JSONRPCResponseSchema.safeParse(value).success;
         const isCallToolResult = (value)=>{
             if (typeof value !== "object" || value === null || value.content === void 0) return false;
@@ -16448,7 +16612,11 @@ var __webpack_modules__ = {
             "resources/read": "uri",
             "tasks/get": "taskId",
             "tasks/update": "taskId",
-            "tasks/cancel": "taskId"
+            "tasks/cancel": "taskId",
+            "events/poll": "name",
+            "events/stream": "name",
+            "events/subscribe": "name",
+            "events/unsubscribe": "name"
         };
         function mcpNameSource(method, params) {
             const field = Object.hasOwn(MCP_NAME_HEADER_SOURCE, method) ? MCP_NAME_HEADER_SOURCE[method] : void 0;
@@ -16680,7 +16848,7 @@ var __webpack_modules__ = {
             }
         }
         function parseSchema(schema, data) {
-            return zod_v4__rspack_import_4.xL(schema, data);
+            return zod_v4__rspack_import_5.xL(schema, data);
         }
         function shapeKeys(schemas1) {
             return new Set(schemas1.flatMap((schema)=>Object.keys(schema.shape)));
@@ -16706,7 +16874,7 @@ var __webpack_modules__ = {
                     warnedZodFallback = true;
                     logger.warn?.("[mcp-sdk] Your zod version does not implement `~standard.jsonSchema` (added in zod 4.2.0). Falling back to z.toJSONSchema(). Upgrade to zod >=4.2.0 to silence this warning.");
                 }
-                result = zod_v4__rspack_import_5.bl(schema, {
+                result = zod_v4__rspack_import_6.bl(schema, {
                     target: JSON_SCHEMA_CONVERSION_TARGET,
                     io
                 });
@@ -16849,23 +17017,23 @@ var __webpack_modules__ = {
             ]))();
         const PROPERTY_KEYS_BY_TYPE = {
             string: shapeKeys([
-                _modelcontextprotocol_core_internal__rspack_import_3.Dn,
-                _modelcontextprotocol_core_internal__rspack_import_3.ir,
-                _modelcontextprotocol_core_internal__rspack_import_3.qn,
-                _modelcontextprotocol_core_internal__rspack_import_3.ft
+                _modelcontextprotocol_core_internal__rspack_import_4.Dn,
+                _modelcontextprotocol_core_internal__rspack_import_4.ir,
+                _modelcontextprotocol_core_internal__rspack_import_4.qn,
+                _modelcontextprotocol_core_internal__rspack_import_4.ft
             ]),
             number: shapeKeys([
-                _modelcontextprotocol_core_internal__rspack_import_3.Pt
+                _modelcontextprotocol_core_internal__rspack_import_4.Pt
             ]),
             integer: shapeKeys([
-                _modelcontextprotocol_core_internal__rspack_import_3.Pt
+                _modelcontextprotocol_core_internal__rspack_import_4.Pt
             ]),
             boolean: shapeKeys([
-                _modelcontextprotocol_core_internal__rspack_import_3.o
+                _modelcontextprotocol_core_internal__rspack_import_4.o
             ]),
             array: shapeKeys([
-                _modelcontextprotocol_core_internal__rspack_import_3.rr,
-                _modelcontextprotocol_core_internal__rspack_import_3.Kn
+                _modelcontextprotocol_core_internal__rspack_import_4.rr,
+                _modelcontextprotocol_core_internal__rspack_import_4.Kn
             ])
         };
         const SUPPORTED_STRING_FORMATS = null && (()=>new Set(StringSchemaSchema.shape.format.unwrap().options))();
@@ -17256,9 +17424,9 @@ var __webpack_modules__ = {
             }
         }
         const TRACE_CONTEXT_META_KEYS = [
-            _modelcontextprotocol_core_internal__rspack_import_3.Sr,
-            _modelcontextprotocol_core_internal__rspack_import_3.Cr,
-            _modelcontextprotocol_core_internal__rspack_import_3.ar
+            _modelcontextprotocol_core_internal__rspack_import_4.Sr,
+            _modelcontextprotocol_core_internal__rspack_import_4.Cr,
+            _modelcontextprotocol_core_internal__rspack_import_4.ar
         ];
         function traceContextCarrier(meta) {
             const carrier = {};
@@ -17358,10 +17526,10 @@ var __webpack_modules__ = {
         }
         const DEFAULT_REQUEST_TIMEOUT_MSEC = 6e4;
         const RESERVED_ENVELOPE_META_KEYS = [
-            _modelcontextprotocol_core_internal__rspack_import_3._r,
-            _modelcontextprotocol_core_internal__rspack_import_3.sr,
-            _modelcontextprotocol_core_internal__rspack_import_3.or,
-            _modelcontextprotocol_core_internal__rspack_import_3.mr
+            _modelcontextprotocol_core_internal__rspack_import_4._r,
+            _modelcontextprotocol_core_internal__rspack_import_4.sr,
+            _modelcontextprotocol_core_internal__rspack_import_4.or,
+            _modelcontextprotocol_core_internal__rspack_import_4.mr
         ];
         const RETRY_PARAMS_KEYS = [
             "inputResponses",
@@ -17494,12 +17662,12 @@ var __webpack_modules__ = {
             fallbackNotificationHandler;
             constructor(_options){
                 this._options = _options;
-                this._supportedProtocolVersions = _options?.supportedProtocolVersions ?? _modelcontextprotocol_core_internal__rspack_import_3.xr;
+                this._supportedProtocolVersions = _options?.supportedProtocolVersions ?? _modelcontextprotocol_core_internal__rspack_import_4.xr;
                 this.setNotificationHandler("notifications/cancelled", (notification)=>{
                     this._oncancel(notification);
                 });
                 this.setNotificationHandler("notifications/progress", (notification)=>{
-                    this._onprogress(notification);
+                    return this._onprogress(notification);
                 });
                 this.setRequestHandler("ping", (_request)=>({}));
             }
@@ -17638,7 +17806,9 @@ var __webpack_modules__ = {
                         type: "failed",
                         error
                     });
-                    this._onerror(new Error(`Uncaught error in notification handler: ${error}`));
+                    this._onerror(new Error(`Uncaught error in notification handler: ${error}`, {
+                        cause: error
+                    }));
                 });
             }
             _onrequest(rawRequest, extra) {
@@ -17669,7 +17839,9 @@ var __webpack_modules__ = {
                             }
                         }
                     };
-                    capturedTransport?.send(errorResponse).catch((error)=>this._onerror(new Error(`Failed to send an error response: ${error}`)));
+                    capturedTransport?.send(errorResponse).catch((error)=>this._onerror(new Error(`Failed to send an error response: ${error}`, {
+                            cause: error
+                        })));
                 };
                 if (extra?.classification !== void 0) {
                     const classified = classifiedWireEra(extra.classification);
@@ -17749,7 +17921,9 @@ var __webpack_modules__ = {
                     try {
                         encoded = codec.encodeResult(request.method, result, this._outboundServerInfo());
                     } catch (error) {
-                        this._onerror(new Error(`Failed to encode result for ${request.method}: ${error}`));
+                        this._onerror(new Error(`Failed to encode result for ${request.method}: ${error}`, {
+                            cause: error
+                        }));
                         sendErrorResponse(ProtocolErrorCode1.InternalError, "Internal error");
                         return;
                     }
@@ -17787,7 +17961,9 @@ var __webpack_modules__ = {
                         cause: error
                     });
                     await capturedTransport?.send(errorResponse);
-                }).catch((error)=>this._onerror(new Error(`Failed to send response: ${error}`))).finally(()=>{
+                }).catch((error)=>this._onerror(new Error(`Failed to send response: ${error}`, {
+                        cause: error
+                    }))).finally(()=>{
                     if (this._requestHandlerAbortControllers.get(request.id) === abortController) this._requestHandlerAbortControllers.delete(request.id);
                 });
             }
@@ -17810,7 +17986,7 @@ var __webpack_modules__ = {
                     responseHandler(error);
                     return;
                 }
-                handler(params);
+                return handler(params);
             }
             _onresponse(response) {
                 const messageId = Number(response.id);
@@ -17821,7 +17997,7 @@ var __webpack_modules__ = {
                 }
                 this._responseHandlers.delete(messageId);
                 this._cleanupTimeout(messageId);
-                this._progressHandlers.delete(messageId);
+                Promise.resolve().then(()=>this._progressHandlers.delete(messageId));
                 if (isJSONRPCResultResponse1(response)) handler(response);
                 else handler(ProtocolError1.fromError(response.error.code, response.error.message, response.error.data));
             }
@@ -17927,7 +18103,9 @@ var __webpack_modules__ = {
                                 relatedRequestId,
                                 resumptionToken,
                                 onresumptiontoken
-                            }).catch((error)=>this._onerror(new Error(`Failed to send cancellation: ${error}`)));
+                            }).catch((error)=>this._onerror(new Error(`Failed to send cancellation: ${error}`, {
+                                    cause: error
+                                })));
                         } else requestAbort.abort();
                         reject(reason instanceof SdkError ? reason : new SdkError(SdkErrorCode.RequestTimeout, String(reason)));
                     };
@@ -18151,7 +18329,7 @@ var __webpack_modules__ = {
                         ...extra?.request !== void 0 && {
                             httpRequest: extra.request
                         }
-                    }), (error)=>this._onerror(error));
+                    }), this._onerror.bind(this));
             }
             _operationSession() {
                 const sessionId = this._transport?.sessionId;
@@ -18176,7 +18354,7 @@ var __webpack_modules__ = {
                         if (!outcome.ok && outcome.reason === "not-in-era") outcome = dispatchCodec.validateInputRequest(method, request);
                         if (!outcome.ok) {
                             if (outcome.reason === "not-in-era") throw new ProtocolError1(ProtocolErrorCode1.InternalError, `No wire schema for ${method} in the resolved era`);
-                            throw new Error(outcome.message);
+                            throw new ProtocolError1(ProtocolErrorCode1.InvalidParams, `Invalid params for ${method}: ${outcome.message}`);
                         }
                         return Promise.resolve(schemasOrHandler(outcome.value, ctx));
                     };
@@ -18316,10 +18494,10 @@ var __webpack_modules__ = {
             return typeof value === "object" && value !== null && !Array.isArray(value);
         }
         function partitionInputResponses(inputResponses) {
-            const accepted = {};
+            const acceptedEntries = [];
             const droppedKeys = [];
             if (!isPlainObject(inputResponses)) return {
-                accepted,
+                accepted: {},
                 droppedKeys
             };
             for (const [key, entry] of Object.entries(inputResponses)){
@@ -18327,10 +18505,13 @@ var __webpack_modules__ = {
                     droppedKeys.push(key);
                     continue;
                 }
-                accepted[key] = entry;
+                acceptedEntries.push([
+                    key,
+                    entry
+                ]);
             }
             return {
-                accepted,
+                accepted: Object.fromEntries(acceptedEntries),
                 droppedKeys
             };
         }
@@ -18379,7 +18560,7 @@ var __webpack_modules__ = {
 * content-type
 * Copyright(c) 2015 Douglas Christopher Wilson
 * MIT Licensed
-*/ var require_content_type = (0, _chunk_vYduTEsO_mjs__rspack_import_6.t)((exports)=>{
+*/ var require_content_type = (0, _chunk_DW13PfO2_mjs__rspack_import_7.t)((exports)=>{
             var PARAM_REGEXP = /; *([!#$%&'*+.^_`|~0-9A-Za-z-]+) *= *("(?:[\u000b\u0020\u0021\u0023-\u005b\u005d-\u007e\u0080-\u00ff]|\\[\u000b\u0020-\u00ff])*"|[!#$%&'*+.^_`|~0-9A-Za-z-]+) */g;
             var QESC_REGEXP = /\\([\u000b\u0020-\u00ff])/g;
             var TYPE_REGEXP = /^[!#$%&'*+.^_`|~0-9A-Za-z-]+\/[!#$%&'*+.^_`|~0-9A-Za-z-]+$/;
@@ -18424,7 +18605,7 @@ var __webpack_modules__ = {
                 this.type = type;
             }
         });
-        var import_content_type = (0, _chunk_vYduTEsO_mjs__rspack_import_6.r)(require_content_type(), 1);
+        var import_content_type = (0, _chunk_DW13PfO2_mjs__rspack_import_7.r)(require_content_type(), 1);
         function mediaTypeEssence(header) {
             if (!header) return;
             try {
@@ -18478,7 +18659,7 @@ var __webpack_modules__ = {
             "notifications/message"
         ]);
         const KNOWN_PROTOCOL_VERSIONS = new Set([
-            ..._modelcontextprotocol_core_internal__rspack_import_3.xr,
+            ..._modelcontextprotocol_core_internal__rspack_import_4.xr,
             ...SUPPORTED_MODERN_PROTOCOL_VERSIONS1
         ]);
         const STANDARD_ERROR_NAMES = new Set([
@@ -18506,11 +18687,11 @@ var __webpack_modules__ = {
             }
         };
         function openTelemetryInstrumentation(scopeName) {
-            const tracer = ()=>_opentelemetry_api__rspack_import_7.u.getTracer(scopeName);
+            const tracer = ()=>_opentelemetry_api__rspack_import_8.u.getTracer(scopeName);
             let durations;
             let durationsProvider;
             const duration = (side)=>{
-                const provider = _opentelemetry_api__rspack_import_8.q.getMeterProvider();
+                const provider = _opentelemetry_api__rspack_import_9.q.getMeterProvider();
                 if (durations === void 0 || durationsProvider !== provider) {
                     durationsProvider = provider;
                     const meter = provider.getMeter(scopeName);
@@ -18528,7 +18709,7 @@ var __webpack_modules__ = {
                 }
                 return durations[side];
             };
-            const extract = (ctx, carrier)=>_opentelemetry_api__rspack_import_9.$.extract(ctx, carrier, metaGetter);
+            const extract = (ctx, carrier)=>_opentelemetry_api__rspack_import_10.$.extract(ctx, carrier, metaGetter);
             const finish = (span, side, method, target, metricAttributes, outcome, started)=>{
                 let errorType;
                 switch(outcome.type){
@@ -18536,7 +18717,7 @@ var __webpack_modules__ = {
                         if (method === "tools/call" && outcome.result.isError === true) {
                             errorType = "tool_error";
                             span.setStatus({
-                                code: _opentelemetry_api__rspack_import_10.s.ERROR
+                                code: _opentelemetry_api__rspack_import_11.s.ERROR
                             });
                         }
                         break;
@@ -18550,7 +18731,7 @@ var __webpack_modules__ = {
                                 errorType = String(code);
                                 metricAttributes["error.type"] = metricCode;
                                 span.setStatus({
-                                    code: _opentelemetry_api__rspack_import_10.s.ERROR,
+                                    code: _opentelemetry_api__rspack_import_11.s.ERROR,
                                     message
                                 });
                                 if (side === "server" && isUnexpectedException(outcome.cause)) span.recordException(outcome.cause);
@@ -18561,19 +18742,19 @@ var __webpack_modules__ = {
                     case "cancelled":
                         errorType = outcome.type;
                         span.setStatus({
-                            code: _opentelemetry_api__rspack_import_10.s.ERROR
+                            code: _opentelemetry_api__rspack_import_11.s.ERROR
                         });
                         break;
                     case "closed":
                         errorType = "connection_closed";
                         span.setStatus({
-                            code: _opentelemetry_api__rspack_import_10.s.ERROR
+                            code: _opentelemetry_api__rspack_import_11.s.ERROR
                         });
                         break;
                     case "failed":
                         errorType = errorTypeOf(outcome.error);
                         span.setStatus({
-                            code: _opentelemetry_api__rspack_import_10.s.ERROR,
+                            code: _opentelemetry_api__rspack_import_11.s.ERROR,
                             ...outcome.error instanceof Error && {
                                 message: outcome.error.message
                             }
@@ -18599,19 +18780,19 @@ var __webpack_modules__ = {
                     if (SKIPPED_METHODS.has(operation.method)) return;
                     const target = targetOf(operation);
                     const attributes = startAttributes(operation, operation.method, target, "client");
-                    const parent = extract(_opentelemetry_api__rspack_import_11._.active(), operation.carrier);
+                    const parent = extract(_opentelemetry_api__rspack_import_12._.active(), operation.carrier);
                     const span = tracer().startSpan(spanName(operation.method, target), {
-                        kind: _opentelemetry_api__rspack_import_12.v.CLIENT,
+                        kind: _opentelemetry_api__rspack_import_13.v.CLIENT,
                         attributes
                     }, parent);
-                    const spanContext = _opentelemetry_api__rspack_import_7.u.setSpan(parent, span);
+                    const spanContext = _opentelemetry_api__rspack_import_8.u.setSpan(parent, span);
                     const injected = {};
-                    _opentelemetry_api__rspack_import_11._["with"](spanContext, ()=>_opentelemetry_api__rspack_import_9.$.inject(spanContext, injected, _opentelemetry_api__rspack_import_13.U));
+                    _opentelemetry_api__rspack_import_12._["with"](spanContext, ()=>_opentelemetry_api__rspack_import_10.$.inject(spanContext, injected, _opentelemetry_api__rspack_import_14.U));
                     Object.assign(operation.carrier, injected);
                     const metricAttributes = pickMetricAttributes(attributes);
                     const started = performance.now();
                     return {
-                        run: (fn)=>_opentelemetry_api__rspack_import_11._["with"](spanContext, fn),
+                        run: (fn)=>_opentelemetry_api__rspack_import_12._["with"](spanContext, fn),
                         end: (outcome)=>finish(span, "client", operation.method, target, metricAttributes, outcome, started)
                     };
                 },
@@ -18624,25 +18805,25 @@ var __webpack_modules__ = {
                         attributes["network.protocol.name"] = "http";
                         attributes["network.transport"] = "tcp";
                     }
-                    const active = _opentelemetry_api__rspack_import_11._.active();
+                    const active = _opentelemetry_api__rspack_import_12._.active();
                     const parent = operation.meta === void 0 ? active : extract(active, operation.meta);
-                    const ambient = _opentelemetry_api__rspack_import_7.u.getSpanContext(active);
-                    const remote = _opentelemetry_api__rspack_import_7.u.getSpanContext(parent);
-                    const links = remote !== void 0 && remote !== ambient && (0, _opentelemetry_api__rspack_import_14.YA)(remote) && ambient !== void 0 && (0, _opentelemetry_api__rspack_import_14.YA)(ambient) ? [
+                    const ambient = _opentelemetry_api__rspack_import_8.u.getSpanContext(active);
+                    const remote = _opentelemetry_api__rspack_import_8.u.getSpanContext(parent);
+                    const links = remote !== void 0 && remote !== ambient && (0, _opentelemetry_api__rspack_import_15.YA)(remote) && ambient !== void 0 && (0, _opentelemetry_api__rspack_import_15.YA)(ambient) ? [
                         {
                             context: ambient
                         }
                     ] : [];
                     const span = tracer().startSpan(spanName(method, target), {
-                        kind: _opentelemetry_api__rspack_import_12.v.SERVER,
+                        kind: _opentelemetry_api__rspack_import_13.v.SERVER,
                         attributes,
                         links
                     }, parent);
-                    const spanContext = _opentelemetry_api__rspack_import_7.u.setSpan(parent, span);
+                    const spanContext = _opentelemetry_api__rspack_import_8.u.setSpan(parent, span);
                     const metricAttributes = pickMetricAttributes(attributes);
                     const started = performance.now();
                     return {
-                        run: (fn)=>_opentelemetry_api__rspack_import_11._["with"](spanContext, fn),
+                        run: (fn)=>_opentelemetry_api__rspack_import_12._["with"](spanContext, fn),
                         end: (outcome)=>finish(span, "server", method, target, metricAttributes, outcome, started)
                     };
                 }
@@ -18700,26 +18881,41 @@ var __webpack_modules__ = {
         const STDIO_DEFAULT_MAX_BUFFER_SIZE = null && 10 * 1024 * 1024;
         var ReadBuffer = class {
             _buffer;
+            _length = 0;
+            _scanned = 0;
             _maxBufferSize;
             constructor(options){
                 this._maxBufferSize = options?.maxBufferSize ?? STDIO_DEFAULT_MAX_BUFFER_SIZE;
             }
             append(chunk) {
-                if ((this._buffer?.length ?? 0) + chunk.length > this._maxBufferSize) {
+                if (typeof chunk === "string") chunk = Buffer.from(chunk, "utf8");
+                else if (!ArrayBuffer.isView(chunk)) throw new TypeError("ReadBuffer expects Buffer or string chunks");
+                const newSize = this._length + chunk.length;
+                if (newSize > this._maxBufferSize) {
                     this.clear();
                     throw new Error(`ReadBuffer exceeded maximum size of ${this._maxBufferSize} bytes`);
                 }
-                this._buffer = this._buffer ? Buffer.concat([
-                    this._buffer,
-                    chunk
-                ]) : chunk;
+                if (!this._buffer || newSize > this._buffer.length) {
+                    const grown = Buffer.allocUnsafe(Math.max(newSize, 2 * this._length));
+                    this._buffer?.copy(grown, 0, 0, this._length);
+                    this._buffer = grown;
+                }
+                this._buffer.set(chunk, this._length);
+                this._length = newSize;
             }
             readMessage() {
                 while(this._buffer){
-                    const index = this._buffer.indexOf("\n");
-                    if (index === -1) return null;
-                    const line = this._buffer.toString("utf8", 0, index).replace(/\r$/, "");
-                    this._buffer = this._buffer.subarray(index + 1);
+                    const offset = this._buffer.subarray(this._scanned, this._length).indexOf("\n");
+                    if (offset === -1) {
+                        this._scanned = this._length;
+                        return null;
+                    }
+                    const index = this._scanned + offset;
+                    const bytes = this._buffer;
+                    this._length -= index + 1;
+                    this._scanned = 0;
+                    this._buffer = this._length > 0 ? this._buffer.subarray(index + 1) : void 0;
+                    const line = bytes.toString("utf8", 0, index).replace(/\r$/, "");
                     try {
                         return deserializeMessage(line);
                     } catch (error) {
@@ -18731,6 +18927,8 @@ var __webpack_modules__ = {
             }
             clear() {
                 this._buffer = void 0;
+                this._length = 0;
+                this._scanned = 0;
             }
         };
         function deserializeMessage(line) {
@@ -18938,6 +19136,9 @@ var __webpack_modules__ = {
             escapeRegExp(str) {
                 return str.replaceAll(/[.*+?^${}()|[\]\\]/g, String.raw`\$&`);
             }
+            literalToRegExp(literal) {
+                return this.escapeRegExp(literal).replaceAll(/[^!-~\uD800-\uDFFF]/gu, (char)=>`(?:${char}|${encodeURIComponent(char)})`);
+            }
             partToRegExp(part) {
                 const patterns = [];
                 for (const name$1 of part.names)UriTemplate1.validateLength(name$1, MAX_VARIABLE_LENGTH, "Variable name");
@@ -18981,8 +19182,10 @@ var __webpack_modules__ = {
                 UriTemplate1.validateLength(uri, MAX_TEMPLATE_LENGTH, "URI");
                 let pattern = "^";
                 const names = [];
-                for (const part of this.parts)if (typeof part === "string") pattern += this.escapeRegExp(part);
-                else {
+                for (const [index, part] of this.parts.entries())if (typeof part === "string") {
+                    const isSeparator = index > 0 && index < this.parts.length - 1 && !part.includes("/");
+                    pattern += isSeparator ? this.escapeRegExp(part) : this.literalToRegExp(part);
+                } else {
                     const patterns = this.partToRegExp(part);
                     for (const { pattern: partPattern, name } of patterns){
                         pattern += partPattern;
@@ -19070,7 +19273,7 @@ var __webpack_modules__ = {
         }
         function normalizeRawShapeSchema1(schema) {
             if (schema === void 0) return void 0;
-            if (isZodRawShape(schema)) return zod_v4__rspack_import_0.Ikc(schema);
+            if (isZodRawShape(schema)) return zod_v4__rspack_import_1.Ikc(schema);
             if (typeof schema === "object" && schema !== null && !isStandardSchema(schema) && Object.values(schema).some((v)=>looksLikeZodV3(v))) throw new TypeError("Raw-shape inputSchema/outputSchema/argsSchema fields must be Zod v4 schemas. Got a Zod v3 field schema. Import from `zod/v4` (or upgrade your zod import), or wrap with `z.object({...})` yourself.");
             if (!isStandardSchema(schema)) throw new TypeError("inputSchema/outputSchema/argsSchema must be a Standard Schema (e.g. z.object({...})) or a raw Zod shape ({ field: z.string() }).");
             return schema;
@@ -19162,9 +19365,10 @@ var __webpack_modules__ = {
             tt: isJSONRPCErrorResponse1
         });
     },
-    "./node_modules/@modelcontextprotocol/server/node_modules/@modelcontextprotocol/core/dist/schemas-DscsoNZN.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
-        var zod_v4__rspack_import_0 = __webpack_require__("./node_modules/zod/v4/classic/schemas.js");
-        var zod_v4__rspack_import_1 = __webpack_require__("./node_modules/zod/v4/classic/iso.js");
+    "./node_modules/@modelcontextprotocol/server/node_modules/@modelcontextprotocol/core/dist/schemas-BYQFHtSy.mjs" (__unused_rspack___webpack_module__, __webpack_exports__, __webpack_require__) {
+        var zod_v4__rspack_import_0 = __webpack_require__("./node_modules/zod/v4/core/util.js");
+        var zod_v4__rspack_import_1 = __webpack_require__("./node_modules/zod/v4/classic/schemas.js");
+        var zod_v4__rspack_import_2 = __webpack_require__("./node_modules/zod/v4/classic/iso.js");
         const LATEST_PROTOCOL_VERSION = "2025-11-25";
         const DEFAULT_NEGOTIATED_PROTOCOL_VERSION = "2025-03-26";
         const SUPPORTED_PROTOCOL_VERSIONS = [
@@ -19190,232 +19394,285 @@ var __webpack_modules__ = {
         const METHOD_NOT_FOUND = null && -32601;
         const INVALID_PARAMS = null && -32602;
         const INTERNAL_ERROR = null && -32603;
-        const JSONValueSchema1 = zod_v4__rspack_import_0.RZV(()=>zod_v4__rspack_import_0.KCZ([
-                zod_v4__rspack_import_0.YjP(),
-                zod_v4__rspack_import_0.aig(),
-                zod_v4__rspack_import_0.zMY(),
-                zod_v4__rspack_import_0.chJ(),
-                zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONValueSchema1),
-                zod_v4__rspack_import_0.YOg(JSONValueSchema1)
-            ]));
-        const JSONObjectSchema1 = zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONValueSchema1);
-        const JSONArraySchema1 = zod_v4__rspack_import_0.YOg(JSONValueSchema1);
-        const ProgressTokenSchema1 = zod_v4__rspack_import_0.KCZ([
-            zod_v4__rspack_import_0.YjP(),
-            zod_v4__rspack_import_0.aig().int()
+        const MAX_ISSUES = 10;
+        function limitIssues(schema) {
+            let count = 0;
+            let limited;
+            function build() {
+                const def = schema._zod.def;
+                const item = def.type === "array" ? def.element : def.valueType;
+                const counted = zod_v4__rspack_import_0.o8(item);
+                counted._zod.run = (payload, ctx)=>{
+                    if (count >= MAX_ISSUES) return payload;
+                    const result = item._zod.run(payload, ctx);
+                    count += result.issues.length;
+                    return result;
+                };
+                return zod_v4__rspack_import_0.o8(schema, {
+                    ...def,
+                    [def.type === "array" ? "element" : "valueType"]: counted
+                });
+            }
+            schema._zod.run = (payload, ctx)=>{
+                const outer = count;
+                count = 0;
+                try {
+                    const result = (limited ??= build())._zod.run(payload, ctx);
+                    if (count >= MAX_ISSUES) {
+                        if (result.issues.length === 0) result.issues.push({
+                            code: "custom",
+                            input: payload.value
+                        });
+                        for (const issue of result.issues)Object.assign(issue, {
+                            continue: false
+                        });
+                    }
+                    return result;
+                } finally{
+                    count = outer;
+                }
+            };
+            return schema;
+        }
+        function arrayOf(item) {
+            return limitIssues(zod_v4__rspack_import_1.YOg(item));
+        }
+        function recordOf(value) {
+            return limitIssues(zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), value));
+        }
+        const JSONNumberSchema = zod_v4__rspack_import_1.bzn().refine((value)=>typeof value === "number" && !Number.isNaN(value)).meta({
+            type: "number"
+        });
+        const JSONValueSchema1 = zod_v4__rspack_import_1.RZV(()=>zod_v4__rspack_import_1.KCZ([
+                zod_v4__rspack_import_1.YjP(),
+                JSONNumberSchema,
+                zod_v4__rspack_import_1.zMY(),
+                zod_v4__rspack_import_1.chJ(),
+                zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), JSONValueSchema1),
+                zod_v4__rspack_import_1.YOg(JSONValueSchema1)
+            ]).check((ctx)=>{
+                for (const issue of ctx.issues)Object.assign(issue, {
+                    continue: false
+                });
+            }));
+        const JSONObjectSchema1 = zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), JSONValueSchema1);
+        const JSONArraySchema1 = zod_v4__rspack_import_1.YOg(JSONValueSchema1);
+        const ProgressTokenSchema1 = zod_v4__rspack_import_1.KCZ([
+            zod_v4__rspack_import_1.YjP(),
+            zod_v4__rspack_import_1.aig().int()
         ]);
-        const CursorSchema1 = zod_v4__rspack_import_0.YjP();
-        const TaskMetadataSchema1 = zod_v4__rspack_import_0.Ikc({
-            ttl: zod_v4__rspack_import_0.aig().optional()
+        const CursorSchema1 = zod_v4__rspack_import_1.YjP();
+        const TaskMetadataSchema1 = zod_v4__rspack_import_1.Ikc({
+            ttl: zod_v4__rspack_import_1.aig().optional()
         });
-        const RelatedTaskMetadataSchema1 = zod_v4__rspack_import_0.Ikc({
-            taskId: zod_v4__rspack_import_0.YjP()
+        const RelatedTaskMetadataSchema1 = zod_v4__rspack_import_1.Ikc({
+            taskId: zod_v4__rspack_import_1.YjP()
         });
-        const RequestMetaSchema1 = zod_v4__rspack_import_0._H3({
+        const RequestMetaSchema1 = zod_v4__rspack_import_1._H3({
             progressToken: ProgressTokenSchema1.optional(),
             [RELATED_TASK_META_KEY]: RelatedTaskMetadataSchema1.optional()
         });
-        const BaseRequestParamsSchema1 = zod_v4__rspack_import_0.Ikc({
+        const BaseRequestParamsSchema1 = zod_v4__rspack_import_1.Ikc({
             _meta: RequestMetaSchema1.optional()
         });
         const TaskAugmentedRequestParamsSchema1 = BaseRequestParamsSchema1.extend({
             task: TaskMetadataSchema1.optional()
         });
-        const RequestSchema1 = zod_v4__rspack_import_0.Ikc({
-            method: zod_v4__rspack_import_0.YjP(),
+        const RequestSchema1 = zod_v4__rspack_import_1.Ikc({
+            method: zod_v4__rspack_import_1.YjP(),
             params: BaseRequestParamsSchema1.loose().optional()
         });
-        const NotificationsParamsSchema1 = zod_v4__rspack_import_0.Ikc({
+        const NotificationsParamsSchema1 = zod_v4__rspack_import_1.Ikc({
             _meta: RequestMetaSchema1.optional()
         });
-        const NotificationSchema1 = zod_v4__rspack_import_0.Ikc({
-            method: zod_v4__rspack_import_0.YjP(),
+        const NotificationSchema1 = zod_v4__rspack_import_1.Ikc({
+            method: zod_v4__rspack_import_1.YjP(),
             params: NotificationsParamsSchema1.loose().optional()
         });
-        const ResultMetaObjectSchema1 = zod_v4__rspack_import_0._H3({
+        const ResultMetaObjectSchema1 = zod_v4__rspack_import_1._H3({
             get [SERVER_INFO_META_KEY1] () {
                 return ImplementationSchema1.optional().catch(void 0);
             }
         });
-        const ResultSchema1 = zod_v4__rspack_import_0._H3({
+        const ResultSchema1 = zod_v4__rspack_import_1._H3({
             _meta: ResultMetaObjectSchema1.optional()
         });
-        const RequestIdSchema1 = zod_v4__rspack_import_0.KCZ([
-            zod_v4__rspack_import_0.YjP(),
-            zod_v4__rspack_import_0.aig().int()
+        const RequestIdSchema1 = zod_v4__rspack_import_1.KCZ([
+            zod_v4__rspack_import_1.YjP(),
+            zod_v4__rspack_import_1.aig().int()
         ]);
-        const JSONRPCRequestSchema1 = zod_v4__rspack_import_0.Ikc({
-            jsonrpc: zod_v4__rspack_import_0.euz(JSONRPC_VERSION),
+        const JSONRPCRequestSchema1 = zod_v4__rspack_import_1.Ikc({
+            jsonrpc: zod_v4__rspack_import_1.euz(JSONRPC_VERSION),
             id: RequestIdSchema1,
             ...RequestSchema1.shape
         }).strict();
-        const JSONRPCNotificationSchema1 = zod_v4__rspack_import_0.Ikc({
-            jsonrpc: zod_v4__rspack_import_0.euz(JSONRPC_VERSION),
+        const JSONRPCNotificationSchema1 = zod_v4__rspack_import_1.Ikc({
+            jsonrpc: zod_v4__rspack_import_1.euz(JSONRPC_VERSION),
             ...NotificationSchema1.shape
         }).strict();
-        const JSONRPCResultResponseSchema1 = zod_v4__rspack_import_0.Ikc({
-            jsonrpc: zod_v4__rspack_import_0.euz(JSONRPC_VERSION),
+        const JSONRPCResultResponseSchema1 = zod_v4__rspack_import_1.Ikc({
+            jsonrpc: zod_v4__rspack_import_1.euz(JSONRPC_VERSION),
             id: RequestIdSchema1,
             result: ResultSchema1
         }).strict();
-        const JSONRPCErrorResponseSchema1 = zod_v4__rspack_import_0.Ikc({
-            jsonrpc: zod_v4__rspack_import_0.euz(JSONRPC_VERSION),
+        const JSONRPCErrorResponseSchema1 = zod_v4__rspack_import_1.Ikc({
+            jsonrpc: zod_v4__rspack_import_1.euz(JSONRPC_VERSION),
             id: RequestIdSchema1.optional(),
-            error: zod_v4__rspack_import_0.Ikc({
-                code: zod_v4__rspack_import_0.aig().int(),
-                message: zod_v4__rspack_import_0.YjP(),
-                data: zod_v4__rspack_import_0.L5J().optional()
+            error: zod_v4__rspack_import_1.Ikc({
+                code: zod_v4__rspack_import_1.aig().int(),
+                message: zod_v4__rspack_import_1.YjP(),
+                data: zod_v4__rspack_import_1.L5J().optional()
             })
         }).strict();
-        const JSONRPCMessageSchema1 = zod_v4__rspack_import_0.KCZ([
+        const JSONRPCMessageSchema1 = zod_v4__rspack_import_1.KCZ([
             JSONRPCRequestSchema1,
             JSONRPCNotificationSchema1,
             JSONRPCResultResponseSchema1,
             JSONRPCErrorResponseSchema1
         ]);
-        const JSONRPCResponseSchema1 = zod_v4__rspack_import_0.KCZ([
+        const JSONRPCResponseSchema1 = zod_v4__rspack_import_1.KCZ([
             JSONRPCResultResponseSchema1,
             JSONRPCErrorResponseSchema1
         ]);
         const EmptyResultSchema1 = ResultSchema1.strict();
         const CancelledNotificationParamsSchema1 = NotificationsParamsSchema1.extend({
             requestId: RequestIdSchema1.optional(),
-            reason: zod_v4__rspack_import_0.YjP().optional()
+            reason: zod_v4__rspack_import_1.YjP().optional()
         });
         const CancelledNotificationSchema1 = NotificationSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("notifications/cancelled"),
+            method: zod_v4__rspack_import_1.euz("notifications/cancelled"),
             params: CancelledNotificationParamsSchema1
         });
-        const IconSchema1 = zod_v4__rspack_import_0.Ikc({
-            src: zod_v4__rspack_import_0.YjP(),
-            mimeType: zod_v4__rspack_import_0.YjP().optional(),
-            sizes: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional(),
-            theme: zod_v4__rspack_import_0.k5n([
+        const IconSchema1 = zod_v4__rspack_import_1.Ikc({
+            src: zod_v4__rspack_import_1.YjP(),
+            mimeType: zod_v4__rspack_import_1.YjP().optional(),
+            sizes: arrayOf(zod_v4__rspack_import_1.YjP()).optional(),
+            theme: zod_v4__rspack_import_1.k5n([
                 "light",
                 "dark"
             ]).optional()
         });
-        const IconsSchema1 = zod_v4__rspack_import_0.Ikc({
-            icons: zod_v4__rspack_import_0.YOg(IconSchema1).optional()
+        const IconsSchema1 = zod_v4__rspack_import_1.Ikc({
+            icons: arrayOf(IconSchema1).optional()
         });
-        const BaseMetadataSchema1 = zod_v4__rspack_import_0.Ikc({
-            name: zod_v4__rspack_import_0.YjP(),
-            title: zod_v4__rspack_import_0.YjP().optional()
+        const BaseMetadataSchema1 = zod_v4__rspack_import_1.Ikc({
+            name: zod_v4__rspack_import_1.YjP(),
+            title: zod_v4__rspack_import_1.YjP().optional()
         });
         const ImplementationSchema1 = BaseMetadataSchema1.extend({
             ...BaseMetadataSchema1.shape,
             ...IconsSchema1.shape,
-            version: zod_v4__rspack_import_0.YjP(),
-            websiteUrl: zod_v4__rspack_import_0.YjP().optional(),
-            description: zod_v4__rspack_import_0.YjP().optional()
+            version: zod_v4__rspack_import_1.YjP(),
+            websiteUrl: zod_v4__rspack_import_1.YjP().optional(),
+            description: zod_v4__rspack_import_1.YjP().optional()
         });
-        const FormElicitationCapabilitySchema = zod_v4__rspack_import_0.E$q(zod_v4__rspack_import_0.Ikc({
-            applyDefaults: zod_v4__rspack_import_0.zMY().optional()
-        }), JSONObjectSchema1);
-        const ElicitationCapabilitySchema = zod_v4__rspack_import_0.vkY((value)=>{
+        const FormElicitationCapabilitySchema = zod_v4__rspack_import_1.E$q(zod_v4__rspack_import_1.Ikc({
+            applyDefaults: zod_v4__rspack_import_1.zMY().optional()
+        }), JSONObjectSchema1.overwrite(({ applyDefaults: _applyDefaults, ...rest })=>rest));
+        const ElicitationCapabilitySchema = zod_v4__rspack_import_1.vkY((value)=>{
             if (value && typeof value === "object" && !Array.isArray(value) && Object.keys(value).length === 0) return {
                 form: {}
             };
             return value;
-        }, zod_v4__rspack_import_0.E$q(zod_v4__rspack_import_0.Ikc({
+        }, zod_v4__rspack_import_1.E$q(zod_v4__rspack_import_1.Ikc({
             form: FormElicitationCapabilitySchema.optional(),
             url: JSONObjectSchema1.optional()
-        }), JSONObjectSchema1.optional()));
-        const ClientTasksCapabilitySchema1 = zod_v4__rspack_import_0._H3({
+        }), JSONObjectSchema1.overwrite(({ form: _form, url: _url, ...rest })=>rest).optional()));
+        const ClientTasksCapabilitySchema1 = zod_v4__rspack_import_1._H3({
             list: JSONObjectSchema1.optional(),
             cancel: JSONObjectSchema1.optional(),
-            requests: zod_v4__rspack_import_0._H3({
-                sampling: zod_v4__rspack_import_0._H3({
+            requests: zod_v4__rspack_import_1._H3({
+                sampling: zod_v4__rspack_import_1._H3({
                     createMessage: JSONObjectSchema1.optional()
                 }).optional(),
-                elicitation: zod_v4__rspack_import_0._H3({
+                elicitation: zod_v4__rspack_import_1._H3({
                     create: JSONObjectSchema1.optional()
                 }).optional()
             }).optional()
         });
-        const ServerTasksCapabilitySchema1 = zod_v4__rspack_import_0._H3({
+        const ServerTasksCapabilitySchema1 = zod_v4__rspack_import_1._H3({
             list: JSONObjectSchema1.optional(),
             cancel: JSONObjectSchema1.optional(),
-            requests: zod_v4__rspack_import_0._H3({
-                tools: zod_v4__rspack_import_0._H3({
+            requests: zod_v4__rspack_import_1._H3({
+                tools: zod_v4__rspack_import_1._H3({
                     call: JSONObjectSchema1.optional()
                 }).optional()
             }).optional()
         });
-        const ClientCapabilitiesSchema1 = zod_v4__rspack_import_0.Ikc({
-            experimental: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONObjectSchema1).optional(),
-            sampling: zod_v4__rspack_import_0.Ikc({
+        const ClientCapabilitiesSchema1 = zod_v4__rspack_import_1.Ikc({
+            experimental: recordOf(JSONObjectSchema1).optional(),
+            sampling: zod_v4__rspack_import_1.Ikc({
                 context: JSONObjectSchema1.optional(),
                 tools: JSONObjectSchema1.optional()
             }).optional(),
             elicitation: ElicitationCapabilitySchema.optional(),
-            roots: zod_v4__rspack_import_0.Ikc({
-                listChanged: zod_v4__rspack_import_0.zMY().optional()
+            roots: zod_v4__rspack_import_1.Ikc({
+                listChanged: zod_v4__rspack_import_1.zMY().optional()
             }).optional(),
             tasks: ClientTasksCapabilitySchema1.optional(),
-            extensions: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONObjectSchema1).optional()
+            extensions: recordOf(JSONObjectSchema1).optional()
         });
         const InitializeRequestParamsSchema1 = BaseRequestParamsSchema1.extend({
-            protocolVersion: zod_v4__rspack_import_0.YjP(),
+            protocolVersion: zod_v4__rspack_import_1.YjP(),
             capabilities: ClientCapabilitiesSchema1,
             clientInfo: ImplementationSchema1
         });
         const InitializeRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("initialize"),
+            method: zod_v4__rspack_import_1.euz("initialize"),
             params: InitializeRequestParamsSchema1
         });
-        const ServerCapabilitiesSchema1 = zod_v4__rspack_import_0.Ikc({
-            experimental: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONObjectSchema1).optional(),
+        const ServerCapabilitiesSchema1 = zod_v4__rspack_import_1.Ikc({
+            experimental: recordOf(JSONObjectSchema1).optional(),
             logging: JSONObjectSchema1.optional(),
             completions: JSONObjectSchema1.optional(),
-            prompts: zod_v4__rspack_import_0.Ikc({
-                listChanged: zod_v4__rspack_import_0.zMY().optional()
+            prompts: zod_v4__rspack_import_1.Ikc({
+                listChanged: zod_v4__rspack_import_1.zMY().optional()
             }).optional(),
-            resources: zod_v4__rspack_import_0.Ikc({
-                subscribe: zod_v4__rspack_import_0.zMY().optional(),
-                listChanged: zod_v4__rspack_import_0.zMY().optional()
+            resources: zod_v4__rspack_import_1.Ikc({
+                subscribe: zod_v4__rspack_import_1.zMY().optional(),
+                listChanged: zod_v4__rspack_import_1.zMY().optional()
             }).optional(),
-            tools: zod_v4__rspack_import_0.Ikc({
-                listChanged: zod_v4__rspack_import_0.zMY().optional()
+            tools: zod_v4__rspack_import_1.Ikc({
+                listChanged: zod_v4__rspack_import_1.zMY().optional()
             }).optional(),
             tasks: ServerTasksCapabilitySchema1.optional(),
-            extensions: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONObjectSchema1).optional()
+            extensions: recordOf(JSONObjectSchema1).optional()
         });
         const InitializeResultSchema1 = ResultSchema1.extend({
-            protocolVersion: zod_v4__rspack_import_0.YjP(),
+            protocolVersion: zod_v4__rspack_import_1.YjP(),
             capabilities: ServerCapabilitiesSchema1,
             serverInfo: ImplementationSchema1,
-            instructions: zod_v4__rspack_import_0.YjP().optional()
+            instructions: zod_v4__rspack_import_1.YjP().optional()
         });
         const InitializedNotificationSchema1 = NotificationSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("notifications/initialized"),
+            method: zod_v4__rspack_import_1.euz("notifications/initialized"),
             params: NotificationsParamsSchema1.optional()
         });
         const DiscoverRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("server/discover"),
+            method: zod_v4__rspack_import_1.euz("server/discover"),
             params: BaseRequestParamsSchema1.optional()
         });
         const DiscoverResultSchema1 = ResultSchema1.extend({
-            supportedVersions: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()),
+            supportedVersions: arrayOf(zod_v4__rspack_import_1.YjP()),
             capabilities: ServerCapabilitiesSchema1,
-            instructions: zod_v4__rspack_import_0.YjP().optional()
+            instructions: zod_v4__rspack_import_1.YjP().optional()
         });
         const PingRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("ping"),
+            method: zod_v4__rspack_import_1.euz("ping"),
             params: BaseRequestParamsSchema1.optional()
         });
-        const ProgressSchema1 = zod_v4__rspack_import_0.Ikc({
-            progress: zod_v4__rspack_import_0.aig(),
-            total: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.aig()),
-            message: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP())
+        const ProgressSchema1 = zod_v4__rspack_import_1.Ikc({
+            progress: zod_v4__rspack_import_1.aig(),
+            total: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.aig()),
+            message: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP())
         });
-        const ProgressNotificationParamsSchema1 = zod_v4__rspack_import_0.Ikc({
+        const ProgressNotificationParamsSchema1 = zod_v4__rspack_import_1.Ikc({
             ...NotificationsParamsSchema1.shape,
             ...ProgressSchema1.shape,
             progressToken: ProgressTokenSchema1
         });
         const ProgressNotificationSchema1 = NotificationSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("notifications/progress"),
+            method: zod_v4__rspack_import_1.euz("notifications/progress"),
             params: ProgressNotificationParamsSchema1
         });
         const PaginatedRequestParamsSchema1 = BaseRequestParamsSchema1.extend({
@@ -19427,15 +19684,15 @@ var __webpack_modules__ = {
         const PaginatedResultSchema1 = ResultSchema1.extend({
             nextCursor: CursorSchema1.optional()
         });
-        const ResourceContentsSchema1 = zod_v4__rspack_import_0.Ikc({
-            uri: zod_v4__rspack_import_0.YjP(),
-            mimeType: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-            _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+        const ResourceContentsSchema1 = zod_v4__rspack_import_1.Ikc({
+            uri: zod_v4__rspack_import_1.YjP(),
+            mimeType: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+            _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
         });
         const TextResourceContentsSchema1 = ResourceContentsSchema1.extend({
-            text: zod_v4__rspack_import_0.YjP()
+            text: zod_v4__rspack_import_1.YjP()
         });
-        const Base64Schema = zod_v4__rspack_import_0.YjP().refine((val)=>{
+        const Base64Schema = zod_v4__rspack_import_1.YjP().refine((val)=>{
             try {
                 atob(val);
                 return true;
@@ -19448,94 +19705,94 @@ var __webpack_modules__ = {
         const BlobResourceContentsSchema1 = ResourceContentsSchema1.extend({
             blob: Base64Schema
         });
-        const RoleSchema1 = zod_v4__rspack_import_0.k5n([
+        const RoleSchema1 = zod_v4__rspack_import_1.k5n([
             "user",
             "assistant"
         ]);
-        const AnnotationsSchema1 = zod_v4__rspack_import_0.Ikc({
-            audience: zod_v4__rspack_import_0.YOg(RoleSchema1).optional(),
-            priority: zod_v4__rspack_import_0.aig().min(0).max(1).optional(),
-            lastModified: zod_v4__rspack_import_1.w$({
+        const AnnotationsSchema1 = zod_v4__rspack_import_1.Ikc({
+            audience: arrayOf(RoleSchema1).optional(),
+            priority: zod_v4__rspack_import_1.aig().min(0).max(1).optional(),
+            lastModified: zod_v4__rspack_import_2.w$({
                 offset: true
             }).optional()
         });
-        const ResourceSchema1 = zod_v4__rspack_import_0.Ikc({
+        const ResourceSchema1 = zod_v4__rspack_import_1.Ikc({
             ...BaseMetadataSchema1.shape,
             ...IconsSchema1.shape,
-            uri: zod_v4__rspack_import_0.YjP(),
-            description: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-            mimeType: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-            size: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.aig()),
+            uri: zod_v4__rspack_import_1.YjP(),
+            description: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+            mimeType: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+            size: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.aig()),
             annotations: AnnotationsSchema1.optional(),
-            _meta: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0._H3({}))
+            _meta: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1._H3({}))
         });
-        const ResourceTemplateSchema1 = zod_v4__rspack_import_0.Ikc({
+        const ResourceTemplateSchema1 = zod_v4__rspack_import_1.Ikc({
             ...BaseMetadataSchema1.shape,
             ...IconsSchema1.shape,
-            uriTemplate: zod_v4__rspack_import_0.YjP(),
-            description: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-            mimeType: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
+            uriTemplate: zod_v4__rspack_import_1.YjP(),
+            description: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+            mimeType: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
             annotations: AnnotationsSchema1.optional(),
-            _meta: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0._H3({}))
+            _meta: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1._H3({}))
         });
         const ListResourcesRequestSchema1 = PaginatedRequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("resources/list")
+            method: zod_v4__rspack_import_1.euz("resources/list")
         });
         const ListResourcesResultSchema1 = PaginatedResultSchema1.extend({
-            resources: zod_v4__rspack_import_0.YOg(ResourceSchema1)
+            resources: arrayOf(ResourceSchema1)
         });
         const ListResourceTemplatesRequestSchema1 = PaginatedRequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("resources/templates/list")
+            method: zod_v4__rspack_import_1.euz("resources/templates/list")
         });
         const ListResourceTemplatesResultSchema1 = PaginatedResultSchema1.extend({
-            resourceTemplates: zod_v4__rspack_import_0.YOg(ResourceTemplateSchema1)
+            resourceTemplates: arrayOf(ResourceTemplateSchema1)
         });
         const ResourceRequestParamsSchema1 = BaseRequestParamsSchema1.extend({
-            uri: zod_v4__rspack_import_0.YjP()
+            uri: zod_v4__rspack_import_1.YjP()
         });
         const ReadResourceRequestParamsSchema1 = ResourceRequestParamsSchema1;
         const ReadResourceRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("resources/read"),
+            method: zod_v4__rspack_import_1.euz("resources/read"),
             params: ReadResourceRequestParamsSchema1
         });
         const ReadResourceResultSchema1 = ResultSchema1.extend({
-            contents: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.KCZ([
+            contents: arrayOf(zod_v4__rspack_import_1.KCZ([
                 TextResourceContentsSchema1,
                 BlobResourceContentsSchema1
             ]))
         });
         const ResourceListChangedNotificationSchema1 = NotificationSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("notifications/resources/list_changed"),
+            method: zod_v4__rspack_import_1.euz("notifications/resources/list_changed"),
             params: NotificationsParamsSchema1.optional()
         });
         const SubscribeRequestParamsSchema1 = ResourceRequestParamsSchema1;
         const SubscribeRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("resources/subscribe"),
+            method: zod_v4__rspack_import_1.euz("resources/subscribe"),
             params: SubscribeRequestParamsSchema1
         });
         const UnsubscribeRequestParamsSchema1 = ResourceRequestParamsSchema1;
         const UnsubscribeRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("resources/unsubscribe"),
+            method: zod_v4__rspack_import_1.euz("resources/unsubscribe"),
             params: UnsubscribeRequestParamsSchema1
         });
-        const SubscriptionFilterSchema1 = zod_v4__rspack_import_0.Ikc({
-            toolsListChanged: zod_v4__rspack_import_0.zMY().optional(),
-            promptsListChanged: zod_v4__rspack_import_0.zMY().optional(),
-            resourcesListChanged: zod_v4__rspack_import_0.zMY().optional(),
-            resourceSubscriptions: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
+        const SubscriptionFilterSchema1 = zod_v4__rspack_import_1.Ikc({
+            toolsListChanged: zod_v4__rspack_import_1.zMY().optional(),
+            promptsListChanged: zod_v4__rspack_import_1.zMY().optional(),
+            resourcesListChanged: zod_v4__rspack_import_1.zMY().optional(),
+            resourceSubscriptions: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
         });
         const SubscriptionsListenRequestParamsSchema1 = BaseRequestParamsSchema1.extend({
             notifications: SubscriptionFilterSchema1
         });
         const SubscriptionsListenRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("subscriptions/listen"),
+            method: zod_v4__rspack_import_1.euz("subscriptions/listen"),
             params: SubscriptionsListenRequestParamsSchema1
         });
         const SubscriptionsAcknowledgedNotificationParamsSchema1 = NotificationsParamsSchema1.extend({
             notifications: SubscriptionFilterSchema1
         });
         const SubscriptionsAcknowledgedNotificationSchema1 = NotificationSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("notifications/subscriptions/acknowledged"),
+            method: zod_v4__rspack_import_1.euz("notifications/subscriptions/acknowledged"),
             params: SubscriptionsAcknowledgedNotificationParamsSchema1
         });
         const SubscriptionsListenResultMetaSchema1 = ResultMetaObjectSchema1.extend({
@@ -19545,157 +19802,157 @@ var __webpack_modules__ = {
             _meta: SubscriptionsListenResultMetaSchema1
         });
         const ResourceUpdatedNotificationParamsSchema1 = NotificationsParamsSchema1.extend({
-            uri: zod_v4__rspack_import_0.YjP()
+            uri: zod_v4__rspack_import_1.YjP()
         });
         const ResourceUpdatedNotificationSchema1 = NotificationSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("notifications/resources/updated"),
+            method: zod_v4__rspack_import_1.euz("notifications/resources/updated"),
             params: ResourceUpdatedNotificationParamsSchema1
         });
-        const PromptArgumentSchema1 = zod_v4__rspack_import_0.Ikc({
-            name: zod_v4__rspack_import_0.YjP(),
-            description: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-            required: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.zMY())
+        const PromptArgumentSchema1 = zod_v4__rspack_import_1.Ikc({
+            name: zod_v4__rspack_import_1.YjP(),
+            description: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+            required: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.zMY())
         });
-        const PromptSchema1 = zod_v4__rspack_import_0.Ikc({
+        const PromptSchema1 = zod_v4__rspack_import_1.Ikc({
             ...BaseMetadataSchema1.shape,
             ...IconsSchema1.shape,
-            description: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP()),
-            arguments: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YOg(PromptArgumentSchema1)),
-            _meta: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0._H3({}))
+            description: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP()),
+            arguments: zod_v4__rspack_import_1.lqM(arrayOf(PromptArgumentSchema1)),
+            _meta: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1._H3({}))
         });
         const ListPromptsRequestSchema1 = PaginatedRequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("prompts/list")
+            method: zod_v4__rspack_import_1.euz("prompts/list")
         });
         const ListPromptsResultSchema1 = PaginatedResultSchema1.extend({
-            prompts: zod_v4__rspack_import_0.YOg(PromptSchema1)
+            prompts: arrayOf(PromptSchema1)
         });
         const GetPromptRequestParamsSchema1 = BaseRequestParamsSchema1.extend({
-            name: zod_v4__rspack_import_0.YjP(),
-            arguments: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.YjP()).optional()
+            name: zod_v4__rspack_import_1.YjP(),
+            arguments: recordOf(zod_v4__rspack_import_1.YjP()).optional()
         });
         const GetPromptRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("prompts/get"),
+            method: zod_v4__rspack_import_1.euz("prompts/get"),
             params: GetPromptRequestParamsSchema1
         });
-        const TextContentSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("text"),
-            text: zod_v4__rspack_import_0.YjP(),
+        const TextContentSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("text"),
+            text: zod_v4__rspack_import_1.YjP(),
             annotations: AnnotationsSchema1.optional(),
-            _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
         });
-        const ImageContentSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("image"),
+        const ImageContentSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("image"),
             data: Base64Schema,
-            mimeType: zod_v4__rspack_import_0.YjP(),
+            mimeType: zod_v4__rspack_import_1.YjP(),
             annotations: AnnotationsSchema1.optional(),
-            _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
         });
-        const AudioContentSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("audio"),
+        const AudioContentSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("audio"),
             data: Base64Schema,
-            mimeType: zod_v4__rspack_import_0.YjP(),
+            mimeType: zod_v4__rspack_import_1.YjP(),
             annotations: AnnotationsSchema1.optional(),
-            _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
         });
-        const ToolUseContentSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("tool_use"),
-            name: zod_v4__rspack_import_0.YjP(),
-            id: zod_v4__rspack_import_0.YjP(),
-            input: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()),
-            _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+        const ToolUseContentSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("tool_use"),
+            name: zod_v4__rspack_import_1.YjP(),
+            id: zod_v4__rspack_import_1.YjP(),
+            input: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()),
+            _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
         });
-        const EmbeddedResourceSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("resource"),
-            resource: zod_v4__rspack_import_0.KCZ([
+        const EmbeddedResourceSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("resource"),
+            resource: zod_v4__rspack_import_1.KCZ([
                 TextResourceContentsSchema1,
                 BlobResourceContentsSchema1
             ]),
             annotations: AnnotationsSchema1.optional(),
-            _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
         });
         const ResourceLinkSchema1 = ResourceSchema1.extend({
-            type: zod_v4__rspack_import_0.euz("resource_link")
+            type: zod_v4__rspack_import_1.euz("resource_link")
         });
-        const ContentBlockSchema1 = zod_v4__rspack_import_0.KCZ([
+        const ContentBlockSchema1 = zod_v4__rspack_import_1.KCZ([
             TextContentSchema1,
             ImageContentSchema1,
             AudioContentSchema1,
             ResourceLinkSchema1,
             EmbeddedResourceSchema1
         ]);
-        const PromptMessageSchema1 = zod_v4__rspack_import_0.Ikc({
+        const PromptMessageSchema1 = zod_v4__rspack_import_1.Ikc({
             role: RoleSchema1,
             content: ContentBlockSchema1
         });
         const GetPromptResultSchema1 = ResultSchema1.extend({
-            description: zod_v4__rspack_import_0.YjP().optional(),
-            messages: zod_v4__rspack_import_0.YOg(PromptMessageSchema1)
+            description: zod_v4__rspack_import_1.YjP().optional(),
+            messages: arrayOf(PromptMessageSchema1)
         });
         const PromptListChangedNotificationSchema1 = NotificationSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("notifications/prompts/list_changed"),
+            method: zod_v4__rspack_import_1.euz("notifications/prompts/list_changed"),
             params: NotificationsParamsSchema1.optional()
         });
-        const ToolAnnotationsSchema1 = zod_v4__rspack_import_0.Ikc({
-            title: zod_v4__rspack_import_0.YjP().optional(),
-            readOnlyHint: zod_v4__rspack_import_0.zMY().optional(),
-            destructiveHint: zod_v4__rspack_import_0.zMY().optional(),
-            idempotentHint: zod_v4__rspack_import_0.zMY().optional(),
-            openWorldHint: zod_v4__rspack_import_0.zMY().optional()
+        const ToolAnnotationsSchema1 = zod_v4__rspack_import_1.Ikc({
+            title: zod_v4__rspack_import_1.YjP().optional(),
+            readOnlyHint: zod_v4__rspack_import_1.zMY().optional(),
+            destructiveHint: zod_v4__rspack_import_1.zMY().optional(),
+            idempotentHint: zod_v4__rspack_import_1.zMY().optional(),
+            openWorldHint: zod_v4__rspack_import_1.zMY().optional()
         });
-        const ToolExecutionSchema1 = zod_v4__rspack_import_0.Ikc({
-            taskSupport: zod_v4__rspack_import_0.k5n([
+        const ToolExecutionSchema1 = zod_v4__rspack_import_1.Ikc({
+            taskSupport: zod_v4__rspack_import_1.k5n([
                 "required",
                 "optional",
                 "forbidden"
             ]).optional()
         });
-        const ToolSchema1 = zod_v4__rspack_import_0.Ikc({
+        const ToolSchema1 = zod_v4__rspack_import_1.Ikc({
             ...BaseMetadataSchema1.shape,
             ...IconsSchema1.shape,
-            description: zod_v4__rspack_import_0.YjP().optional(),
-            inputSchema: zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("object"),
-                properties: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), JSONValueSchema1).optional(),
-                required: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
-            }).catchall(zod_v4__rspack_import_0.L5J()),
-            outputSchema: zod_v4__rspack_import_0._H3({
-                $schema: zod_v4__rspack_import_0.YjP().optional()
+            description: zod_v4__rspack_import_1.YjP().optional(),
+            inputSchema: zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("object"),
+                properties: recordOf(JSONValueSchema1).optional(),
+                required: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
+            }).catchall(zod_v4__rspack_import_1.L5J()),
+            outputSchema: zod_v4__rspack_import_1._H3({
+                $schema: zod_v4__rspack_import_1.YjP().optional()
             }).optional(),
             annotations: ToolAnnotationsSchema1.optional(),
             execution: ToolExecutionSchema1.optional(),
-            _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
         });
         const ListToolsRequestSchema1 = PaginatedRequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("tools/list")
+            method: zod_v4__rspack_import_1.euz("tools/list")
         });
         const ListToolsResultSchema1 = PaginatedResultSchema1.extend({
-            tools: zod_v4__rspack_import_0.YOg(ToolSchema1)
+            tools: arrayOf(ToolSchema1)
         });
         const CallToolResultSchema1 = ResultSchema1.extend({
-            content: zod_v4__rspack_import_0.YOg(ContentBlockSchema1).default([]),
-            structuredContent: zod_v4__rspack_import_0.L5J().optional(),
-            isError: zod_v4__rspack_import_0.zMY().optional()
+            content: arrayOf(ContentBlockSchema1).default([]),
+            structuredContent: zod_v4__rspack_import_1.L5J().optional(),
+            isError: zod_v4__rspack_import_1.zMY().optional()
         });
         const CompatibilityCallToolResultSchema1 = CallToolResultSchema1.or(ResultSchema1.extend({
-            toolResult: zod_v4__rspack_import_0.L5J()
+            toolResult: zod_v4__rspack_import_1.L5J()
         }));
         const CallToolRequestParamsSchema1 = TaskAugmentedRequestParamsSchema1.extend({
-            name: zod_v4__rspack_import_0.YjP(),
-            arguments: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            name: zod_v4__rspack_import_1.YjP(),
+            arguments: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
         });
         const CallToolRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("tools/call"),
+            method: zod_v4__rspack_import_1.euz("tools/call"),
             params: CallToolRequestParamsSchema1
         });
         const ToolListChangedNotificationSchema1 = NotificationSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("notifications/tools/list_changed"),
+            method: zod_v4__rspack_import_1.euz("notifications/tools/list_changed"),
             params: NotificationsParamsSchema1.optional()
         });
-        const ListChangedOptionsBaseSchema1 = zod_v4__rspack_import_0.Ikc({
-            autoRefresh: zod_v4__rspack_import_0.zMY().default(true),
-            debounceMs: zod_v4__rspack_import_0.aig().int().nonnegative().default(300)
+        const ListChangedOptionsBaseSchema1 = zod_v4__rspack_import_1.Ikc({
+            autoRefresh: zod_v4__rspack_import_1.zMY().default(true),
+            debounceMs: zod_v4__rspack_import_1.aig().int().nonnegative().default(300)
         });
-        const LoggingLevelSchema1 = zod_v4__rspack_import_0.k5n([
+        const LoggingLevelSchema1 = zod_v4__rspack_import_1.k5n([
             "debug",
             "info",
             "notice",
@@ -19709,357 +19966,357 @@ var __webpack_modules__ = {
             level: LoggingLevelSchema1
         });
         const SetLevelRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("logging/setLevel"),
+            method: zod_v4__rspack_import_1.euz("logging/setLevel"),
             params: SetLevelRequestParamsSchema1
         });
         const LoggingMessageNotificationParamsSchema1 = NotificationsParamsSchema1.extend({
             level: LoggingLevelSchema1,
-            logger: zod_v4__rspack_import_0.YjP().optional(),
-            data: zod_v4__rspack_import_0.L5J()
+            logger: zod_v4__rspack_import_1.YjP().optional(),
+            data: zod_v4__rspack_import_1.L5J()
         });
         const LoggingMessageNotificationSchema1 = NotificationSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("notifications/message"),
+            method: zod_v4__rspack_import_1.euz("notifications/message"),
             params: LoggingMessageNotificationParamsSchema1
         });
-        const ModelHintSchema1 = zod_v4__rspack_import_0.Ikc({
-            name: zod_v4__rspack_import_0.YjP().optional()
+        const ModelHintSchema1 = zod_v4__rspack_import_1.Ikc({
+            name: zod_v4__rspack_import_1.YjP().optional()
         });
-        const ModelPreferencesSchema1 = zod_v4__rspack_import_0.Ikc({
-            hints: zod_v4__rspack_import_0.YOg(ModelHintSchema1).optional(),
-            costPriority: zod_v4__rspack_import_0.aig().min(0).max(1).optional(),
-            speedPriority: zod_v4__rspack_import_0.aig().min(0).max(1).optional(),
-            intelligencePriority: zod_v4__rspack_import_0.aig().min(0).max(1).optional()
+        const ModelPreferencesSchema1 = zod_v4__rspack_import_1.Ikc({
+            hints: arrayOf(ModelHintSchema1).optional(),
+            costPriority: zod_v4__rspack_import_1.aig().min(0).max(1).optional(),
+            speedPriority: zod_v4__rspack_import_1.aig().min(0).max(1).optional(),
+            intelligencePriority: zod_v4__rspack_import_1.aig().min(0).max(1).optional()
         });
-        const ToolChoiceSchema1 = zod_v4__rspack_import_0.Ikc({
-            mode: zod_v4__rspack_import_0.k5n([
+        const ToolChoiceSchema1 = zod_v4__rspack_import_1.Ikc({
+            mode: zod_v4__rspack_import_1.k5n([
                 "auto",
                 "required",
                 "none"
             ]).optional()
         });
-        const ToolResultContentSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("tool_result"),
-            toolUseId: zod_v4__rspack_import_0.YjP().describe("The unique identifier for the corresponding tool call."),
-            content: zod_v4__rspack_import_0.YOg(ContentBlockSchema1),
-            structuredContent: zod_v4__rspack_import_0.L5J().optional(),
-            isError: zod_v4__rspack_import_0.zMY().optional(),
-            _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+        const ToolResultContentSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("tool_result"),
+            toolUseId: zod_v4__rspack_import_1.YjP().describe("The unique identifier for the corresponding tool call."),
+            content: arrayOf(ContentBlockSchema1),
+            structuredContent: zod_v4__rspack_import_1.L5J().optional(),
+            isError: zod_v4__rspack_import_1.zMY().optional(),
+            _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
         });
-        const SamplingContentSchema1 = zod_v4__rspack_import_0.gMt("type", [
+        const SamplingContentSchema1 = zod_v4__rspack_import_1.gMt("type", [
             TextContentSchema1,
             ImageContentSchema1,
             AudioContentSchema1
         ]);
-        const SamplingMessageContentBlockSchema1 = zod_v4__rspack_import_0.gMt("type", [
+        const SamplingMessageContentBlockSchema1 = zod_v4__rspack_import_1.gMt("type", [
             TextContentSchema1,
             ImageContentSchema1,
             AudioContentSchema1,
             ToolUseContentSchema1,
             ToolResultContentSchema1
         ]);
-        const SamplingMessageSchema1 = zod_v4__rspack_import_0.Ikc({
+        const SamplingMessageSchema1 = zod_v4__rspack_import_1.Ikc({
             role: RoleSchema1,
-            content: zod_v4__rspack_import_0.KCZ([
+            content: zod_v4__rspack_import_1.KCZ([
                 SamplingMessageContentBlockSchema1,
-                zod_v4__rspack_import_0.YOg(SamplingMessageContentBlockSchema1)
+                arrayOf(SamplingMessageContentBlockSchema1)
             ]),
-            _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+            _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
         });
         const CreateMessageRequestParamsSchema1 = TaskAugmentedRequestParamsSchema1.extend({
-            messages: zod_v4__rspack_import_0.YOg(SamplingMessageSchema1),
+            messages: arrayOf(SamplingMessageSchema1),
             modelPreferences: ModelPreferencesSchema1.optional(),
-            systemPrompt: zod_v4__rspack_import_0.YjP().optional(),
-            includeContext: zod_v4__rspack_import_0.k5n([
+            systemPrompt: zod_v4__rspack_import_1.YjP().optional(),
+            includeContext: zod_v4__rspack_import_1.k5n([
                 "none",
                 "thisServer",
                 "allServers"
             ]).optional(),
-            temperature: zod_v4__rspack_import_0.aig().optional(),
-            maxTokens: zod_v4__rspack_import_0.aig().int(),
-            stopSequences: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional(),
+            temperature: zod_v4__rspack_import_1.aig().optional(),
+            maxTokens: zod_v4__rspack_import_1.aig().int(),
+            stopSequences: arrayOf(zod_v4__rspack_import_1.YjP()).optional(),
             metadata: JSONObjectSchema1.optional(),
-            tools: zod_v4__rspack_import_0.YOg(ToolSchema1).optional(),
+            tools: arrayOf(ToolSchema1).optional(),
             toolChoice: ToolChoiceSchema1.optional()
         });
         const CreateMessageRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("sampling/createMessage"),
+            method: zod_v4__rspack_import_1.euz("sampling/createMessage"),
             params: CreateMessageRequestParamsSchema1
         });
         const CreateMessageResultSchema1 = ResultSchema1.extend({
-            model: zod_v4__rspack_import_0.YjP(),
-            stopReason: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.k5n([
+            model: zod_v4__rspack_import_1.YjP(),
+            stopReason: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.k5n([
                 "endTurn",
                 "stopSequence",
                 "maxTokens"
-            ]).or(zod_v4__rspack_import_0.YjP())),
+            ]).or(zod_v4__rspack_import_1.YjP())),
             role: RoleSchema1,
             content: SamplingContentSchema1
         });
         const CreateMessageResultWithToolsSchema1 = ResultSchema1.extend({
-            model: zod_v4__rspack_import_0.YjP(),
-            stopReason: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.k5n([
+            model: zod_v4__rspack_import_1.YjP(),
+            stopReason: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.k5n([
                 "endTurn",
                 "stopSequence",
                 "maxTokens",
                 "toolUse"
-            ]).or(zod_v4__rspack_import_0.YjP())),
+            ]).or(zod_v4__rspack_import_1.YjP())),
             role: RoleSchema1,
-            content: zod_v4__rspack_import_0.KCZ([
+            content: zod_v4__rspack_import_1.KCZ([
                 SamplingMessageContentBlockSchema1,
-                zod_v4__rspack_import_0.YOg(SamplingMessageContentBlockSchema1)
+                arrayOf(SamplingMessageContentBlockSchema1)
             ])
         });
-        const BooleanSchemaSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("boolean"),
-            title: zod_v4__rspack_import_0.YjP().optional(),
-            description: zod_v4__rspack_import_0.YjP().optional(),
-            default: zod_v4__rspack_import_0.zMY().optional()
+        const BooleanSchemaSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("boolean"),
+            title: zod_v4__rspack_import_1.YjP().optional(),
+            description: zod_v4__rspack_import_1.YjP().optional(),
+            default: zod_v4__rspack_import_1.zMY().optional()
         });
-        const StringSchemaSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("string"),
-            title: zod_v4__rspack_import_0.YjP().optional(),
-            description: zod_v4__rspack_import_0.YjP().optional(),
-            minLength: zod_v4__rspack_import_0.aig().optional(),
-            maxLength: zod_v4__rspack_import_0.aig().optional(),
-            format: zod_v4__rspack_import_0.k5n([
+        const StringSchemaSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("string"),
+            title: zod_v4__rspack_import_1.YjP().optional(),
+            description: zod_v4__rspack_import_1.YjP().optional(),
+            minLength: zod_v4__rspack_import_1.aig().optional(),
+            maxLength: zod_v4__rspack_import_1.aig().optional(),
+            format: zod_v4__rspack_import_1.k5n([
                 "email",
                 "uri",
                 "date",
                 "date-time"
             ]).optional(),
-            default: zod_v4__rspack_import_0.YjP().optional()
+            default: zod_v4__rspack_import_1.YjP().optional()
         });
-        const NumberSchemaSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.k5n([
+        const NumberSchemaSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.k5n([
                 "number",
                 "integer"
             ]),
-            title: zod_v4__rspack_import_0.YjP().optional(),
-            description: zod_v4__rspack_import_0.YjP().optional(),
-            minimum: zod_v4__rspack_import_0.aig().optional(),
-            maximum: zod_v4__rspack_import_0.aig().optional(),
-            default: zod_v4__rspack_import_0.aig().optional()
+            title: zod_v4__rspack_import_1.YjP().optional(),
+            description: zod_v4__rspack_import_1.YjP().optional(),
+            minimum: zod_v4__rspack_import_1.aig().optional(),
+            maximum: zod_v4__rspack_import_1.aig().optional(),
+            default: zod_v4__rspack_import_1.aig().optional()
         });
-        const UntitledSingleSelectEnumSchemaSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("string"),
-            title: zod_v4__rspack_import_0.YjP().optional(),
-            description: zod_v4__rspack_import_0.YjP().optional(),
-            enum: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()),
-            default: zod_v4__rspack_import_0.YjP().optional()
+        const UntitledSingleSelectEnumSchemaSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("string"),
+            title: zod_v4__rspack_import_1.YjP().optional(),
+            description: zod_v4__rspack_import_1.YjP().optional(),
+            enum: arrayOf(zod_v4__rspack_import_1.YjP()),
+            default: zod_v4__rspack_import_1.YjP().optional()
         });
-        const TitledSingleSelectEnumSchemaSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("string"),
-            title: zod_v4__rspack_import_0.YjP().optional(),
-            description: zod_v4__rspack_import_0.YjP().optional(),
-            oneOf: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.Ikc({
-                const: zod_v4__rspack_import_0.YjP(),
-                title: zod_v4__rspack_import_0.YjP()
+        const TitledSingleSelectEnumSchemaSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("string"),
+            title: zod_v4__rspack_import_1.YjP().optional(),
+            description: zod_v4__rspack_import_1.YjP().optional(),
+            oneOf: arrayOf(zod_v4__rspack_import_1.Ikc({
+                const: zod_v4__rspack_import_1.YjP(),
+                title: zod_v4__rspack_import_1.YjP()
             })),
-            default: zod_v4__rspack_import_0.YjP().optional()
+            default: zod_v4__rspack_import_1.YjP().optional()
         });
-        const LegacyTitledEnumSchemaSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("string"),
-            title: zod_v4__rspack_import_0.YjP().optional(),
-            description: zod_v4__rspack_import_0.YjP().optional(),
-            enum: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()),
-            enumNames: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional(),
-            default: zod_v4__rspack_import_0.YjP().optional()
+        const LegacyTitledEnumSchemaSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("string"),
+            title: zod_v4__rspack_import_1.YjP().optional(),
+            description: zod_v4__rspack_import_1.YjP().optional(),
+            enum: arrayOf(zod_v4__rspack_import_1.YjP()),
+            enumNames: arrayOf(zod_v4__rspack_import_1.YjP()).optional(),
+            default: zod_v4__rspack_import_1.YjP().optional()
         });
-        const SingleSelectEnumSchemaSchema1 = zod_v4__rspack_import_0.KCZ([
+        const SingleSelectEnumSchemaSchema1 = zod_v4__rspack_import_1.KCZ([
             UntitledSingleSelectEnumSchemaSchema1,
             TitledSingleSelectEnumSchemaSchema1
         ]);
-        const UntitledMultiSelectEnumSchemaSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("array"),
-            title: zod_v4__rspack_import_0.YjP().optional(),
-            description: zod_v4__rspack_import_0.YjP().optional(),
-            minItems: zod_v4__rspack_import_0.aig().optional(),
-            maxItems: zod_v4__rspack_import_0.aig().optional(),
-            items: zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("string"),
-                enum: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP())
+        const UntitledMultiSelectEnumSchemaSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("array"),
+            title: zod_v4__rspack_import_1.YjP().optional(),
+            description: zod_v4__rspack_import_1.YjP().optional(),
+            minItems: zod_v4__rspack_import_1.aig().optional(),
+            maxItems: zod_v4__rspack_import_1.aig().optional(),
+            items: zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("string"),
+                enum: arrayOf(zod_v4__rspack_import_1.YjP())
             }),
-            default: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
+            default: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
         });
-        const TitledMultiSelectEnumSchemaSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("array"),
-            title: zod_v4__rspack_import_0.YjP().optional(),
-            description: zod_v4__rspack_import_0.YjP().optional(),
-            minItems: zod_v4__rspack_import_0.aig().optional(),
-            maxItems: zod_v4__rspack_import_0.aig().optional(),
-            items: zod_v4__rspack_import_0.Ikc({
-                anyOf: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.Ikc({
-                    const: zod_v4__rspack_import_0.YjP(),
-                    title: zod_v4__rspack_import_0.YjP()
+        const TitledMultiSelectEnumSchemaSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("array"),
+            title: zod_v4__rspack_import_1.YjP().optional(),
+            description: zod_v4__rspack_import_1.YjP().optional(),
+            minItems: zod_v4__rspack_import_1.aig().optional(),
+            maxItems: zod_v4__rspack_import_1.aig().optional(),
+            items: zod_v4__rspack_import_1.Ikc({
+                anyOf: arrayOf(zod_v4__rspack_import_1.Ikc({
+                    const: zod_v4__rspack_import_1.YjP(),
+                    title: zod_v4__rspack_import_1.YjP()
                 }))
             }),
-            default: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
+            default: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
         });
-        const MultiSelectEnumSchemaSchema1 = zod_v4__rspack_import_0.KCZ([
+        const MultiSelectEnumSchemaSchema1 = zod_v4__rspack_import_1.KCZ([
             UntitledMultiSelectEnumSchemaSchema1,
             TitledMultiSelectEnumSchemaSchema1
         ]);
-        const EnumSchemaSchema1 = zod_v4__rspack_import_0.KCZ([
+        const EnumSchemaSchema1 = zod_v4__rspack_import_1.KCZ([
             LegacyTitledEnumSchemaSchema1,
             SingleSelectEnumSchemaSchema1,
             MultiSelectEnumSchemaSchema1
         ]);
-        const PrimitiveSchemaDefinitionSchema1 = zod_v4__rspack_import_0.KCZ([
+        const PrimitiveSchemaDefinitionSchema1 = zod_v4__rspack_import_1.KCZ([
             EnumSchemaSchema1,
             BooleanSchemaSchema1,
             StringSchemaSchema1,
             NumberSchemaSchema1
         ]);
         const ElicitRequestFormParamsSchema1 = TaskAugmentedRequestParamsSchema1.extend({
-            mode: zod_v4__rspack_import_0.euz("form").optional(),
-            message: zod_v4__rspack_import_0.YjP(),
-            requestedSchema: zod_v4__rspack_import_0.Ikc({
-                type: zod_v4__rspack_import_0.euz("object"),
-                properties: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), PrimitiveSchemaDefinitionSchema1),
-                required: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).optional()
-            }).catchall(zod_v4__rspack_import_0.L5J())
+            mode: zod_v4__rspack_import_1.euz("form").optional(),
+            message: zod_v4__rspack_import_1.YjP(),
+            requestedSchema: zod_v4__rspack_import_1.Ikc({
+                type: zod_v4__rspack_import_1.euz("object"),
+                properties: recordOf(PrimitiveSchemaDefinitionSchema1),
+                required: arrayOf(zod_v4__rspack_import_1.YjP()).optional()
+            }).catchall(zod_v4__rspack_import_1.L5J())
         });
         const ElicitRequestURLParamsSchema1 = TaskAugmentedRequestParamsSchema1.extend({
-            mode: zod_v4__rspack_import_0.euz("url"),
-            message: zod_v4__rspack_import_0.YjP(),
-            elicitationId: zod_v4__rspack_import_0.YjP(),
-            url: zod_v4__rspack_import_0.YjP().url()
+            mode: zod_v4__rspack_import_1.euz("url"),
+            message: zod_v4__rspack_import_1.YjP(),
+            elicitationId: zod_v4__rspack_import_1.YjP(),
+            url: zod_v4__rspack_import_1.YjP().url()
         });
-        const ElicitRequestParamsSchema1 = zod_v4__rspack_import_0.KCZ([
+        const ElicitRequestParamsSchema1 = zod_v4__rspack_import_1.KCZ([
             ElicitRequestFormParamsSchema1,
             ElicitRequestURLParamsSchema1
         ]);
         const ElicitRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("elicitation/create"),
+            method: zod_v4__rspack_import_1.euz("elicitation/create"),
             params: ElicitRequestParamsSchema1
         });
         const ElicitationCompleteNotificationParamsSchema1 = NotificationsParamsSchema1.extend({
-            elicitationId: zod_v4__rspack_import_0.YjP()
+            elicitationId: zod_v4__rspack_import_1.YjP()
         });
         const ElicitationCompleteNotificationSchema1 = NotificationSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("notifications/elicitation/complete"),
+            method: zod_v4__rspack_import_1.euz("notifications/elicitation/complete"),
             params: ElicitationCompleteNotificationParamsSchema1
         });
         const ElicitResultSchema1 = ResultSchema1.extend({
-            action: zod_v4__rspack_import_0.k5n([
+            action: zod_v4__rspack_import_1.k5n([
                 "accept",
                 "decline",
                 "cancel"
             ]),
-            content: zod_v4__rspack_import_0.vkY((val)=>val === null ? void 0 : val, zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.KCZ([
-                zod_v4__rspack_import_0.YjP(),
-                zod_v4__rspack_import_0.aig(),
-                zod_v4__rspack_import_0.zMY(),
-                zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP())
+            content: zod_v4__rspack_import_1.vkY((val)=>val === null ? void 0 : val, recordOf(zod_v4__rspack_import_1.KCZ([
+                zod_v4__rspack_import_1.YjP(),
+                zod_v4__rspack_import_1.aig(),
+                zod_v4__rspack_import_1.zMY(),
+                arrayOf(zod_v4__rspack_import_1.YjP())
             ])).optional())
         });
-        const ResourceTemplateReferenceSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("ref/resource"),
-            uri: zod_v4__rspack_import_0.YjP()
+        const ResourceTemplateReferenceSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("ref/resource"),
+            uri: zod_v4__rspack_import_1.YjP()
         });
-        const PromptReferenceSchema1 = zod_v4__rspack_import_0.Ikc({
-            type: zod_v4__rspack_import_0.euz("ref/prompt"),
-            name: zod_v4__rspack_import_0.YjP()
+        const PromptReferenceSchema1 = zod_v4__rspack_import_1.Ikc({
+            type: zod_v4__rspack_import_1.euz("ref/prompt"),
+            name: zod_v4__rspack_import_1.YjP()
         });
         const CompleteRequestParamsSchema1 = BaseRequestParamsSchema1.extend({
-            ref: zod_v4__rspack_import_0.KCZ([
+            ref: zod_v4__rspack_import_1.KCZ([
                 PromptReferenceSchema1,
                 ResourceTemplateReferenceSchema1
             ]),
-            argument: zod_v4__rspack_import_0.Ikc({
-                name: zod_v4__rspack_import_0.YjP(),
-                value: zod_v4__rspack_import_0.YjP()
+            argument: zod_v4__rspack_import_1.Ikc({
+                name: zod_v4__rspack_import_1.YjP(),
+                value: zod_v4__rspack_import_1.YjP()
             }),
-            context: zod_v4__rspack_import_0.Ikc({
-                arguments: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.YjP()).optional()
+            context: zod_v4__rspack_import_1.Ikc({
+                arguments: recordOf(zod_v4__rspack_import_1.YjP()).optional()
             }).optional()
         });
         const CompleteRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("completion/complete"),
+            method: zod_v4__rspack_import_1.euz("completion/complete"),
             params: CompleteRequestParamsSchema1
         });
         const CompleteResultSchema1 = ResultSchema1.extend({
-            completion: zod_v4__rspack_import_0._H3({
-                values: zod_v4__rspack_import_0.YOg(zod_v4__rspack_import_0.YjP()).max(100),
-                total: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.aig().int()),
-                hasMore: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.zMY())
+            completion: zod_v4__rspack_import_1._H3({
+                values: limitIssues(zod_v4__rspack_import_1.YOg(zod_v4__rspack_import_1.YjP()).max(100)),
+                total: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.aig().int()),
+                hasMore: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.zMY())
             })
         });
-        const RootSchema1 = zod_v4__rspack_import_0.Ikc({
-            uri: zod_v4__rspack_import_0.YjP().startsWith("file://"),
-            name: zod_v4__rspack_import_0.YjP().optional(),
-            _meta: zod_v4__rspack_import_0.g1P(zod_v4__rspack_import_0.YjP(), zod_v4__rspack_import_0.L5J()).optional()
+        const RootSchema1 = zod_v4__rspack_import_1.Ikc({
+            uri: zod_v4__rspack_import_1.YjP().startsWith("file://"),
+            name: zod_v4__rspack_import_1.YjP().optional(),
+            _meta: zod_v4__rspack_import_1.g1P(zod_v4__rspack_import_1.YjP(), zod_v4__rspack_import_1.L5J()).optional()
         });
         const ListRootsRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("roots/list"),
+            method: zod_v4__rspack_import_1.euz("roots/list"),
             params: BaseRequestParamsSchema1.optional()
         });
         const ListRootsResultSchema1 = ResultSchema1.extend({
-            roots: zod_v4__rspack_import_0.YOg(RootSchema1)
+            roots: arrayOf(RootSchema1)
         });
         const RootsListChangedNotificationSchema1 = NotificationSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("notifications/roots/list_changed"),
+            method: zod_v4__rspack_import_1.euz("notifications/roots/list_changed"),
             params: NotificationsParamsSchema1.optional()
         });
-        const TaskCreationParamsSchema1 = zod_v4__rspack_import_0._H3({
-            ttl: zod_v4__rspack_import_0.aig().optional(),
-            pollInterval: zod_v4__rspack_import_0.aig().optional()
+        const TaskCreationParamsSchema1 = zod_v4__rspack_import_1._H3({
+            ttl: zod_v4__rspack_import_1.aig().optional(),
+            pollInterval: zod_v4__rspack_import_1.aig().optional()
         });
-        const TaskStatusSchema1 = zod_v4__rspack_import_0.k5n([
+        const TaskStatusSchema1 = zod_v4__rspack_import_1.k5n([
             "working",
             "input_required",
             "completed",
             "failed",
             "cancelled"
         ]);
-        const TaskSchema1 = zod_v4__rspack_import_0.Ikc({
-            taskId: zod_v4__rspack_import_0.YjP(),
+        const TaskSchema1 = zod_v4__rspack_import_1.Ikc({
+            taskId: zod_v4__rspack_import_1.YjP(),
             status: TaskStatusSchema1,
-            ttl: zod_v4__rspack_import_0.KCZ([
-                zod_v4__rspack_import_0.aig(),
-                zod_v4__rspack_import_0.chJ()
+            ttl: zod_v4__rspack_import_1.KCZ([
+                zod_v4__rspack_import_1.aig(),
+                zod_v4__rspack_import_1.chJ()
             ]),
-            createdAt: zod_v4__rspack_import_0.YjP(),
-            lastUpdatedAt: zod_v4__rspack_import_0.YjP(),
-            pollInterval: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.aig()),
-            statusMessage: zod_v4__rspack_import_0.lqM(zod_v4__rspack_import_0.YjP())
+            createdAt: zod_v4__rspack_import_1.YjP(),
+            lastUpdatedAt: zod_v4__rspack_import_1.YjP(),
+            pollInterval: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.aig()),
+            statusMessage: zod_v4__rspack_import_1.lqM(zod_v4__rspack_import_1.YjP())
         });
         const CreateTaskResultSchema1 = ResultSchema1.extend({
             task: TaskSchema1
         });
         const TaskStatusNotificationParamsSchema1 = NotificationsParamsSchema1.merge(TaskSchema1);
         const TaskStatusNotificationSchema1 = NotificationSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("notifications/tasks/status"),
+            method: zod_v4__rspack_import_1.euz("notifications/tasks/status"),
             params: TaskStatusNotificationParamsSchema1
         });
         const GetTaskRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("tasks/get"),
+            method: zod_v4__rspack_import_1.euz("tasks/get"),
             params: BaseRequestParamsSchema1.extend({
-                taskId: zod_v4__rspack_import_0.YjP()
+                taskId: zod_v4__rspack_import_1.YjP()
             })
         });
         const GetTaskResultSchema1 = ResultSchema1.merge(TaskSchema1);
         const GetTaskPayloadRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("tasks/result"),
+            method: zod_v4__rspack_import_1.euz("tasks/result"),
             params: BaseRequestParamsSchema1.extend({
-                taskId: zod_v4__rspack_import_0.YjP()
+                taskId: zod_v4__rspack_import_1.YjP()
             })
         });
         const GetTaskPayloadResultSchema1 = ResultSchema1.loose();
         const ListTasksRequestSchema1 = PaginatedRequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("tasks/list")
+            method: zod_v4__rspack_import_1.euz("tasks/list")
         });
         const ListTasksResultSchema1 = PaginatedResultSchema1.extend({
-            tasks: zod_v4__rspack_import_0.YOg(TaskSchema1)
+            tasks: arrayOf(TaskSchema1)
         });
         const CancelTaskRequestSchema1 = RequestSchema1.extend({
-            method: zod_v4__rspack_import_0.euz("tasks/cancel"),
+            method: zod_v4__rspack_import_1.euz("tasks/cancel"),
             params: BaseRequestParamsSchema1.extend({
-                taskId: zod_v4__rspack_import_0.YjP()
+                taskId: zod_v4__rspack_import_1.YjP()
             })
         });
         const CancelTaskResultSchema1 = ResultSchema1.merge(TaskSchema1);
-        const ClientRequestSchema1 = zod_v4__rspack_import_0.KCZ([
+        const ClientRequestSchema1 = zod_v4__rspack_import_1.KCZ([
             PingRequestSchema1,
             InitializeRequestSchema1,
             DiscoverRequestSchema1,
@@ -20076,26 +20333,26 @@ var __webpack_modules__ = {
             CallToolRequestSchema1,
             ListToolsRequestSchema1
         ]);
-        const ClientNotificationSchema1 = zod_v4__rspack_import_0.KCZ([
+        const ClientNotificationSchema1 = zod_v4__rspack_import_1.KCZ([
             CancelledNotificationSchema1,
             ProgressNotificationSchema1,
             InitializedNotificationSchema1,
             RootsListChangedNotificationSchema1
         ]);
-        const ClientResultSchema1 = zod_v4__rspack_import_0.KCZ([
+        const ClientResultSchema1 = zod_v4__rspack_import_1.KCZ([
             EmptyResultSchema1,
             CreateMessageResultSchema1,
             CreateMessageResultWithToolsSchema1,
             ElicitResultSchema1,
             ListRootsResultSchema1
         ]);
-        const ServerRequestSchema1 = zod_v4__rspack_import_0.KCZ([
+        const ServerRequestSchema1 = zod_v4__rspack_import_1.KCZ([
             PingRequestSchema1,
             CreateMessageRequestSchema1,
             ElicitRequestSchema1,
             ListRootsRequestSchema1
         ]);
-        const ServerNotificationSchema1 = zod_v4__rspack_import_0.KCZ([
+        const ServerNotificationSchema1 = zod_v4__rspack_import_1.KCZ([
             CancelledNotificationSchema1,
             ProgressNotificationSchema1,
             LoggingMessageNotificationSchema1,
@@ -20106,7 +20363,7 @@ var __webpack_modules__ = {
             SubscriptionsAcknowledgedNotificationSchema1,
             ElicitationCompleteNotificationSchema1
         ]);
-        const ServerResultSchema1 = zod_v4__rspack_import_0.KCZ([
+        const ServerResultSchema1 = zod_v4__rspack_import_1.KCZ([
             EmptyResultSchema1,
             InitializeResultSchema1,
             DiscoverResultSchema1,
